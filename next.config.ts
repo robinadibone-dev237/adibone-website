@@ -7,6 +7,8 @@ try {
   matomo = process.env.NEXT_PUBLIC_MATOMO_URL ? new URL(process.env.NEXT_PUBLIC_MATOMO_URL).origin : "";
 } catch {}
 
+const isDev = process.env.NODE_ENV === "development";
+
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -18,7 +20,8 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       `img-src 'self' data: https://cdn.sanity.io ${matomo}`.trim(),
-      `script-src 'self' 'unsafe-inline' ${matomo}`.trim(),
+      // Next's dev server needs eval (React refresh, source maps); production never gets it.
+      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${matomo}`.trim(),
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self'",
       `connect-src 'self' https://*.sanity.io https://*.api.sanity.io ${matomo}`.trim(),
