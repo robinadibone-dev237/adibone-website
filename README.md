@@ -30,6 +30,11 @@ Sans `NEXT_PUBLIC_SANITY_PROJECT_ID`, le site s'affiche avec des contenus vides 
 
 ## Contenu (Sanity)
 
+- Projet : **Adibone website**, ID `hb6xkla7`, dataset `production` (public en lecture), organisation « Adibone Technology Services » (`o1mbcanid`).
+- Gestion : https://www.sanity.io/manage/project/hb6xkla7
+- CORS autorisés : `localhost:3000`, `africa.localhost:3000`, `adibone-ts.com`, `africa.adibone-ts.com`, `staging.adibone-ts.com`.
+- Contenu de départ importé le 16/12/2026 (67 documents) ; le token d'import a été supprimé.
+
 Un document par langue, reliés par `@sanity/document-internationalization`.
 Chaque document a un champ « Displayed on » (France, Africa, ou vide pour les deux).
 
