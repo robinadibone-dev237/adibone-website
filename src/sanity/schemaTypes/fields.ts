@@ -18,11 +18,14 @@ export const entitiesField = defineField({
     ],
     layout: "grid",
   },
-  description: "Leave empty to show on both sites.",
+  description: "Laisser vide pour afficher le document sur les deux sites (France et Africa).",
 });
 
 export const slugField = defineField({
   name: "slug",
+  title: "Slug (adresse de la page)",
+  description:
+    "Fin de l'adresse, en minuscules et sans accents. Services et secteurs : garder exactement le slug du tableau du README, sinon le lien du menu mène à une erreur 404. Ne pas le modifier après publication : les liens déjà partagés ne fonctionneraient plus.",
   type: "slug",
   options: { source: "title", maxLength: 96 },
   validation: (rule) => rule.required(),

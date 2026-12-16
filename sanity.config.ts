@@ -6,6 +6,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { apiVersion, dataset, projectId } from "./src/sanity/env";
 import { schemaTypes, translatedTypes } from "./src/sanity/schemaTypes";
+import { documentActions, newDocumentOptions, structure } from "./src/sanity/structure";
 
 // Sanity Studio, embedded in the Next.js app at /studio.
 export default defineConfig({
@@ -15,8 +16,9 @@ export default defineConfig({
   projectId,
   dataset,
   schema: { types: schemaTypes },
+  document: { newDocumentOptions, actions: documentActions },
   plugins: [
-    structureTool(),
+    structureTool({ structure, title: "Contenu" }),
     documentInternationalization({
       supportedLanguages: [
         { id: "en", title: "English" },
@@ -25,6 +27,7 @@ export default defineConfig({
       ],
       schemaTypes: translatedTypes,
     }),
-    visionTool({ defaultApiVersion: apiVersion }),
+    // GROQ playground: useful for the developer, confusing for editors. Shown in development only.
+    ...(process.env.NODE_ENV === "development" ? [visionTool({ defaultApiVersion: apiVersion })] : []),
   ],
 });
