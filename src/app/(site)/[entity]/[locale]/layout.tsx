@@ -23,8 +23,10 @@ type Params = Promise<{ entity: string; locale: string }>;
 const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llamar" };
 
 // Marks the visit so the loading screen only shows on its first page (sessionStorage may be blocked: ignore).
+// On that first page, html[data-preloaded] is also set once the screen has faded out, so pages
+// reached afterwards through the menu (no full reload) don't wait for a loading screen that is gone.
 const PRELOADER_SCRIPT =
-  "try{var d=document.documentElement;if(sessionStorage.getItem('adibone-loaded')){d.setAttribute('data-preloaded','')}sessionStorage.setItem('adibone-loaded','1')}catch(e){}";
+  "(function(){var d=document.documentElement,done=function(){d.setAttribute('data-preloaded','')};try{if(sessionStorage.getItem('adibone-loaded')){done();return}sessionStorage.setItem('adibone-loaded','1')}catch(e){}setTimeout(done,1800)})();";
 
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {

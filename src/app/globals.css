@@ -185,7 +185,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) { transform: scale(.92);
 /* Angled blue/orange bands (brand pattern), sliding in on load */
 .hero-bands span { position: absolute; display: block; transform-origin: right center; }
 .band-blue { right: -8%; top: -40%; width: 46%; height: 70%; background: var(--blue-dark); transform: rotate(-35deg); animation: slide-band 1s var(--ease) both; }
-.band-orange { right: -12%; top: 34%; width: 80%; height: 34px; background: var(--orange); transform: rotate(-35deg); animation: stretch-band 1.3s calc(var(--intro, 0s) + .55s) cubic-bezier(.65, 0, .25, 1) both; }
+.band-orange { right: -12%; top: 34%; width: 80%; height: 34px; background: var(--orange); transform: rotate(-35deg); animation: stretch-band 1s calc(var(--intro, 0s) + .25s) cubic-bezier(.65, 0, .25, 1) both; }
 @keyframes slide-band { from { transform: rotate(-35deg) translateX(30%); opacity: 0; } to { transform: rotate(-35deg); opacity: 1; } }
 /* Stripes stretch out from the right edge on load (transform-origin: right). */
 @keyframes stretch-band { from { transform: rotate(-35deg) scaleX(0); } to { transform: rotate(-35deg) scaleX(1); } }
@@ -291,7 +291,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) { transform: scale(.92);
 .page-hero > .container { position: relative; z-index: 1; }
 /* Same corner ribbon, larger, with a pale blue band running parallel above it.
    Kept to the bottom-right corner: it never touches the header and stays clear of the text column. */
-.page-hero-band { position: absolute; right: -160px; bottom: 90px; width: 520px; height: 22px; background: var(--orange); transform: rotate(-35deg); animation: stretch-band 1.1s calc(var(--intro, 0s) + .45s) cubic-bezier(.65, 0, .25, 1) both; pointer-events: none; }
+.page-hero-band { position: absolute; right: -160px; bottom: 90px; width: 520px; height: 22px; background: var(--orange); transform: rotate(-35deg); animation: stretch-band .9s calc(var(--intro, 0s) + .2s) cubic-bezier(.65, 0, .25, 1) both; pointer-events: none; }
 .page-hero-band::before { content: ""; position: absolute; left: 0; right: 0; bottom: 46px; height: 56px; background: rgba(28, 117, 188, .09); }
 .card-rich { height: 100%; display: flex; flex-direction: column; gap: 4px; }
 .card-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
@@ -618,17 +618,17 @@ main { overflow-x: clip; }
 @keyframes preloader-bar { to { transform: none; } }
 @keyframes preloader-out { to { opacity: 0; visibility: hidden; } }
 html[data-preloaded] .preloader { display: none; }
-/* While the loading screen shows, the hero entrance waits for it. */
-:root { --intro: 1.25s; }
+/* While the loading screen shows (first page of a visit only), the hero entrance waits for it. */
+:root { --intro: 1.15s; }
 html[data-preloaded] { --intro: 0s; }
 
-/* Hero text arrives in sequence on load (pure CSS, no JavaScript needed). */
-@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-.hero-inner > *, .page-hero > .container > * { animation: rise .9s var(--ease) both; }
-.hero-inner > :nth-child(1), .page-hero > .container > :nth-child(1) { animation-delay: calc(var(--intro) + .05s); }
-.hero-inner > :nth-child(2), .page-hero > .container > :nth-child(2) { animation-delay: calc(var(--intro) + .15s); }
-.hero-inner > :nth-child(3), .page-hero > .container > :nth-child(3) { animation-delay: calc(var(--intro) + .3s); }
-.hero-inner > :nth-child(4), .page-hero > .container > :nth-child(4) { animation-delay: calc(var(--intro) + .45s); }
+/* Hero text arrives in sequence on load: short and quick, the whole hero is in place in about .6 s. */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hero-inner > *, .page-hero > .container > * { animation: rise .5s var(--ease) both; }
+.hero-inner > :nth-child(1), .page-hero > .container > :nth-child(1) { animation-delay: var(--intro); }
+.hero-inner > :nth-child(2), .page-hero > .container > :nth-child(2) { animation-delay: calc(var(--intro) + .05s); }
+.hero-inner > :nth-child(3), .page-hero > .container > :nth-child(3) { animation-delay: calc(var(--intro) + .1s); }
+.hero-inner > :nth-child(4), .page-hero > .container > :nth-child(4) { animation-delay: calc(var(--intro) + .15s); }
 
 /* Home hero: three photos cross-fading every 6 s with a slow zoom (18 s cycle). */
 @keyframes hero-slide {
