@@ -554,11 +554,21 @@ html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-he
 html.reveal-ready .method-steps:not(.is-visible) .method-step { opacity: 0; transform: translateY(24px); }
 .method-steps .method-step { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(.35s + var(--i, 0) * 220ms); }
 html.reveal-ready .method-steps[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+/* Tablets and phones: vertical timeline. Numbered blue badges on the left, joined by a line that
+   draws itself downwards in orange; title and text on the right. */
 @media (max-width: 899px) {
-  .method-steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .method-steps { grid-template-columns: 1fr; gap: 0; }
   .method-steps::before, .method-steps::after { display: none; }
+  .method-step { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; padding-bottom: 28px; }
+  /* One connector per step, from its badge down to the next one (none after the last step). */
+  .method-step:not(:last-child)::before, .method-step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line); }
+  .method-step:not(:last-child)::after { background: var(--orange); transform: scaleY(0); transform-origin: top; transition: transform .5s var(--ease); transition-delay: calc(.5s + var(--i, 0) * 220ms); }
+  .method-steps.is-visible .method-step::after, html:not(.reveal-ready) .method-step::after { transform: none; }
+  .method-step:last-child { padding-bottom: 0; }
+  .method-num { grid-row: span 2; position: relative; z-index: 1; width: 44px; height: 44px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; -webkit-text-stroke: 0; font-size: 1rem; box-shadow: 0 0 0 5px #fff; }
+  .method-dot { display: none; }
+  .method-step h3 { margin: 10px 0 4px; }
 }
-@media (max-width: 520px) { .method-steps { grid-template-columns: 1fr; } }
 
 /* ---------- Home: FAQ ---------- */
 .faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
