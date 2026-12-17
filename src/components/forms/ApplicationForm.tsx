@@ -20,11 +20,11 @@ const validate = (form: FormData): Errors => {
 
 // Application with CV upload (job page and spontaneous application on Careers).
 export function ApplicationForm({ strings, job, privacyHref, title }: { strings: FormStrings; job?: string; privacyHref: string; title: string }) {
-  const { formRef, status, errors, globalError, enhanced, onSubmit, clearError } = useAjaxForm("/api/apply", validate);
+  const { formRef, status, errors, globalError, enhanced, demo, onSubmit, clearError } = useAjaxForm("/api/apply", validate);
   const headingId = useId();
 
   if (status === "success") {
-    return <Success title={strings.applySuccess} text={strings.applySuccessText} />;
+    return <Success title={strings.applySuccess} text={strings.applySuccessText} note={demo ? strings.demoNote : undefined} />;
   }
 
   const common = { errors, strings, onInput: clearError };

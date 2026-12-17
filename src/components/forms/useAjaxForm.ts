@@ -16,6 +16,8 @@ export function useAjaxForm(endpoint: string, validate: Validate) {
   const [errors, setErrors] = useState<Errors>({});
   const [globalError, setGlobalError] = useState<ErrorCode | null>(null);
   const [enhanced, setEnhanced] = useState(false);
+  // True when the server is in staging demo mode (nothing was actually emailed).
+  const [demo, setDemo] = useState(false);
 
   // The fill-time anti-spam check starts when the form becomes interactive.
   const startedRef = useRef(0);
@@ -51,8 +53,9 @@ export function useAjaxForm(endpoint: string, validate: Validate) {
       setStatus("sending");
       try {
         const res = await fetch(endpoint, { method: "POST", body: form, headers: { Accept: "application/json" } });
-        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: Errors };
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; demo?: boolean; error?: string; errors?: Errors };
         if (res.ok && data.ok) {
+          setDemo(Boolean(data.demo));
           setStatus("success");
           formRef.current?.reset();
           return;
@@ -88,7 +91,7 @@ export function useAjaxForm(endpoint: string, validate: Validate) {
       return next;
     });
 
-  return { formRef, status, errors, globalError, enhanced, onSubmit, reset, clearError };
+  return { formRef, status, errors, globalError, enhanced, demo, onSubmit, reset, clearError };
 }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

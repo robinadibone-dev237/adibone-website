@@ -10,6 +10,10 @@ export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const firstSegment = pathname.split("/")[1];
 
+  // Link preview images are published under their internal path (/france/fr/opengraph-image-…):
+  // serve them as they are instead of treating "france" as an unknown language.
+  if (/^\/(france|africa)\/(en|fr|es)(\/.*)?\/(opengraph|twitter)-image[^/]*$/.test(pathname)) return NextResponse.next();
+
   if (!isLocale(firstSegment)) {
     // Old WordPress URLs: 301 for real pages, 410 for theme demo content.
     const legacy = legacyRedirect(pathname);

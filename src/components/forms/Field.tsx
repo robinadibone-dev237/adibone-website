@@ -139,7 +139,7 @@ export function SubmitButton({ status, label, sending }: { status: Status; label
   );
 }
 
-export function Success({ title, text, again, onAgain }: { title: string; text: string; again?: string; onAgain?: () => void }) {
+export function Success({ title, text, again, onAgain, note }: { title: string; text: string; again?: string; onAgain?: () => void; note?: string }) {
   return (
     <div className="form-success" role="status" aria-live="polite" tabIndex={-1} ref={(el) => el?.focus()}>
       <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" className="success-check">
@@ -148,6 +148,7 @@ export function Success({ title, text, again, onAgain }: { title: string; text: 
       </svg>
       <h3>{title}</h3>
       <p>{text}</p>
+      {note && <p className="demo-note">{note}</p>}
       {again && onAgain && (
         <button type="button" className="btn btn-secondary" onClick={onAgain}>
           {again}

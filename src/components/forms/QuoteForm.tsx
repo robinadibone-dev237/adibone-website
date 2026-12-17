@@ -18,7 +18,7 @@ export function QuoteForm({ strings, services, budgets, privacyHref, defaultCoun
   privacyHref: string;
   defaultCountry?: string;
 }) {
-  const { formRef, status, errors, globalError, enhanced, onSubmit, reset, clearError } = useAjaxForm("/api/quote", validate);
+  const { formRef, status, errors, globalError, enhanced, demo, onSubmit, reset, clearError } = useAjaxForm("/api/quote", validate);
   const [service, setService] = useState("");
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export function QuoteForm({ strings, services, budgets, privacyHref, defaultCoun
   }, [services]);
 
   if (status === "success") {
-    return <Success title={strings.successTitle} text={strings.successText} again={strings.another} onAgain={reset} />;
+    return <Success title={strings.successTitle} text={strings.successText} again={strings.another} onAgain={reset} note={demo ? strings.demoNote : undefined} />;
   }
 
   const common = { errors, strings, onInput: clearError };

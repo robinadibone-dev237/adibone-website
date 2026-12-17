@@ -3,6 +3,7 @@ import Link from "next/link";
 import careersOffice from "@/assets/hero/careers-office.jpg";
 import contactCall from "@/assets/hero/contact-call.jpg";
 import homeTeam from "@/assets/hero/home-team.jpg";
+import zohoLogo from "@/assets/partners/zoho.svg";
 import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
 import { ArrowIcon, UiIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/StructuredData";
@@ -104,9 +105,15 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
               </li>
             ))}
           </ul>
-          <Link className="link-underline" href={sectionPath(locale, "about")}>
-            {x.about.link} <ArrowIcon size={14} />
-          </Link>
+          <div className="about-footer">
+            <Link className="link-underline" href={sectionPath(locale, "about")}>
+              {x.about.link} <ArrowIcon size={14} />
+            </Link>
+            <span className="partner-inline">
+              <span>{x.about.partnerLabel}</span>
+              <Image src={zohoLogo} alt="Zoho" className="partner-inline-logo" />
+            </span>
+          </div>
         </div>
       </section>
 
@@ -128,6 +135,21 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
           ))}
         </div>
       </div>
+
+      {/* How we work: four steps along a line that draws itself in */}
+      <section className="section container method" aria-labelledby="home-method">
+        <SectionHead eyebrow={x.method.eyebrow} title={x.method.title} id="home-method" />
+        <ol className="method-steps" data-reveal>
+          {x.method.steps.map((step, i) => (
+            <li key={step.title} className="method-step" style={{ "--i": i } as React.CSSProperties}>
+              <span className="method-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span className="method-dot" aria-hidden="true" />
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {/* France / Africa */}
       <section className="section-tint" aria-labelledby="home-group">

@@ -38,8 +38,17 @@ export type Mail = {
   attachments?: { filename: string; content: Buffer; contentType?: string }[];
 };
 
+// Demo mode for the staging site only (FORMS_DEMO=1 and no SMTP): forms answer "sent" and the
+// message is only logged, so the CEO can try the full journey before Zoho is set up.
+// Never set FORMS_DEMO on the production server: real requests would be lost.
+export const isDemoMail = !isMailConfigured && process.env.FORMS_DEMO === "1";
+
 export async function sendMail(mail: Mail): Promise<void> {
   if (!transport) {
+    if (isDemoMail) {
+      console.info("[mail:demo] not sent:", mail.subject);
+      return;
+    }
     if (process.env.NODE_ENV === "production") throw new Error("SMTP is not configured");
     console.info("[mail:dev]", JSON.stringify({ ...mail, attachments: mail.attachments?.map((a) => `${a.filename} (${a.content.length} B)`) }, null, 2));
     return;

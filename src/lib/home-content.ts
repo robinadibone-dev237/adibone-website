@@ -5,12 +5,14 @@ import type { Locale } from "@/i18n/config";
 // FAQ answers must be validated by management before go-live.
 
 type HomeExtra = {
-  about: { eyebrow: string; title: string; text: string; points: string[]; badgeYear: string; badgeText: string; link: string; photoAlt: string };
+  about: { eyebrow: string; title: string; text: string; points: string[]; badgeYear: string; badgeText: string; link: string; photoAlt: string; partnerLabel: string };
   faq: { eyebrow: string; title: string; text: string; cta: string; items: { q: string; a: string }[] };
   final: { title: string; highlight: string; text: string };
   footerWatermark: string;
   // Scrolling keyword strip (services and standards Adibone works with).
   marquee: string[];
+  // How we work: four generic steps (no client or figure claims).
+  method: { eyebrow: string; title: string; steps: { title: string; text: string }[] };
 };
 
 export const homeExtra: Record<Locale, HomeExtra> = {
@@ -29,6 +31,7 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       badgeText: "Colombes, France · Cameroun",
       link: "En savoir plus sur Adibone",
       photoAlt: "Eric Pauwawe, CEO d'Adibone Technology Services",
+      partnerLabel: "Partenaire",
     },
     faq: {
       eyebrow: "FAQ",
@@ -45,6 +48,16 @@ export const homeExtra: Record<Locale, HomeExtra> = {
     },
     final: { title: "Prêt à lancer votre projet ?", highlight: "Parlons-en.", text: "Décrivez-nous votre besoin, un expert revient vers vous." },
     footerWatermark: "depuis 2019",
+    method: {
+      eyebrow: "Notre méthode",
+      title: "Quatre étapes, un seul interlocuteur",
+      steps: [
+        { title: "Écoute", text: "Nous analysons votre contexte, vos contraintes réglementaires et vos objectifs." },
+        { title: "Conception", text: "Nous proposons une solution claire, chiffrée et adaptée à votre organisation." },
+        { title: "Réalisation", text: "Nos équipes mettent en œuvre, testent et sécurisent la solution." },
+        { title: "Suivi", text: "Nous restons à vos côtés : support, maintenance et amélioration continue." },
+      ],
+    },
     marquee: ["IA et conformité", "AI Act", "DORA", "RGPD", "Paiements", "Swift & SEPA", "Cybersécurité", "Cloud", "Zoho Workplace", "DevSecOps", "Infogérance", "Développement sur mesure"],
   },
   en: {
@@ -62,6 +75,7 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       badgeText: "Colombes, France · Cameroon",
       link: "More about Adibone",
       photoAlt: "Eric Pauwawe, CEO of Adibone Technology Services",
+      partnerLabel: "Partner",
     },
     faq: {
       eyebrow: "FAQ",
@@ -78,6 +92,16 @@ export const homeExtra: Record<Locale, HomeExtra> = {
     },
     final: { title: "Ready to start your project?", highlight: "Let's talk.", text: "Tell us what you need and an expert will get back to you." },
     footerWatermark: "since 2019",
+    method: {
+      eyebrow: "How we work",
+      title: "Four steps, one point of contact",
+      steps: [
+        { title: "Listen", text: "We analyse your context, your regulatory constraints and your goals." },
+        { title: "Design", text: "We propose a clear, costed solution that fits your organisation." },
+        { title: "Deliver", text: "Our teams build, test and secure the solution." },
+        { title: "Support", text: "We stay by your side: support, maintenance and continuous improvement." },
+      ],
+    },
     marquee: ["AI and compliance", "AI Act", "DORA", "GDPR", "Payments", "Swift & SEPA", "Cybersecurity", "Cloud", "Zoho Workplace", "DevSecOps", "IT outsourcing", "Custom development"],
   },
   es: {
@@ -95,6 +119,7 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       badgeText: "Colombes, Francia · Camerún",
       link: "Más sobre Adibone",
       photoAlt: "Eric Pauwawe, CEO de Adibone Technology Services",
+      partnerLabel: "Socio",
     },
     faq: {
       eyebrow: "Preguntas frecuentes",
@@ -111,6 +136,16 @@ export const homeExtra: Record<Locale, HomeExtra> = {
     },
     final: { title: "¿Listo para lanzar su proyecto?", highlight: "Hablemos.", text: "Cuéntenos lo que necesita y un experto le responderá." },
     footerWatermark: "desde 2019",
+    method: {
+      eyebrow: "Nuestro método",
+      title: "Cuatro etapas, un solo interlocutor",
+      steps: [
+        { title: "Escucha", text: "Analizamos su contexto, sus restricciones normativas y sus objetivos." },
+        { title: "Diseño", text: "Proponemos una solución clara, presupuestada y adaptada a su organización." },
+        { title: "Ejecución", text: "Nuestros equipos implementan, prueban y aseguran la solución." },
+        { title: "Seguimiento", text: "Seguimos a su lado: soporte, mantenimiento y mejora continua." },
+      ],
+    },
     marquee: ["IA y cumplimiento", "AI Act", "DORA", "RGPD", "Pagos", "Swift & SEPA", "Ciberseguridad", "Nube", "Zoho Workplace", "DevSecOps", "Externalización IT", "Desarrollo a medida"],
   },
 };

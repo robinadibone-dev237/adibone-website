@@ -1,4 +1,5 @@
 import Image from "next/image";
+import zohoLogo from "@/assets/partners/zoho.svg";
 import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
 import type { PortableTextBlock } from "next-sanity";
 import { RichText } from "@/components/RichText";
@@ -91,6 +92,9 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
                 <a className="card partner" href={p.url} target="_blank" rel="noopener noreferrer">
                   {"logo" in p && p.logo?.asset ? (
                     <Image src={urlFor(p.logo).height(80).url()} alt={p.name} width={160} height={40} style={{ objectFit: "contain", width: "auto", height: 40 }} />
+                  ) : /zoho/i.test(p.name) ? (
+                    // Official Zoho logo (zoho.com/branding) until a logo is uploaded in Sanity.
+                    <Image src={zohoLogo} alt="Zoho" className="partner-logo" />
                   ) : (
                     <span className="partner-name">{p.name}</span>
                   )}

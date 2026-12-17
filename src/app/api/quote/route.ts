@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { entityFromHost } from "@/lib/entity";
 import { EMAIL_RE, backLink, clientIp, field, looksLikeSpam, plainResult, rateLimited, wantsJson, type FieldErrors } from "@/lib/forms";
-import { recipientsFor, sendMail } from "@/lib/mail";
+import { isDemoMail, recipientsFor, sendMail } from "@/lib/mail";
 import { serviceLines } from "@/lib/navigation";
 
 // Quote request (spec §5 Contact): name, company, country, service, indicative budget, message.
@@ -71,5 +71,5 @@ export async function POST(request: Request) {
     console.error("[quote] send failed", error);
     return reply(502, { ok: false, error: "send" });
   }
-  return reply(200, { ok: true });
+  return reply(200, { ok: true, demo: isDemoMail });
 }

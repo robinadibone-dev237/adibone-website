@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
+import logo from "@/assets/brand/logo-adibone.png";
 import { body, heading } from "@/app/fonts";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -19,6 +21,10 @@ import "../../../globals.css";
 type Params = Promise<{ entity: string; locale: string }>;
 
 const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llamar" };
+
+// Marks the visit so the loading screen only shows on its first page (sessionStorage may be blocked: ignore).
+const PRELOADER_SCRIPT =
+  "try{var d=document.documentElement;if(sessionStorage.getItem('adibone-loaded')){d.setAttribute('data-preloaded','')}sessionStorage.setItem('adibone-loaded','1')}catch(e){}";
 
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {
@@ -46,8 +52,19 @@ export default async function SiteLayout({ children, params }: { children: React
   const info = await getEntityInfo(entity);
 
   return (
-    <html lang={locale} className={`${heading.variable} ${body.variable}`}>
+    <html lang={locale} className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
       <body>
+        {/* Loading screen like the old site (logo filling with colour), first page of the visit only.
+            The inline script runs before the overlay is parsed, so later pages never flash it. */}
+        <script dangerouslySetInnerHTML={{ __html: PRELOADER_SCRIPT }} />
+        <div className="preloader" aria-hidden="true">
+          <div className="preloader-logo">
+            <Image src={logo} alt="" priority sizes="220px" className="pl-base" />
+            <Image src={logo} alt="" priority sizes="220px" className="pl-fill" />
+          </div>
+          <span className="preloader-pct" />
+          <span className="preloader-bar" />
+        </div>
         <a className="skip-link" href="#main">
           {t.skip}
         </a>
