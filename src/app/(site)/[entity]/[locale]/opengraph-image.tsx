@@ -1,9 +1,8 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { isEntity } from "@/lib/entity";
+import { OG_LOGO } from "./og-logo";
 
 // Link preview image (Google Chat, WhatsApp, LinkedIn, Slack…), in the logo colours.
 // Generated at build time for every entity x language; inner pages inherit it.
@@ -16,8 +15,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ ent
   const locale: Locale = isLocale(raw) ? raw : "fr";
   const t = getDictionary(locale);
   const africa = isEntity(entity) && entity === "africa";
-  const logo = await readFile(join(process.cwd(), "src/assets/brand/logo-adibone.png"));
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+  const logoSrc = OG_LOGO.src;
 
   return new ImageResponse(
     (
