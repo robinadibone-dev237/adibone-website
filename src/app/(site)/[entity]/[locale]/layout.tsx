@@ -23,11 +23,13 @@ const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llam
 
 // The loading screen plays on every full page load (opening the site, reload). Pages reached through
 // the menu never show it: the layout, and so the screen, is not rendered again.
-// Timeline set on <html>: data-preloading at once (page behind not painted), data-preloaded when the
-// screen starts fading (page painted again), data-preloader-gone once it has faded, data-intro-done
-// once the hero has played (menu pages then show their hero at once).
+// Attributes set on <html>, driven by the screen's own fade-out animation (not by timers, which
+// drift when the page is slow to load): data-preloading at once (page behind not painted),
+// data-preloaded when the fade starts (page painted again), data-preloader-gone when it ends,
+// data-intro-done shortly after (menu pages then show their hero at once).
+// Reduced motion: no screen, everything set at once. Safety net: all set after 5 s whatever happens.
 const PRELOADER_SCRIPT =
-  "(function(){var d=document.documentElement,at=function(n,ms){setTimeout(function(){d.setAttribute(n,'')},ms)};d.setAttribute('data-preloading','');at('data-preloaded',1150);at('data-preloader-gone',1800);at('data-intro-done',2600)})();";
+  "(function(){var d=document.documentElement,s=function(n){d.setAttribute(n,'')},done=false,fin=function(){if(done)return;done=true;s('data-preloaded');s('data-preloader-gone');setTimeout(function(){s('data-intro-done')},900)};if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}s('data-preloading');document.addEventListener('animationstart',function(e){if(e.animationName==='preloader-out')s('data-preloaded')});document.addEventListener('animationend',function(e){if(e.animationName==='preloader-out')fin()});setTimeout(fin,5000)})();";
 
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {
