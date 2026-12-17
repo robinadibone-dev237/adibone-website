@@ -7,7 +7,6 @@ import { HeroSlider } from "@/components/interactive/HeroSlider";
 import { CeoSection, TeamSection } from "@/components/pages/People";
 import { JsonLd } from "@/components/StructuredData";
 import { homeExtra } from "@/lib/home-content";
-import { CountUp } from "@/components/interactive/CountUp";
 import { ServiceGrid, StoryCards, serviceIconFor, type StoryCard } from "@/components/templates/shared";
 import { isLocale, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -15,9 +14,6 @@ import { entityOrigin, isEntity, type Entity } from "@/lib/entity";
 import { serviceLines } from "@/lib/navigation";
 import { sanityFetch } from "@/sanity/client";
 import { homeQuery } from "@/sanity/queries";
-
-// Slug of a service line in the current language (menu reference).
-const serviceSlug = (locale: Locale, icon: string) => serviceLines.find((s) => s.icon === icon)?.[locale].slug;
 
 type Home = {
   heroTitle?: string;
@@ -41,7 +37,6 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
   const services = home?.services?.length
     ? home.services.map((s) => ({ ...s, icon: serviceIconFor(locale, s.slug) }))
     : serviceLines.map((s) => ({ ...s[locale], icon: s.icon }));
-  const figures = home?.keyFigures?.length ? home.keyFigures : t.home.figures;
 
   return (
     <>
@@ -54,37 +49,18 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
             eyebrow: t.home.eyebrow,
             title: home?.heroTitle ?? t.home.title,
             text: home?.heroText ?? t.home.text,
-            primary: { href: sectionPath(locale, "contact"), label: t.cta.quote },
-            secondary: { href: sectionPath(locale, "expertise"), label: t.cta.expertise },
           },
           {
             image: contactCall,
             ...x.slides[0],
-            primary: { href: sectionPath(locale, "expertise", serviceSlug(locale, "cloud")), label: x.slides[0].cta },
-            secondary: { href: sectionPath(locale, "contact"), label: t.cta.quote },
           },
           {
             image: careersOffice,
             ...x.slides[1],
-            primary: { href: sectionPath(locale, "expertise", serviceSlug(locale, "code")), label: x.slides[1].cta },
-            secondary: { href: sectionPath(locale, "contact"), label: t.cta.quote },
           },
         ]}
       />
 
-      {/* Key figures, right under the hero */}
-      <section className="stats-band" aria-label={t.home.figuresEyebrow}>
-        <dl className="container stats-grid">
-          {figures.map((f, i) => (
-            <div key={f.label} className="stat" data-reveal style={{ "--i": i } as React.CSSProperties}>
-              <dt>{f.label}</dt>
-              <dd>
-                <CountUp value={f.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
 
       {/* Our team (old site's group photo and team text) */}
       <TeamSection locale={locale} />

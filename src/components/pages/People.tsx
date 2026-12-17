@@ -14,14 +14,14 @@ export function TeamSection({ locale, id, link = true }: { locale: Locale; id?: 
   const partner = homeExtra[locale].about.partnerLabel;
   return (
     <section id={id} className="section container about-teaser team-section" aria-labelledby="team-title">
-      <div className="about-visual team-visual" data-reveal="left">
+      <div className="about-visual team-visual" data-reveal="right">
         <span className="about-square" aria-hidden="true" />
-        <Image src={teamPhoto} alt={c.photoAlt} placeholder="blur" sizes="(max-width: 899px) 92vw, 560px" className="about-photo team-photo" />
+        <Image src={teamPhoto} alt={c.photoAlt} placeholder="blur" sizes="(max-width: 899px) 92vw, 680px" className="about-photo team-photo" />
         <div className="about-badge">
           <strong>{c.badge}</strong>
         </div>
       </div>
-      <div data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>
+      <div className="team-copy" data-reveal="left">
         <p className="eyebrow">{c.eyebrow}</p>
         <h2 id="team-title">{c.title}</h2>
         <p className="about-text">{c.text}</p>
@@ -58,7 +58,7 @@ export function CeoSection({ locale, id }: { locale: Locale; id?: string }) {
   return (
     <section id={id} className="ceo-section" aria-labelledby="ceo-title">
       <div className="container ceo-grid">
-        <div className="ceo-copy" data-reveal="left">
+        <div className="ceo-copy" data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>
           <p className="eyebrow">{c.eyebrow}</p>
           <h2 id="ceo-title">{c.title}</h2>
           <p className="ceo-role">{c.role}</p>
@@ -81,7 +81,7 @@ export function CeoSection({ locale, id }: { locale: Locale; id?: string }) {
             {c.cta} <ArrowIcon />
           </Link>
         </div>
-        <div className="ceo-visual" data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>
+        <div className="ceo-visual" data-reveal="left">
           <span className="ceo-square" aria-hidden="true" />
           <Image src={ceoPhoto} alt={c.photoAlt} placeholder="blur" sizes="(max-width: 899px) 80vw, 420px" className="ceo-photo" />
           <span className="ceo-name">

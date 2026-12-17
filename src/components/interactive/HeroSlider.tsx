@@ -1,7 +1,6 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowIcon } from "../Icons";
 import { SplitWords } from "../SplitWords";
@@ -11,8 +10,6 @@ export type HeroSlide = {
   eyebrow: string;
   title: string;
   text: string;
-  primary: { href: string; label: string };
-  secondary?: { href: string; label: string };
 };
 
 const DELAY = 7000;
@@ -62,9 +59,6 @@ export function HeroSlider({ slides, labels }: { slides: HeroSlide[]; labels: { 
       {slides.map((s, i) => (
         <Image key={i} className={`hero-photo hero-slide${i === index ? " is-active" : ""}`} src={s.image} alt="" fill priority={i === 0} placeholder="blur" sizes="100vw" />
       ))}
-      <div className="hero-bands" aria-hidden="true">
-        <span className="band-orange" />
-      </div>
       <div className="container hero-inner">
         <div className="slides">
           {slides.map((s, i) => {
@@ -85,16 +79,6 @@ export function HeroSlider({ slides, labels }: { slides: HeroSlide[]; labels: { 
                   <SplitWords text={s.title} replay />
                 </Title>
                 <p className="hero-text">{s.text}</p>
-                <div className="actions">
-                  <Link className="btn btn-accent" href={s.primary.href}>
-                    {s.primary.label} <ArrowIcon />
-                  </Link>
-                  {s.secondary && (
-                    <Link className="btn btn-ghost-light" href={s.secondary.href}>
-                      {s.secondary.label}
-                    </Link>
-                  )}
-                </div>
               </div>
             );
           })}
