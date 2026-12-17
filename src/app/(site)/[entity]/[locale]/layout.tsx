@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import logo from "@/assets/brand/logo-adibone.png";
 import { body, heading } from "@/app/fonts";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -17,18 +15,18 @@ import { getPageStrings } from "@/i18n/pages";
 import { entities, entityOrigin, isEntity } from "@/lib/entity";
 import { getEntityInfo, telHref, whatsappHref } from "@/lib/entity-info";
 import "../../../globals.css";
+import "../../../preloader.css";
 
 type Params = Promise<{ entity: string; locale: string }>;
 
 const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llamar" };
 
-// Marks the visit so the loading screen only shows on its first page (sessionStorage may be blocked: ignore).
-// On that first page, html[data-preloaded] is also set once the screen has faded out, so pages
-// reached afterwards through the menu (no full reload) don't wait for a loading screen that is gone.
-// html[data-intro-done] (set ~1 s after the hero has played) turns the hero text entrance off, so pages
-// reached through the menu show their hero content at once instead of fading it in again.
+// The loading screen plays on every full page load (opening the site, reload). Pages reached through
+// the menu never show it: the layout, and so the screen, is not rendered again.
+// Once it has faded out, html[data-preloaded] removes it and resets the hero delay, and
+// html[data-intro-done] turns the hero text entrance off, so menu pages show their hero at once.
 const PRELOADER_SCRIPT =
-  "(function(){var d=document.documentElement,done=function(){d.setAttribute('data-preloaded','')},intro=function(ms){setTimeout(function(){d.setAttribute('data-intro-done','')},ms)};try{if(sessionStorage.getItem('adibone-loaded')){done();intro(1000);return}sessionStorage.setItem('adibone-loaded','1')}catch(e){}setTimeout(done,1800);intro(2600)})();";
+  "(function(){var d=document.documentElement;setTimeout(function(){d.setAttribute('data-preloaded','')},1800);setTimeout(function(){d.setAttribute('data-intro-done','')},2600)})();";
 
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {
@@ -62,10 +60,7 @@ export default async function SiteLayout({ children, params }: { children: React
             The inline script runs before the overlay is parsed, so later pages never flash it. */}
         <script dangerouslySetInnerHTML={{ __html: PRELOADER_SCRIPT }} />
         <div className="preloader" aria-hidden="true">
-          <div className="preloader-logo">
-            <Image src={logo} alt="" priority sizes="220px" className="pl-base" />
-            <Image src={logo} alt="" priority sizes="220px" className="pl-fill" />
-          </div>
+          <div className="preloader-logo" />
           <span className="preloader-pct" />
           <span className="preloader-bar" />
         </div>

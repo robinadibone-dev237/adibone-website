@@ -78,6 +78,7 @@ export function RegionPicker({ locale, entity, labels, variant = "dropdown" }: {
           {locales.map((l) => (
             <li key={l}>
               <a href={pathInLocale(pathname, l, alternates)} hrefLang={l} lang={l} aria-current={l === locale} className="region-option">
+                <span className={`flag flag-${l}`} aria-hidden="true" />
                 <span className="code">{localeLabels[l]}</span>
                 {languageNames[l]}
               </a>
@@ -97,7 +98,7 @@ export function RegionPicker({ locale, entity, labels, variant = "dropdown" }: {
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
         </svg>
-        {labels.entity[entity]} <span className="sep">|</span> {localeLabels[locale]}
+        {labels.entity[entity]} <span className="sep">|</span> <span className={`flag flag-${locale}`} aria-hidden="true" /> {localeLabels[locale]}
       </button>
       <div id={panelId} className="region-panel" hidden={!open}>
         {panel}

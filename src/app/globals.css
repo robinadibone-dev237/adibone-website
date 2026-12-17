@@ -106,6 +106,17 @@ body.no-scroll { overflow: hidden; }
 .region-option .dot { width: 8px; height: 8px; border-radius: 50%; border: 2px solid currentColor; }
 .region-option[aria-current="true"] .dot { background: currentColor; }
 .region-option .code { font-size: .75rem; font-weight: 700; width: 26px; color: var(--muted); }
+/* Small colour chips in each language's flag colours (simplified, not the full flags). */
+.flag { display: inline-block; flex: none; width: 18px; height: 13px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(31, 41, 51, .15); vertical-align: -2px; }
+.flag-fr { background: linear-gradient(90deg, #0055a4 0 33.4%, #fff 33.4% 66.6%, #ef4135 66.6%); }
+.flag-es { background: linear-gradient(#aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%); }
+.flag-en { background:
+  linear-gradient(#c8102e, #c8102e) center / 100% 2px no-repeat,
+  linear-gradient(#c8102e, #c8102e) center / 2px 100% no-repeat,
+  linear-gradient(#fff, #fff) center / 100% 4px no-repeat,
+  linear-gradient(#fff, #fff) center / 4px 100% no-repeat,
+  #012169; }
+.region-button .flag { margin-right: -2px; }
 .badge-sm { font-size: .6rem; font-weight: 700; background: var(--blue); color: #fff; border-radius: 999px; padding: 2px 6px; }
 @keyframes pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
@@ -602,13 +613,10 @@ main { overflow-x: clip; }
 
 /* Loading screen (first page of a visit): the logo fills with colour from the bottom, with a
    percentage and a thin orange bar, then the screen fades out by itself (CSS only, never stuck).
-   Later pages of the visit get html[data-preloaded] from an inline script and skip it. */
+   It plays on every full page load; menu navigation never re-renders it. */
 @property --pct { syntax: "<integer>"; inherits: false; initial-value: 0; }
 .preloader { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 14px; background: #fff; animation: preloader-out .45s 1.25s var(--ease) forwards; }
-.preloader-logo { position: relative; width: min(220px, 60vw); }
-.preloader-logo img { display: block; width: 100%; height: auto; }
-.pl-base { filter: grayscale(1); opacity: .18; }
-.pl-fill { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); animation: preloader-fill 1.1s .1s cubic-bezier(.65, 0, .35, 1) forwards; }
+/* The logo itself (embedded image + fill animation) is in src/app/preloader.css. */
 .preloader-pct { font-size: .8rem; font-weight: 700; letter-spacing: .12em; color: var(--muted); animation: preloader-count 1.1s .1s cubic-bezier(.65, 0, .35, 1) forwards; counter-reset: pct var(--pct); }
 .preloader-pct::after { content: counter(pct) "%"; }
 .preloader-bar { width: min(180px, 50vw); height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; position: relative; }
