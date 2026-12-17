@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -20,9 +21,11 @@ export function storyClient(story: StoryCard): string | undefined {
   return story.anonymised ? story.anonymousLabel : story.clientName;
 }
 
-export function PageHero({ eyebrow, title, lead, children }: { eyebrow?: string; title: string; lead?: string; children?: React.ReactNode }) {
+// `image`: optional photo background (shown in black and white under a brand-blue veil, white text).
+export function PageHero({ eyebrow, title, lead, image, children }: { eyebrow?: string; title: string; lead?: string; image?: StaticImageData; children?: React.ReactNode }) {
   return (
-    <section className="page-hero section">
+    <section className={`page-hero section${image ? " page-hero-photo" : ""}`}>
+      {image && <Image className="hero-photo" src={image} alt="" fill priority placeholder="blur" sizes="100vw" />}
       <div className="page-hero-band" aria-hidden="true" />
       <div className="container">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}

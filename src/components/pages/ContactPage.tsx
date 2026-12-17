@@ -1,4 +1,5 @@
 import { QuoteForm } from "@/components/forms/QuoteForm";
+import heroImage from "@/assets/hero/contact-call.jpg";
 import { PageHero } from "@/components/templates/shared";
 import { legalPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -26,7 +27,7 @@ export async function ContactPage({ locale, entity }: { locale: Locale; entity: 
 
   return (
     <>
-      <PageHero eyebrow={s.contact.eyebrow} title={page?.title ?? s.contact.title} lead={page?.intro ?? s.contact.lead} />
+      <PageHero eyebrow={s.contact.eyebrow} title={page?.title ?? s.contact.title} lead={page?.intro ?? s.contact.lead} image={heroImage} />
       <div className="container section contact-layout">
         <section className="form-card" aria-labelledby="quote-title" id="form">
           <h2 id="quote-title" className="form-title">{s.contact.formTitle}</h2>

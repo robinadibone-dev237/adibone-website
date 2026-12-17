@@ -2,6 +2,7 @@ import Image from "next/image";
 import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
 import type { PortableTextBlock } from "next-sanity";
 import { RichText } from "@/components/RichText";
+import heroImage from "@/assets/hero/texture-data.jpg";
 import { ContactBand, PageHero } from "@/components/templates/shared";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -31,7 +32,7 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
 
   return (
     <>
-      <PageHero eyebrow={s.about.eyebrow} title={page?.title ?? s.about.title} lead={page?.intro ?? s.about.lead} />
+      <PageHero eyebrow={s.about.eyebrow} title={page?.title ?? s.about.title} lead={page?.intro ?? s.about.lead} image={heroImage} />
 
       <nav className="container anchor-nav" aria-label={s.about.eyebrow}>
         <a href="#history">{s.about.history}</a>

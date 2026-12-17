@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { ArrowIcon } from "@/components/Icons";
+import heroImage from "@/assets/hero/careers-office.jpg";
 import { PageHero } from "@/components/templates/shared";
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
 import { getPageStrings } from "@/i18n/pages";
@@ -30,7 +31,7 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
 
   return (
     <>
-      <PageHero eyebrow={s.careers.eyebrow} title={page?.title ?? s.careers.title} lead={page?.intro ?? s.careers.lead}>
+      <PageHero eyebrow={s.careers.eyebrow} title={page?.title ?? s.careers.title} lead={page?.intro ?? s.careers.lead} image={heroImage}>
         <p>
           <a className="btn btn-primary" href="#apply">{s.form.spontaneousTitle} <ArrowIcon /></a>
         </p>

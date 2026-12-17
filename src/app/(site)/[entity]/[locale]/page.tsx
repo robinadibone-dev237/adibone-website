@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import heroImage from "@/assets/hero/home-team.jpg";
 import { ArrowIcon } from "@/components/Icons";
 import { CountUp } from "@/components/interactive/CountUp";
 import { ServiceGrid, StoryCards, serviceIconFor, type StoryCard } from "@/components/templates/shared";
@@ -36,8 +38,8 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
     <>
       {/* Hero */}
       <section className="hero">
+        <Image className="hero-photo" src={heroImage} alt="" fill priority placeholder="blur" sizes="100vw" />
         <div className="hero-bands" aria-hidden="true">
-          <span className="band-blue" />
           <span className="band-orange" />
         </div>
         <div className="container hero-inner">

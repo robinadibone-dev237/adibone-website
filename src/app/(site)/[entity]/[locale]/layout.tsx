@@ -8,14 +8,16 @@ import { RevealObserver } from "@/components/interactive/RevealObserver";
 import { ScrollUI } from "@/components/interactive/ScrollUI";
 import { WhatsAppButton } from "@/components/interactive/WhatsAppButton";
 import { JsonLd, organizationLd } from "@/components/StructuredData";
-import { isLocale, legalPath, locales } from "@/i18n/config";
+import { isLocale, legalPath, locales, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { entities, entityOrigin, isEntity } from "@/lib/entity";
-import { getEntityInfo } from "@/lib/entity-info";
+import { getEntityInfo, telHref, whatsappHref } from "@/lib/entity-info";
 import "../../../globals.css";
 
 type Params = Promise<{ entity: string; locale: string }>;
+
+const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llamar" };
 
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {
@@ -53,7 +55,18 @@ export default async function SiteLayout({ children, params }: { children: React
           {children}
         </main>
         <Footer locale={locale} entity={entity} />
-        <ScrollUI backToTopLabel={t.backToTop} />
+        <ScrollUI
+          backToTopLabel={t.backToTop}
+          quick={{
+            quoteHref: sectionPath(locale, "contact"),
+            quoteLabel: t.cta.quote,
+            second: info.phones[0]
+              ? { href: telHref(info.phones[0]), label: callLabel[locale] }
+              : info.whatsapp
+                ? { href: whatsappHref(info.whatsapp, s.whatsapp.text), label: "WhatsApp", external: true }
+                : undefined,
+          }}
+        />
         {entity === "africa" && info.whatsapp && <WhatsAppButton number={info.whatsapp} label={s.whatsapp.label} text={s.whatsapp.text} />}
         <AudienceNotice strings={s.notice} moreHref={legalPath(locale, "cookies")} />
         <Analytics />

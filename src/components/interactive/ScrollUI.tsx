@@ -1,16 +1,35 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowIcon } from "../Icons";
 
-// One throttled scroll listener drives three things:
+export type QuickActions = {
+  quoteHref: string;
+  quoteLabel: string;
+  // Phone call (France) or WhatsApp chat (Africa), when the entity has one.
+  second?: { href: string; label: string; external?: boolean };
+};
+
+// One throttled scroll listener drives four things:
 // - html[data-scrolled] (header shadow and compact height),
 // - the reading progress bar under the header,
-// - the back-to-top button with its progress ring.
-export function ScrollUI({ backToTopLabel }: { backToTopLabel: string }) {
+// - the back-to-top button with its progress ring,
+// - on phones, the bottom action bar (quote + call), shown once the hero is passed.
+export function ScrollUI({ backToTopLabel, quick }: { backToTopLabel: string; quick?: QuickActions }) {
   const barRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
   const [showTop, setShowTop] = useState(false);
+  const pathname = usePathname();
+  // Not on the contact page itself: the quote form is already there.
+  const quickEnabled = !!quick && !pathname.endsWith(quick.quoteHref);
+  const showQuick = quickEnabled && showTop;
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-actionbar", showQuick);
+    return () => document.documentElement.removeAttribute("data-actionbar");
+  }, [showQuick]);
 
   useEffect(() => {
     let frame = 0;
@@ -55,6 +74,18 @@ export function ScrollUI({ backToTopLabel }: { backToTopLabel: string }) {
         </svg>
         <ArrowIcon direction="up" size={18} />
       </button>
+      {quickEnabled && quick && (
+        <div className={`mobile-actions${showQuick ? " is-visible" : ""}`} inert={!showQuick}>
+          {quick.second && (
+            <a className="btn btn-secondary" href={quick.second.href} {...(quick.second.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              {quick.second.label}
+            </a>
+          )}
+          <Link className="btn btn-accent" href={quick.quoteHref}>
+            {quick.quoteLabel} <ArrowIcon size={14} />
+          </Link>
+        </div>
+      )}
     </>
   );
 }
