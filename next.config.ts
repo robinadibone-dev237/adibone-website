@@ -9,6 +9,9 @@ try {
 
 const isDev = process.env.NODE_ENV === "development";
 
+// Staging: keep search engines out of every page, the Studio included.
+const noindex = process.env.NEXT_PUBLIC_NOINDEX === "1";
+
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -47,6 +50,7 @@ const nextConfig: NextConfig = {
     return [
       // The embedded Studio needs a looser policy; the public site gets the strict one.
       { source: "/((?!studio).*)", headers: securityHeaders },
+      ...(noindex ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
     ];
   },
   // 301/410 from the old WordPress site are handled in src/middleware.ts (src/lib/legacy.ts).

@@ -9,14 +9,15 @@ export function isEntity(value: string | undefined): value is Entity {
   return !!value && (entities as readonly string[]).includes(value);
 }
 
-export function entityFromHost(host: string | null): Entity {
-  const hostname = (host ?? "").split(":")[0].toLowerCase();
-  // Works in production (africa.adibone-ts.com) and locally (africa.localhost:3000).
-  return hostname.startsWith("africa.") ? "africa" : "france";
-}
-
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://adibone-ts.com";
 const africaHost = process.env.NEXT_PUBLIC_AFRICA_HOST ?? "africa.adibone-ts.com";
+
+export function entityFromHost(host: string | null): Entity {
+  const hostname = (host ?? "").split(":")[0].toLowerCase();
+  // "africa." prefix: production (africa.adibone-ts.com) and local (africa.localhost:3000).
+  // Exact match on NEXT_PUBLIC_AFRICA_HOST: staging hosts such as adibone-africa.vercel.app.
+  return hostname.startsWith("africa.") || hostname === africaHost.toLowerCase() ? "africa" : "france";
+}
 
 export function entityOrigin(entity: Entity): string {
   if (entity === "france") return siteUrl;
