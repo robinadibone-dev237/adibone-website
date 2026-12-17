@@ -531,6 +531,15 @@ html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-he
 .faq-toggle { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--blue); transition: transform .3s var(--ease), background-color .2s, border-color .2s; }
 .faq-item[open] .faq-toggle { transform: rotate(45deg); background: var(--orange); border-color: var(--orange); color: var(--ink); }
 .faq-item p { margin: -6px 0 22px; max-width: 640px; color: var(--muted); }
+/* Smooth open and close: the answer's height slides (Chrome, Edge) and its text fades in
+   everywhere. Browsers without ::details-content still get the fade on opening. */
+:root { interpolate-size: allow-keywords; }
+.faq-item::details-content { block-size: 0; overflow: hidden; transition: block-size .45s var(--ease), content-visibility .45s allow-discrete; }
+.faq-item[open]::details-content { block-size: auto; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.faq-item[open] p { animation: faq-in .45s .05s var(--ease) both; }
+.faq-item summary { transition: color .2s; }
+.faq-item[open] summary { color: var(--blue); }
 @media (max-width: 899px) { .faq { grid-template-columns: 1fr; } }
 
 /* ---------- Home: final call to action with outlined watermark ---------- */

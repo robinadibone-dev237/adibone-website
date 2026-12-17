@@ -183,7 +183,8 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
           </div>
           <div className="faq-list" data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>
             {x.faq.items.map((item, i) => (
-              <details key={item.q} className="faq-item" open={i === 0}>
+              // Same `name`: opening one answer closes the others (exclusive accordion).
+              <details key={item.q} className="faq-item" name="home-faq" open={i === 0}>
                 <summary>
                   {item.q}
                   <span className="faq-toggle"><UiIcon name="plus" size={16} /></span>
