@@ -5,8 +5,9 @@ import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import type { Entity } from "@/lib/entity";
 import { getEntityInfo, telHref, type EntityInfo } from "@/lib/entity-info";
+import { homeExtra } from "@/lib/home-content";
 import { buildMenu } from "@/lib/navigation";
-import { SocialIcon } from "./Icons";
+import { SocialIcon, UiIcon } from "./Icons";
 
 // Social accounts taken from the old site (adibone-ts.com, 16 Dec 2026). LinkedIn first (spec §2).
 const socials = [
@@ -39,16 +40,33 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
           <div key={e}>
             <h2 className="footer-title">{info.legalName}</h2>
             <address>
-              {info.addressLines.map((line) => (
-                <span key={line}>{line}<br /></span>
-              ))}
-              {e === "africa" ? t.home.africaWhere : t.entity.france}
-              {info.phones.map((p) => (
-                <span key={p}><br /><a href={telHref(p)}>{p}</a></span>
-              ))}
-              {info.email && (
-                <><br /><a href={`mailto:${info.email}`}>{info.email}</a></>
-              )}
+              <ul className="contact-list">
+                <li>
+                  <UiIcon name="pin" />
+                  <span>
+                    {info.addressLines.map((line) => (
+                      <span key={line}>{line}<br /></span>
+                    ))}
+                    {e === "africa" ? t.home.africaWhere : t.entity.france}
+                  </span>
+                </li>
+                {info.phones.length > 0 && (
+                  <li>
+                    <UiIcon name="phone" />
+                    <span>
+                      {info.phones.map((p, i) => (
+                        <span key={p}>{i > 0 && <br />}<a href={telHref(p)}>{p}</a></span>
+                      ))}
+                    </span>
+                  </li>
+                )}
+                {info.email && (
+                  <li>
+                    <UiIcon name="mail" />
+                    <a href={`mailto:${info.email}`}>{info.email}</a>
+                  </li>
+                )}
+              </ul>
             </address>
             {e === "france" && <p className="muted-light">{t.hours}</p>}
           </div>
@@ -85,6 +103,7 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
           </ul>
         </div>
       </div>
+      <span className="footer-watermark" aria-hidden="true">{homeExtra[locale].footerWatermark}</span>
       <div className="container footer-bottom">
         <span>© {year} Adibone Technology Services</span>
         <nav className="footer-legal" aria-label={s.legal.pages.notice}>

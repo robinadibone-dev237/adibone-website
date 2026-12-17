@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import heroImage from "@/assets/hero/home-team.jpg";
-import { ArrowIcon } from "@/components/Icons";
+import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
+import { ArrowIcon, UiIcon } from "@/components/Icons";
+import { JsonLd } from "@/components/StructuredData";
+import { homeExtra } from "@/lib/home-content";
 import { CountUp } from "@/components/interactive/CountUp";
 import { ServiceGrid, StoryCards, serviceIconFor, type StoryCard } from "@/components/templates/shared";
 import { isLocale, sectionPath, type Locale } from "@/i18n/config";
@@ -27,6 +30,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
   const { entity, locale } = await params;
   if (!isEntity(entity) || !isLocale(locale)) return null;
   const t = getDictionary(locale);
+  const x = homeExtra[locale];
   const home = await sanityFetch<Home>(homeQuery, { locale, entity }, null);
 
   const services = home?.services?.length
@@ -57,6 +61,48 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         </div>
       </section>
 
+      {/* Key figures, right under the hero */}
+      <section className="stats-band" aria-label={t.home.figuresEyebrow}>
+        <dl className="container stats-grid">
+          {figures.map((f, i) => (
+            <div key={f.label} className="stat" data-reveal style={{ "--i": i } as React.CSSProperties}>
+              <dt>{f.label}</dt>
+              <dd>
+                <CountUp value={f.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* About teaser */}
+      <section className="section container about-teaser" aria-labelledby="home-about">
+        <div className="about-visual" data-reveal>
+          <span className="about-square" aria-hidden="true" />
+          <Image src={ceoPhoto} alt={x.about.photoAlt} placeholder="blur" sizes="(max-width: 899px) 90vw, 460px" className="about-photo" />
+          <div className="about-badge">
+            <strong>{x.about.badgeYear}</strong>
+            <span>{x.about.badgeText}</span>
+          </div>
+        </div>
+        <div data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+          <p className="eyebrow">{x.about.eyebrow}</p>
+          <h2 id="home-about">{x.about.title}</h2>
+          <p className="about-text">{x.about.text}</p>
+          <ul className="check-list">
+            {x.about.points.map((p) => (
+              <li key={p}>
+                <span className="check-box"><UiIcon name="check" size={14} /></span>
+                {p}
+              </li>
+            ))}
+          </ul>
+          <Link className="link-underline" href={sectionPath(locale, "about")}>
+            {x.about.link} <ArrowIcon size={14} />
+          </Link>
+        </div>
+      </section>
+
       {/* Service lines */}
       <section className="section container" aria-labelledby="home-expertise">
         <SectionHead eyebrow={t.home.expertiseEyebrow} title={t.home.expertiseTitle} id="home-expertise" />
@@ -84,23 +130,6 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         </section>
       ) : null}
 
-      {/* Key figures */}
-      <section className="figures" aria-label={t.home.figuresEyebrow}>
-        <div className="container">
-          <p className="eyebrow eyebrow-light">{t.home.figuresEyebrow}</p>
-          <dl className="figures-grid">
-            {figures.map((f, i) => (
-              <div key={f.label} className="figure" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <dt>{f.label}</dt>
-                <dd>
-                  <CountUp value={f.value} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
       {/* Latest articles */}
       {home?.articles?.length ? (
         <section className="section container" aria-labelledby="home-insights">
@@ -121,12 +150,47 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         </section>
       ) : null}
 
-      {/* Final call to action */}
-      <section className="section container">
-        <div className="cta-band" data-reveal>
+      {/* FAQ: native <details>, works without JavaScript */}
+      <section className="section-tint" aria-labelledby="home-faq">
+        <div className="container section faq">
+          <div className="faq-intro" data-reveal>
+            <p className="eyebrow">{x.faq.eyebrow}</p>
+            <h2 id="home-faq">{x.faq.title}</h2>
+            <p className="muted">{x.faq.text}</p>
+            <Link className="btn btn-primary" href={sectionPath(locale, "contact")}>
+              {x.faq.cta} <ArrowIcon />
+            </Link>
+          </div>
+          <div className="faq-list" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            {x.faq.items.map((item, i) => (
+              <details key={item.q} className="faq-item" open={i === 0}>
+                <summary>
+                  {item.q}
+                  <span className="faq-toggle"><UiIcon name="plus" size={16} /></span>
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: x.faq.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+        }}
+      />
+
+      {/* Final call to action, full width, brand name as an outlined watermark */}
+      <section className="final-cta" aria-labelledby="home-final">
+        <span className="final-watermark" aria-hidden="true">ADIBONE</span>
+        <div className="container final-inner" data-reveal>
           <div>
-            <h2>{t.home.finalTitle}</h2>
-            <p>{t.home.finalText}</p>
+            <h2 id="home-final">
+              {x.final.title} <span>{x.final.highlight}</span>
+            </h2>
+            <p>{x.final.text}</p>
           </div>
           <Link className="btn btn-accent" href={sectionPath(locale, "contact")}>
             {t.cta.quote} <ArrowIcon />

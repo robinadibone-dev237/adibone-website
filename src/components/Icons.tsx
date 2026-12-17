@@ -49,6 +49,22 @@ export function ArrowIcon({ size = 16, direction = "down-right" }: { size?: numb
   );
 }
 
+const ui = {
+  pin: "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  plus: "M12 5v14M5 12h14",
+} as const;
+
+export function UiIcon({ name, size = 18 }: { name: keyof typeof ui; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ui[name]} />
+    </svg>
+  );
+}
+
 const social = {
   linkedin: "M6 9v9M6 6v.01M10 18v-5a3 3 0 0 1 6 0v5M10 9v9",
   facebook: "M14 21v-8h3l.5-3.5H14V7.75c0-1 .3-1.75 1.75-1.75H17.6V3.1A24 24 0 0 0 15 3c-2.6 0-4.4 1.6-4.4 4.5v2H8V13h2.6v8",
