@@ -488,8 +488,9 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) { transform: scale(.92);
   .hero .hero-title { font-size: 1.85rem; margin-bottom: 1.4rem; }
   .hero-controls { margin-top: 28px; gap: 10px; }
   .hero-arrow { width: 40px; height: 40px; }
-  .hero .actions { flex-wrap: nowrap; gap: 10px; }
-  .hero .actions .btn { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; padding: 11px 12px; font-size: .92rem; gap: 6px; }
+  /* Side by side only when both fit at their natural width; otherwise they stack, full width. */
+  .hero .actions { flex-wrap: wrap; gap: 10px; }
+  .hero .actions .btn { flex: 1 1 auto; justify-content: center; text-align: center; padding: 11px 14px; font-size: .92rem; gap: 6px; white-space: nowrap; }
 }
 
 /* ---------- Transparent header over photo heroes ----------
