@@ -23,10 +23,11 @@ const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llam
 
 // The loading screen plays on every full page load (opening the site, reload). Pages reached through
 // the menu never show it: the layout, and so the screen, is not rendered again.
-// Once it has faded out, html[data-preloaded] removes it and resets the hero delay, and
-// html[data-intro-done] turns the hero text entrance off, so menu pages show their hero at once.
+// Timeline set on <html>: data-preloading at once (page behind not painted), data-preloaded when the
+// screen starts fading (page painted again), data-preloader-gone once it has faded, data-intro-done
+// once the hero has played (menu pages then show their hero at once).
 const PRELOADER_SCRIPT =
-  "(function(){var d=document.documentElement;setTimeout(function(){d.setAttribute('data-preloaded','')},1800);setTimeout(function(){d.setAttribute('data-intro-done','')},2600)})();";
+  "(function(){var d=document.documentElement,at=function(n,ms){setTimeout(function(){d.setAttribute(n,'')},ms)};d.setAttribute('data-preloading','');at('data-preloaded',1150);at('data-preloader-gone',1800);at('data-intro-done',2600)})();";
 
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {

@@ -457,7 +457,8 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) { transform: scale(.92);
 /* ---------- Photo heroes ----------
    Photos are shown in black and white under a brand-blue veil, so any picture (and the coloured
    shapes printed on the old site's images) takes the brand colours and the white text stays readable. */
-.hero-photo { object-fit: cover; object-position: 60% 40%; filter: grayscale(1) contrast(1.05); z-index: 0; }
+/* The photo files are already black and white (src/assets/hero): no CSS filter to recompute on every frame. */
+.hero-photo { object-fit: cover; object-position: 60% 40%; z-index: 0; }
 .hero::after, .page-hero-photo::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(100deg, rgba(21, 90, 145, .9) 0%, rgba(28, 117, 188, .82) 45%, rgba(28, 117, 188, .5) 100%); }
 .hero .hero-bands { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -625,10 +626,13 @@ main { overflow-x: clip; }
 @keyframes preloader-count { to { --pct: 100; } }
 @keyframes preloader-bar { to { transform: none; } }
 @keyframes preloader-out { to { opacity: 0; visibility: hidden; } }
-html[data-preloaded] .preloader { display: none; }
-/* While the loading screen shows (first page of a visit only), the hero entrance waits for it. */
+html[data-preloader-gone] .preloader { display: none; }
+/* While the loading screen covers the page, the page behind it is not painted (it still loads),
+   so the browser spends its frames on the logo. Only with JavaScript (attributes set by the inline
+   script in the layout): without it, nothing is ever hidden. */
+html[data-preloading]:not([data-preloaded]) :is(main, .site-footer) { visibility: hidden; }
+/* The hero entrance waits for the loading screen. */
 :root { --intro: 1.15s; }
-html[data-preloaded] { --intro: 0s; }
 
 /* Hero text arrives in sequence on load: short and quick, the whole hero is in place in about .6 s. */
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
