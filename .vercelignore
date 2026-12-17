@@ -1,0 +1,8 @@
+# Never upload local secrets or build leftovers to Vercel.
+.env*.local
+.env
+.next
+node_modules
+backups
+seed-preview.json
+tsconfig.tsbuildinfo
