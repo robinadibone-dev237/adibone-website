@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "sanity:deploy-schema": "sanity schema deploy",
     "sanity:export": "sanity dataset export production backups/production.tar.gz",
-    "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts"
+    "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "deploy:staging": "npx vercel deploy --prod --yes"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "^5.3.1",

@@ -15,3 +15,6 @@ dist/
 
 # Seed dry-run output
 seed-preview.json
+
+# Vercel CLI link (project id, local only)
+.vercel
