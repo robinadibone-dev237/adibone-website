@@ -82,19 +82,6 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         </dl>
       </section>
 
-      {/* Scrolling keyword strip (decorative: the same words are in the menu and the service cards) */}
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[0, 1].map((copy) => (
-            <ul key={copy}>
-              {x.marquee.map((word) => (
-                <li key={word}>{word}</li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
-
       {/* About teaser */}
       <section className="section container about-teaser" aria-labelledby="home-about">
         <div className="about-visual" data-reveal="left">
@@ -128,6 +115,19 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         <SectionHead eyebrow={t.home.expertiseEyebrow} title={t.home.expertiseTitle} id="home-expertise" />
         <ServiceGrid locale={locale} services={services} />
       </section>
+
+      {/* Scrolling keyword strip, right after the services it summarises (decorative: same words as the cards) */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy}>
+              {x.marquee.map((word) => (
+                <li key={word}>{word}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
 
       {/* France / Africa */}
       <section className="section-tint" aria-labelledby="home-group">

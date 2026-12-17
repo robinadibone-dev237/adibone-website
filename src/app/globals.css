@@ -445,10 +445,10 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) { transform: scale(.92);
    shapes printed on the old site's images) takes the brand colours and the white text stays readable. */
 .hero-photo { object-fit: cover; object-position: 60% 40%; filter: grayscale(1) contrast(1.05); z-index: 0; }
 .hero::after, .page-hero-photo::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(100deg, rgba(15, 63, 102, .96) 0%, rgba(21, 90, 145, .9) 45%, rgba(28, 117, 188, .62) 100%); }
+  background: linear-gradient(100deg, rgba(21, 90, 145, .9) 0%, rgba(28, 117, 188, .82) 45%, rgba(28, 117, 188, .5) 100%); }
 .hero .hero-bands { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .hero-inner { z-index: 2; }
-.page-hero-photo { background: var(--blue-deep); color: #fff; }
+.page-hero-photo { background: var(--blue); color: #fff; }
 .page-hero-photo > .container { z-index: 2; }
 .page-hero-photo .page-hero-band { z-index: 1; }
 .page-hero-photo .page-hero-band::before { background: rgba(255, 255, 255, .1); }
@@ -457,7 +457,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) { transform: scale(.92);
 .page-hero-photo .btn-primary { background: var(--orange); border-color: var(--orange); color: var(--ink); }
 @media (max-width: 640px) {
   /* Narrow screens: the text covers the whole photo, so the veil is even. */
-  .hero::after, .page-hero-photo::after { background: rgba(15, 63, 102, .9); }
+  .hero::after, .page-hero-photo::after { background: rgba(21, 90, 145, .84); }
   .hero .actions .btn { flex: 1 1 100%; justify-content: center; }
 }
 
@@ -503,7 +503,7 @@ html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-he
 .about-visual { position: relative; padding: 24px 0 0 24px; max-width: 440px; margin-bottom: 28px; }
 .about-square { position: absolute; left: 0; top: 0; width: 120px; height: 120px; background: var(--orange); border-radius: 4px; }
 .about-photo { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; border-radius: var(--radius); }
-.about-badge { position: absolute; right: -28px; bottom: -28px; display: flex; flex-direction: column; gap: 4px; background: var(--blue-deep); color: #fff; padding: 22px 26px; border-radius: var(--radius); box-shadow: 0 18px 40px rgba(15, 63, 102, .28); }
+.about-badge { position: absolute; right: -28px; bottom: -28px; display: flex; flex-direction: column; gap: 4px; background: var(--blue); color: #fff; padding: 22px 26px; border-radius: var(--radius); box-shadow: 0 18px 40px rgba(28, 117, 188, .3); }
 .about-badge strong { font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1; color: var(--orange); }
 .about-badge span { font-size: .92rem; color: rgba(255, 255, 255, .85); }
 .about-teaser h2 { margin: 6px 0 16px; }
@@ -534,7 +534,7 @@ html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-he
 @media (max-width: 899px) { .faq { grid-template-columns: 1fr; } }
 
 /* ---------- Home: final call to action with outlined watermark ---------- */
-.final-cta { position: relative; overflow: hidden; background: var(--blue-deep); color: #fff; padding-block: clamp(56px, 8vw, 104px); }
+.final-cta { position: relative; overflow: hidden; background: var(--blue); color: #fff; padding-block: clamp(56px, 8vw, 104px); }
 .final-watermark { position: absolute; right: -1%; bottom: -.2em; font-family: var(--font-heading); font-weight: 800; font-size: clamp(6rem, 19vw, 16rem); line-height: 1; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1.5px rgba(251, 176, 64, .28); white-space: nowrap; pointer-events: none; user-select: none; }
 .final-inner { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
 .final-cta h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 3rem); max-width: 720px; margin: 0 0 10px; }
@@ -544,7 +544,10 @@ html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-he
 body:has(.final-cta) .footer-top .btn { display: none; }
 
 /* ---------- Footer details ---------- */
-.site-footer { position: relative; overflow: hidden; background: #0b2338; }
+/* Footer in the logo's darker blue (not navy), so the whole site stays in the logo colours.
+   Secondary text is lighter than elsewhere to keep at least 4.5:1 contrast on this blue. */
+.site-footer { position: relative; overflow: hidden; background: var(--blue-dark); }
+.site-footer .footer-title, .site-footer .muted-light, .site-footer .footer-bottom { color: rgba(255, 255, 255, .88); }
 .site-footer > .container { position: relative; z-index: 1; }
 .footer-title::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 10px; background: var(--orange); }
 .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; line-height: 1.6; }
@@ -585,12 +588,13 @@ main { overflow-x: clip; }
 .page-hero-photo .hero-photo { animation: hero-zoom 8s var(--ease) both; }
 
 /* Keyword strip scrolling forever (two identical lists, the track moves by half). */
-.marquee { overflow: hidden; background: var(--blue-deep); color: #fff; padding-block: 18px; }
+/* Light strip between sections: brand blue words on white, thin lines, orange diamonds. */
+.marquee { overflow: hidden; background: #fff; color: var(--blue); padding-block: 16px; border-block: 1px solid var(--line); }
 .marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee ul { display: flex; list-style: none; margin: 0; padding: 0; }
 .marquee li { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.1rem, 2.2vw, 1.5rem); white-space: nowrap; }
-.marquee li:nth-child(even) { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .75); }
+.marquee li:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--blue); }
 .marquee li::after { content: ""; width: 10px; height: 10px; background: var(--orange); transform: rotate(45deg); flex: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
