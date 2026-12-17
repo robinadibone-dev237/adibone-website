@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import heroImage from "@/assets/hero/home-team.jpg";
+import careersOffice from "@/assets/hero/careers-office.jpg";
+import contactCall from "@/assets/hero/contact-call.jpg";
+import homeTeam from "@/assets/hero/home-team.jpg";
 import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
 import { ArrowIcon, UiIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/StructuredData";
@@ -13,6 +15,8 @@ import { entityOrigin, isEntity, type Entity } from "@/lib/entity";
 import { serviceLines } from "@/lib/navigation";
 import { sanityFetch } from "@/sanity/client";
 import { homeQuery } from "@/sanity/queries";
+
+const heroSlides = [homeTeam, careersOffice, contactCall];
 
 type Home = {
   heroTitle?: string;
@@ -42,7 +46,10 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
     <>
       {/* Hero */}
       <section className="hero">
-        <Image className="hero-photo" src={heroImage} alt="" fill priority placeholder="blur" sizes="100vw" />
+        {/* Three photos cross-fading with a slow zoom (CSS only; one still photo with reduced motion). */}
+        {heroSlides.map((src, i) => (
+          <Image key={i} className="hero-photo hero-slide" src={src} alt="" fill priority={i === 0} placeholder="blur" sizes="100vw" />
+        ))}
         <div className="hero-bands" aria-hidden="true">
           <span className="band-orange" />
         </div>
@@ -75,9 +82,22 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         </dl>
       </section>
 
+      {/* Scrolling keyword strip (decorative: the same words are in the menu and the service cards) */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy}>
+              {x.marquee.map((word) => (
+                <li key={word}>{word}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+
       {/* About teaser */}
       <section className="section container about-teaser" aria-labelledby="home-about">
-        <div className="about-visual" data-reveal>
+        <div className="about-visual" data-reveal="left">
           <span className="about-square" aria-hidden="true" />
           <Image src={ceoPhoto} alt={x.about.photoAlt} placeholder="blur" sizes="(max-width: 899px) 90vw, 460px" className="about-photo" />
           <div className="about-badge">
@@ -85,7 +105,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
             <span>{x.about.badgeText}</span>
           </div>
         </div>
-        <div data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+        <div data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>
           <p className="eyebrow">{x.about.eyebrow}</p>
           <h2 id="home-about">{x.about.title}</h2>
           <p className="about-text">{x.about.text}</p>
@@ -153,7 +173,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
       {/* FAQ: native <details>, works without JavaScript */}
       <section className="section-tint" aria-labelledby="home-faq">
         <div className="container section faq">
-          <div className="faq-intro" data-reveal>
+          <div className="faq-intro" data-reveal="left">
             <p className="eyebrow">{x.faq.eyebrow}</p>
             <h2 id="home-faq">{x.faq.title}</h2>
             <p className="muted">{x.faq.text}</p>
@@ -161,7 +181,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
               {x.faq.cta} <ArrowIcon />
             </Link>
           </div>
-          <div className="faq-list" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+          <div className="faq-list" data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>
             {x.faq.items.map((item, i) => (
               <details key={item.q} className="faq-item" open={i === 0}>
                 <summary>
@@ -185,7 +205,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
       {/* Final call to action, full width, brand name as an outlined watermark */}
       <section className="final-cta" aria-labelledby="home-final">
         <span className="final-watermark" aria-hidden="true">ADIBONE</span>
-        <div className="container final-inner" data-reveal>
+        <div className="container final-inner" data-reveal="zoom">
           <div>
             <h2 id="home-final">
               {x.final.title} <span>{x.final.highlight}</span>
@@ -222,7 +242,7 @@ function EntityCard({ locale, current, target }: { locale: Locale; current: Enti
   const isFrance = target === "france";
   const href = current === target ? sectionPath(locale, "about") : `${entityOrigin(target)}/${locale}`;
   return (
-    <a className={`entity-card entity-${target}`} href={href} data-reveal>
+    <a className={`entity-card entity-${target}`} href={href} data-reveal={isFrance ? "left" : "right"}>
       <span className="entity-where">{isFrance ? t.home.franceWhere : t.home.africaWhere}</span>
       <h3>
         Adibone Technology Services{!isFrance && <> <span className="badge">AFRICA</span></>}

@@ -9,6 +9,8 @@ type HomeExtra = {
   faq: { eyebrow: string; title: string; text: string; cta: string; items: { q: string; a: string }[] };
   final: { title: string; highlight: string; text: string };
   footerWatermark: string;
+  // Scrolling keyword strip (services and standards Adibone works with).
+  marquee: string[];
 };
 
 export const homeExtra: Record<Locale, HomeExtra> = {
@@ -43,6 +45,7 @@ export const homeExtra: Record<Locale, HomeExtra> = {
     },
     final: { title: "Prêt à lancer votre projet ?", highlight: "Parlons-en.", text: "Décrivez-nous votre besoin, un expert revient vers vous." },
     footerWatermark: "depuis 2019",
+    marquee: ["IA et conformité", "AI Act", "DORA", "RGPD", "Paiements", "Swift & SEPA", "Cybersécurité", "Cloud", "Zoho Workplace", "DevSecOps", "Infogérance", "Développement sur mesure"],
   },
   en: {
     about: {
@@ -75,6 +78,7 @@ export const homeExtra: Record<Locale, HomeExtra> = {
     },
     final: { title: "Ready to start your project?", highlight: "Let's talk.", text: "Tell us what you need and an expert will get back to you." },
     footerWatermark: "since 2019",
+    marquee: ["AI and compliance", "AI Act", "DORA", "GDPR", "Payments", "Swift & SEPA", "Cybersecurity", "Cloud", "Zoho Workplace", "DevSecOps", "IT outsourcing", "Custom development"],
   },
   es: {
     about: {
@@ -107,5 +111,6 @@ export const homeExtra: Record<Locale, HomeExtra> = {
     },
     final: { title: "¿Listo para lanzar su proyecto?", highlight: "Hablemos.", text: "Cuéntenos lo que necesita y un experto le responderá." },
     footerWatermark: "desde 2019",
+    marquee: ["IA y cumplimiento", "AI Act", "DORA", "RGPD", "Pagos", "Swift & SEPA", "Ciberseguridad", "Nube", "Zoho Workplace", "DevSecOps", "Externalización IT", "Desarrollo a medida"],
   },
 };

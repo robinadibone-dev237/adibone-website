@@ -170,8 +170,11 @@ body.no-scroll { overflow: hidden; }
 .ring-value { fill: none; stroke: var(--orange); stroke-width: 2.5; stroke-linecap: round; }
 
 /* Reveal on scroll (progressive enhancement, see RevealObserver) */
-[data-reveal] { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
-html.reveal-ready [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(24px); }
+[data-reveal] { transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 110ms); }
+html.reveal-ready [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(44px); }
+html.reveal-ready [data-reveal="left"]:not(.is-visible) { transform: translateX(-56px); }
+html.reveal-ready [data-reveal="right"]:not(.is-visible) { transform: translateX(56px); }
+html.reveal-ready [data-reveal="zoom"]:not(.is-visible) { transform: scale(.92); }
 
 /* ---------- Home ---------- */
 .hero { position: relative; overflow: hidden; background: var(--blue); color: #fff; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
@@ -549,6 +552,65 @@ body:has(.final-cta) .footer-top .btn { display: none; }
 .contact-list svg { flex: none; margin-top: 3px; color: var(--orange); }
 .footer-watermark { position: absolute; right: -1%; bottom: 36px; z-index: 0; font-family: var(--font-heading); font-weight: 800; font-size: clamp(4rem, 13vw, 11rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .08); white-space: nowrap; pointer-events: none; user-select: none; }
 
+/* ---------- Motion ----------
+   Everything here is decoration on top of a complete static page, and is switched off for
+   visitors who ask for reduced motion (block at the end of this file). */
+
+/* Side reveals start off-screen: never let them widen the page on phones. */
+main { overflow-x: clip; }
+
+/* Hero text arrives in sequence on load (pure CSS, no JavaScript needed). */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.hero-inner > *, .page-hero > .container > * { animation: rise .9s var(--ease) both; }
+.hero-inner > :nth-child(1), .page-hero > .container > :nth-child(1) { animation-delay: .05s; }
+.hero-inner > :nth-child(2), .page-hero > .container > :nth-child(2) { animation-delay: .15s; }
+.hero-inner > :nth-child(3), .page-hero > .container > :nth-child(3) { animation-delay: .3s; }
+.hero-inner > :nth-child(4), .page-hero > .container > :nth-child(4) { animation-delay: .45s; }
+
+/* Home hero: three photos cross-fading every 6 s with a slow zoom (18 s cycle). */
+@keyframes hero-slide {
+  0% { opacity: 0; transform: scale(1.12); }
+  6% { opacity: 1; }
+  33% { opacity: 1; }
+  39% { opacity: 0; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+.hero-slide { animation: hero-slide 18s linear infinite both; will-change: opacity, transform; }
+.hero-slide:nth-of-type(1) { animation-delay: -1s; }
+.hero-slide:nth-of-type(2) { animation-delay: 5s; }
+.hero-slide:nth-of-type(3) { animation-delay: 11s; }
+
+/* Inner photo heroes: slow zoom-out on load. */
+@keyframes hero-zoom { from { transform: scale(1.12); } to { transform: none; } }
+.page-hero-photo .hero-photo { animation: hero-zoom 8s var(--ease) both; }
+
+/* Keyword strip scrolling forever (two identical lists, the track moves by half). */
+.marquee { overflow: hidden; background: var(--blue-deep); color: #fff; padding-block: 18px; }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.marquee li { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.1rem, 2.2vw, 1.5rem); white-space: nowrap; }
+.marquee li:nth-child(even) { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .75); }
+.marquee li::after { content: ""; width: 10px; height: 10px; background: var(--orange); transform: rotate(45deg); flex: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Service cards: soft light following the pointer (position set by PointerGlow). */
+.service-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(28, 117, 188, .12), transparent 65%); }
+.service-card:hover::after { opacity: 1; }
+
+/* Button arrows nudge on hover. */
+.btn svg, .link-arrow svg { transition: transform .25s var(--ease); }
+.btn:hover svg, .link-arrow:hover svg, .service-card:hover .link-arrow svg { transform: translate(3px, 3px); }
+
+/* Scroll-linked depth where the browser supports it (Chrome, Edge): watermarks glide sideways,
+   the orange square floats. Other browsers simply show them still. */
+@supports (animation-timeline: view()) {
+  @keyframes drift-x { from { transform: translateX(10%); } to { transform: translateX(-14%); } }
+  @keyframes float-y { from { transform: translateY(36px); } to { transform: translateY(-36px); } }
+  .final-watermark, .footer-watermark { animation: drift-x linear both; animation-timeline: view(); }
+  .about-square { animation: float-y linear both; animation-timeline: view(); }
+}
+
 /* ---------- Phone action bar (quote + call), see ScrollUI ---------- */
 .mobile-actions { display: none; }
 @media (max-width: 768px) {
@@ -582,6 +644,10 @@ body:has(.final-cta) .footer-top .btn { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   html.reveal-ready [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  /* One still photo instead of the slideshow; no scroll-linked or looping motion. */
+  .hero-slide { animation: none !important; opacity: 1; }
+  .hero-slide:not(:first-of-type) { display: none; }
+  .marquee-track, .final-watermark, .footer-watermark, .about-square { animation: none !important; }
 }
 
 @media (max-width: 640px) {
