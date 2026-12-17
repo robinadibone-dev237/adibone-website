@@ -5,6 +5,8 @@ import type { PortableTextBlock } from "next-sanity";
 import { RichText } from "@/components/RichText";
 import heroImage from "@/assets/hero/texture-data.jpg";
 import { ContactBand, PageHero } from "@/components/templates/shared";
+import { peopleContent } from "@/lib/people-content";
+import { CeoSection, TeamSection } from "./People";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
@@ -29,6 +31,7 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
   const s = getPageStrings(locale);
   const page = await sanityFetch<About>(pageQuery, { key: "about", locale, entity }, null);
   const people = page?.leaders?.length ? page.leaders : fallbackLeaders;
+  const others = people.filter((l) => !/pauwawe/i.test(l.name));
   const partners = page?.partners?.length ? page.partners : aboutContent[locale].partners;
 
   return (
@@ -38,6 +41,7 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
       <nav className="container anchor-nav" aria-label={s.about.eyebrow}>
         <a href="#history">{s.about.history}</a>
         <a href="#leadership">{s.about.leadership}</a>
+        <a href="#team">{peopleContent[locale].team.eyebrow}</a>
         <a href="#partners">{s.about.partners}</a>
       </nav>
 
@@ -59,10 +63,19 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
           </div>
         </section>
 
-        <section id="leadership" className="block" aria-labelledby="h-leadership">
+      </div>
+
+      {/* Who is Eric Pauwawe? then the team (old site's photo and text) */}
+      <CeoSection locale={locale} id="leadership" />
+      <TeamSection locale={locale} id="team" link={false} />
+
+      <div className="container">
+        {/* Other leaders entered in Sanity, if any (the CEO already has his own section above). */}
+        {others.length > 0 && (
+        <section className="block" aria-labelledby="h-leadership">
           <h2 id="h-leadership">{s.about.leadership}</h2>
           <ul className="people">
-            {people.map((l, i) => (
+            {others.map((l, i) => (
               <li key={l.name} className="person" data-reveal style={{ "--i": i } as React.CSSProperties}>
                 {"photo" in l && l.photo?.asset ? (
                   <Image src={urlFor(l.photo).width(240).height(240).url()} alt="" width={120} height={120} className="person-photo" />
@@ -83,6 +96,7 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
             ))}
           </ul>
         </section>
+        )}
 
         <section id="partners" className="block" aria-labelledby="h-partners">
           <h2 id="h-partners">{s.about.partners}</h2>

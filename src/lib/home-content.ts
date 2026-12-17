@@ -13,6 +13,9 @@ type HomeExtra = {
   marquee: string[];
   // How we work: four generic steps (no client or figure claims).
   method: { eyebrow: string; title: string; steps: { title: string; text: string }[] };
+  // Hero slides 2 and 3, adapted from the old site's slider (slide 1 is the main positioning, from the dictionary/Sanity).
+  slides: { eyebrow: string; title: string; text: string; cta: string }[];
+  carousel: { label: string; prev: string; next: string; pause: string };
 };
 
 export const homeExtra: Record<Locale, HomeExtra> = {
@@ -58,6 +61,11 @@ export const homeExtra: Record<Locale, HomeExtra> = {
         { title: "Suivi", text: "Nous restons à vos côtés : support, maintenance et amélioration continue." },
       ],
     },
+    slides: [
+      { eyebrow: "Espace de travail et cloud", title: "Faites le pas : le cloud est là.", text: "Construisez l'avenir avec des outils plus rapides, plus performants et sécurisés : messagerie, visioconférence, hébergement.", cta: "Découvrir l'offre cloud" },
+      { eyebrow: "Développement sur mesure", title: "Faites-vous valoir sur le marché.", text: "Applications web et mobiles, outils métier et sites internet, conçus pour vous démarquer.", cta: "Découvrir l'offre" },
+    ],
+    carousel: { label: "À la une", prev: "Diapositive précédente", next: "Diapositive suivante", pause: "Mettre en pause" },
     marquee: ["IA et conformité", "AI Act", "DORA", "RGPD", "Paiements", "Swift & SEPA", "Cybersécurité", "Cloud", "Zoho Workplace", "DevSecOps", "Infogérance", "Développement sur mesure"],
   },
   en: {
@@ -102,6 +110,11 @@ export const homeExtra: Record<Locale, HomeExtra> = {
         { title: "Support", text: "We stay by your side: support, maintenance and continuous improvement." },
       ],
     },
+    slides: [
+      { eyebrow: "Workspace and cloud", title: "Take the step: the cloud is here.", text: "Build the future with faster, more capable and secure tools: mail, video meetings, hosting.", cta: "Discover our cloud offer" },
+      { eyebrow: "Custom development", title: "Stand out in your market.", text: "Web and mobile apps, business tools and websites, designed to set you apart.", cta: "Discover the offer" },
+    ],
+    carousel: { label: "Highlights", prev: "Previous slide", next: "Next slide", pause: "Pause" },
     marquee: ["AI and compliance", "AI Act", "DORA", "GDPR", "Payments", "Swift & SEPA", "Cybersecurity", "Cloud", "Zoho Workplace", "DevSecOps", "IT outsourcing", "Custom development"],
   },
   es: {
@@ -146,6 +159,11 @@ export const homeExtra: Record<Locale, HomeExtra> = {
         { title: "Seguimiento", text: "Seguimos a su lado: soporte, mantenimiento y mejora continua." },
       ],
     },
+    slides: [
+      { eyebrow: "Espacio de trabajo y nube", title: "Dé el paso: la nube ya está aquí.", text: "Construya el futuro con herramientas más rápidas, eficaces y seguras: correo, videoconferencia, alojamiento.", cta: "Descubrir la oferta nube" },
+      { eyebrow: "Desarrollo a medida", title: "Destaque en su mercado.", text: "Aplicaciones web y móviles, herramientas de negocio y sitios web, diseñados para diferenciarle.", cta: "Descubrir la oferta" },
+    ],
+    carousel: { label: "Destacados", prev: "Diapositiva anterior", next: "Diapositiva siguiente", pause: "Pausar" },
     marquee: ["IA y cumplimiento", "AI Act", "DORA", "RGPD", "Pagos", "Swift & SEPA", "Ciberseguridad", "Nube", "Zoho Workplace", "DevSecOps", "Externalización IT", "Desarrollo a medida"],
   },
 };

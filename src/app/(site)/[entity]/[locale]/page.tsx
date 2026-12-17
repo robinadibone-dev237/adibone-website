@@ -1,12 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import careersOffice from "@/assets/hero/careers-office.jpg";
 import contactCall from "@/assets/hero/contact-call.jpg";
 import homeTeam from "@/assets/hero/home-team.jpg";
-import zohoLogo from "@/assets/partners/zoho.svg";
-import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
 import { ArrowIcon, UiIcon } from "@/components/Icons";
-import { SplitWords } from "@/components/SplitWords";
+import { HeroSlider } from "@/components/interactive/HeroSlider";
+import { CeoSection, TeamSection } from "@/components/pages/People";
 import { JsonLd } from "@/components/StructuredData";
 import { homeExtra } from "@/lib/home-content";
 import { CountUp } from "@/components/interactive/CountUp";
@@ -18,7 +16,8 @@ import { serviceLines } from "@/lib/navigation";
 import { sanityFetch } from "@/sanity/client";
 import { homeQuery } from "@/sanity/queries";
 
-const heroSlides = [homeTeam, careersOffice, contactCall];
+// Slug of a service line in the current language (menu reference).
+const serviceSlug = (locale: Locale, icon: string) => serviceLines.find((s) => s.icon === icon)?.[locale].slug;
 
 type Home = {
   heroTitle?: string;
@@ -46,31 +45,32 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero">
-        {/* Three photos cross-fading with a slow zoom (CSS only; one still photo with reduced motion). */}
-        {heroSlides.map((src, i) => (
-          <Image key={i} className="hero-photo hero-slide" src={src} alt="" fill priority={i === 0} placeholder="blur" sizes="100vw" />
-        ))}
-        <div className="hero-bands" aria-hidden="true">
-          <span className="band-orange" />
-        </div>
-        <div className="container hero-inner">
-          <p className="eyebrow eyebrow-light">{t.home.eyebrow}</p>
-          <h1>
-            <SplitWords text={home?.heroTitle ?? t.home.title} />
-          </h1>
-          <p className="hero-text">{home?.heroText ?? t.home.text}</p>
-          <div className="actions">
-            <Link className="btn btn-accent" href={sectionPath(locale, "contact")}>
-              {t.cta.quote} <ArrowIcon />
-            </Link>
-            <Link className="btn btn-ghost-light" href={sectionPath(locale, "expertise")}>
-              {t.cta.expertise}
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Hero carousel: the main positioning, then the old site's two messages (cloud, custom development) */}
+      <HeroSlider
+        labels={x.carousel}
+        slides={[
+          {
+            image: homeTeam,
+            eyebrow: t.home.eyebrow,
+            title: home?.heroTitle ?? t.home.title,
+            text: home?.heroText ?? t.home.text,
+            primary: { href: sectionPath(locale, "contact"), label: t.cta.quote },
+            secondary: { href: sectionPath(locale, "expertise"), label: t.cta.expertise },
+          },
+          {
+            image: contactCall,
+            ...x.slides[0],
+            primary: { href: sectionPath(locale, "expertise", serviceSlug(locale, "cloud")), label: x.slides[0].cta },
+            secondary: { href: sectionPath(locale, "contact"), label: t.cta.quote },
+          },
+          {
+            image: careersOffice,
+            ...x.slides[1],
+            primary: { href: sectionPath(locale, "expertise", serviceSlug(locale, "code")), label: x.slides[1].cta },
+            secondary: { href: sectionPath(locale, "contact"), label: t.cta.quote },
+          },
+        ]}
+      />
 
       {/* Key figures, right under the hero */}
       <section className="stats-band" aria-label={t.home.figuresEyebrow}>
@@ -86,39 +86,8 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         </dl>
       </section>
 
-      {/* About teaser */}
-      <section className="section container about-teaser" aria-labelledby="home-about">
-        <div className="about-visual" data-reveal="left">
-          <span className="about-square" aria-hidden="true" />
-          <Image src={ceoPhoto} alt={x.about.photoAlt} placeholder="blur" sizes="(max-width: 899px) 90vw, 460px" className="about-photo" />
-          <div className="about-badge">
-            <strong>{x.about.badgeYear}</strong>
-            <span>{x.about.badgeText}</span>
-          </div>
-        </div>
-        <div data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>
-          <p className="eyebrow">{x.about.eyebrow}</p>
-          <h2 id="home-about">{x.about.title}</h2>
-          <p className="about-text">{x.about.text}</p>
-          <ul className="check-list">
-            {x.about.points.map((p) => (
-              <li key={p}>
-                <span className="check-box"><UiIcon name="check" size={14} /></span>
-                {p}
-              </li>
-            ))}
-          </ul>
-          <div className="about-footer">
-            <Link className="link-underline" href={sectionPath(locale, "about")}>
-              {x.about.link} <ArrowIcon size={14} />
-            </Link>
-            <span className="partner-inline">
-              <span>{x.about.partnerLabel}</span>
-              <Image src={zohoLogo} alt="Zoho" className="partner-inline-logo" />
-            </span>
-          </div>
-        </div>
-      </section>
+      {/* Our team (old site's group photo and team text) */}
+      <TeamSection locale={locale} />
 
       {/* Service lines */}
       <section className="section container" aria-labelledby="home-expertise">
@@ -153,6 +122,9 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
           ))}
         </ol>
       </section>
+
+      {/* Who is Eric Pauwawe? */}
+      <CeoSection locale={locale} />
 
       {/* France / Africa */}
       <section className="section-tint" aria-labelledby="home-group">

@@ -40,8 +40,12 @@ export function ServiceGlyph({ name, size = 28 }: { name: ServiceIcon; size?: nu
   );
 }
 
-export function ArrowIcon({ size = 16, direction = "down-right" }: { size?: number; direction?: "right" | "down-right" | "up" }) {
-  const d = direction === "right" ? "M5 12h14M13 6l6 6-6 6" : direction === "up" ? "M12 19V5M6 11l6-6 6 6" : "M7 7l10 10M17 9v8H9";
+export function ArrowIcon({ size = 16, direction = "down-right" }: { size?: number; direction?: "right" | "left" | "down-right" | "up" }) {
+  const d =
+    direction === "right" ? "M5 12h14M13 6l6 6-6 6"
+    : direction === "left" ? "M19 12H5M11 6l-6 6 6 6"
+    : direction === "up" ? "M12 19V5M6 11l6-6 6 6"
+    : "M7 7l10 10M17 9v8H9";
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={d} />

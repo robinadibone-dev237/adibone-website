@@ -4,7 +4,6 @@ import { body, heading } from "@/app/fonts";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Analytics, AudienceNotice } from "@/components/interactive/Analytics";
-import { PointerGlow } from "@/components/interactive/PointerGlow";
 import { RevealObserver } from "@/components/interactive/RevealObserver";
 import { ScrollUI } from "@/components/interactive/ScrollUI";
 import { WhatsAppButton } from "@/components/interactive/WhatsAppButton";
@@ -91,7 +90,6 @@ export default async function SiteLayout({ children, params }: { children: React
         <AudienceNotice strings={s.notice} moreHref={legalPath(locale, "cookies")} />
         <Analytics />
         <RevealObserver />
-        <PointerGlow />
         <JsonLd data={organizationLd(entity, info)} />
       </body>
     </html>
