@@ -458,6 +458,28 @@ html.reveal-ready [data-reveal]:not(.is-visible) { opacity: 0; transform: transl
   .hero .actions .btn { flex: 1 1 100%; justify-content: center; }
 }
 
+/* ---------- Transparent header over photo heroes ----------
+   On pages that open with a photo hero, the header slides over it (negative margin, and the hero
+   gets the header height as extra top padding). It stays transparent with white logo and links
+   until the page scrolls (html[data-scrolled], set by ScrollUI) or a menu opens; then it turns
+   white again. CSS only, so there is no flash before JavaScript loads. */
+body:has(main > .hero, main > .page-hero-photo) .site-header { margin-bottom: -73px; transition: background-color .3s, box-shadow .25s, border-color .25s; }
+body:has(main > .hero) .hero-inner { padding-top: calc(clamp(64px, 10vw, 128px) + 73px); }
+.page-hero-photo { padding-top: calc(var(--section-gap) + 73px); }
+
+html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-hero-photo):not(:has(.mega-trigger[aria-expanded="true"], .region-button[aria-expanded="true"])) .site-header {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, .14);
+  box-shadow: none;
+}
+html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-hero-photo):not(:has(.mega-trigger[aria-expanded="true"], .region-button[aria-expanded="true"])) .site-header :is(.logo-img) { filter: brightness(0) invert(1); }
+html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-hero-photo):not(:has(.mega-trigger[aria-expanded="true"], .region-button[aria-expanded="true"])) .site-header :is(.mega-trigger, .region-button, .menu-toggle) { color: #fff; }
+html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-hero-photo):not(:has(.mega-trigger[aria-expanded="true"], .region-button[aria-expanded="true"])) .site-header .mega-trigger::after { background: var(--orange); }
+html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-hero-photo):not(:has(.mega-trigger[aria-expanded="true"], .region-button[aria-expanded="true"])) .site-header :is(.region-button, .menu-toggle) { border-color: rgba(255, 255, 255, .5); background: transparent; }
+html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-hero-photo):not(:has(.mega-trigger[aria-expanded="true"], .region-button[aria-expanded="true"])) .site-header .region-button .sep { color: rgba(255, 255, 255, .4); }
+html:not([data-scrolled]) body:not(.no-scroll):has(main > .hero, main > .page-hero-photo):not(:has(.mega-trigger[aria-expanded="true"], .region-button[aria-expanded="true"])) .site-header .header-end .btn-primary { background: #fff; border-color: #fff; color: var(--blue); }
+.site-header :is(.logo-img) { transition: height .25s var(--ease), filter .3s; }
+
 /* ---------- Phone action bar (quote + call), see ScrollUI ---------- */
 .mobile-actions { display: none; }
 @media (max-width: 768px) {
