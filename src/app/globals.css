@@ -827,6 +827,12 @@ html[data-intro-done] .split:not(.split-replay) .wi { animation: none; transform
   .site-footer .footer-links a { font-size: .95rem; }
 }
 
+/* ---------- Page change curtain (PageCurtain) ----------
+   Covers the screen when a new page is shown, then lifts. Above the header, below the loading screen.
+   It ignores the pointer, so the new page can be used at once. */
+.page-curtain { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--blue); border-bottom: 6px solid var(--orange); animation: curtain-up .45s cubic-bezier(.65, 0, .35, 1) both; will-change: transform; }
+@keyframes curtain-up { from { transform: none; } to { transform: translateY(-101%); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
