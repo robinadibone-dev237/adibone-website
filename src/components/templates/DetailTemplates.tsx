@@ -7,7 +7,9 @@ import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { urlFor } from "@/sanity/image";
 import { RichText } from "../RichText";
-import { Block, ContactBand, LinkCards, PageHero, StoryCards, storyClient, type LinkCard, type StoryCard } from "./shared";
+import { Block, ContactBand, LinkCards, PageHero, ServiceGrid, StoryCards, referenceServices, storyClient, type LinkCard, type StoryCard } from "./shared";
+
+const otherServicesTitle: Record<Locale, string> = { fr: "Nos autres expertises", en: "Our other expertise", es: "Nuestros otros servicios" };
 
 type Rich = PortableTextBlock[] | null | undefined;
 type SanityImage = { asset?: { _ref: string }; alt?: string } | null | undefined;
@@ -35,6 +37,10 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
         {doc.stories?.length ? (
           <Block title={t.labels.relatedStories}><StoryCards locale={locale} stories={doc.stories} /></Block>
         ) : null}
+        {/* Always a way forward, even before the detailed content is written in Sanity. */}
+        <Block title={otherServicesTitle[locale]}>
+          <ServiceGrid locale={locale} services={referenceServices(locale, slug)} numbered={false} />
+        </Block>
         <ContactBand locale={locale} service={slug} />
       </div>
     </>
@@ -53,7 +59,11 @@ export function IndustryTemplate({ locale, doc }: { locale: Locale; doc: Industr
         {doc.challenges && <Block title={t.labels.challenges}><RichText value={doc.challenges} /></Block>}
         {doc.services?.length ? (
           <Block title={t.labels.relatedServices}><LinkCards locale={locale} section="expertise" items={doc.services} /></Block>
-        ) : null}
+        ) : (
+          <Block title={t.labels.relatedServices}>
+            <ServiceGrid locale={locale} services={referenceServices(locale)} numbered={false} />
+          </Block>
+        )}
         {doc.stories?.length ? (
           <Block title={t.labels.relatedStories}><StoryCards locale={locale} stories={doc.stories} /></Block>
         ) : null}

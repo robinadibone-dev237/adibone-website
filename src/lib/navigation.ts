@@ -3,7 +3,7 @@ import { getDictionary } from "@/i18n/dictionary";
 
 // Mega-menu structure (spec §4 and §5). Service and industry slugs here are the reference:
 // editors must use the same slugs in Sanity so menu links resolve.
-type Localized = Record<Locale, { title: string; slug: string }>;
+type Localized = Record<Locale, { title: string; slug: string; summary?: string }>;
 type LocalizedService = Record<Locale, { title: string; slug: string; summary: string }> & { icon: ServiceIcon };
 
 export type ServiceIcon = "ai" | "payments" | "code" | "compass" | "cloud" | "hardware";
@@ -50,19 +50,19 @@ export const serviceLines: LocalizedService[] = [
 
 export const industries: Localized[] = [
   {
-    en: { title: "Banking and finance", slug: "banking-and-finance" },
-    fr: { title: "Banque et finance", slug: "banque-et-finance" },
-    es: { title: "Banca y finanzas", slug: "banca-y-finanzas" },
+    en: { title: "Banking and finance", slug: "banking-and-finance", summary: "AI, regulatory compliance and payment security for banks and payment players." },
+    fr: { title: "Banque et finance", slug: "banque-et-finance", summary: "IA, conformité réglementaire et sécurité des paiements pour les banques et les acteurs du paiement." },
+    es: { title: "Banca y finanzas", slug: "banca-y-finanzas", summary: "IA, cumplimiento normativo y seguridad de pagos para bancos y actores del pago." },
   },
   {
-    en: { title: "Businesses and SMEs", slug: "businesses-and-smes" },
-    fr: { title: "Entreprises et PME", slug: "entreprises-et-pme" },
-    es: { title: "Empresas y pymes", slug: "empresas-y-pymes" },
+    en: { title: "Businesses and SMEs", slug: "businesses-and-smes", summary: "Custom tools, workspace, cloud and IT support for growing companies." },
+    fr: { title: "Entreprises et PME", slug: "entreprises-et-pme", summary: "Outils sur mesure, espace de travail, cloud et support informatique pour les entreprises en croissance." },
+    es: { title: "Empresas y pymes", slug: "empresas-y-pymes", summary: "Herramientas a medida, espacio de trabajo, nube y soporte informático para empresas en crecimiento." },
   },
   {
-    en: { title: "Public sector, embassies and NGOs", slug: "public-sector" },
-    fr: { title: "Secteur public, ambassades et ONG", slug: "secteur-public" },
-    es: { title: "Sector público, embajadas y ONG", slug: "sector-publico" },
+    en: { title: "Public sector, embassies and NGOs", slug: "public-sector", summary: "Secure, reliable digital services for public bodies, embassies and NGOs." },
+    fr: { title: "Secteur public, ambassades et ONG", slug: "secteur-public", summary: "Des services numériques sûrs et fiables pour les organismes publics, les ambassades et les ONG." },
+    es: { title: "Sector público, embajadas y ONG", slug: "sector-publico", summary: "Servicios digitales seguros y fiables para organismos públicos, embajadas y ONG." },
   },
 ];
 

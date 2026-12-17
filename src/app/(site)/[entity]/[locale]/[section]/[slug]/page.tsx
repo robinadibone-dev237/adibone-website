@@ -75,10 +75,10 @@ async function load(params: Params) {
   if (!type) return null;
   let doc = await sanityFetch<Doc | null>(detailQueries[type], { slug, locale, entity }, null);
   // Services and industries always exist (menu reference), even before their Sanity page.
-  if (!doc) {
-    const ref = referenceEntry(section, locale, slug);
-    if (ref) doc = { title: ref[locale].title, summary: ref[locale].summary };
-  }
+  const ref = referenceEntry(section, locale, slug);
+  if (!doc && ref) doc = { title: ref[locale].title, summary: ref[locale].summary };
+  // A Sanity page without a summary still gets the reference one as its lead.
+  else if (doc && !doc.summary && ref?.[locale].summary) doc = { ...doc, summary: ref[locale].summary };
   if (!doc) return null;
   return { kind: "doc" as const, entity: entity as Entity, locale: locale as Locale, section, type, slug, doc, alternates: alternatesFor(section, locale, slug, doc.translations) };
 }

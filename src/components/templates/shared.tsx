@@ -76,7 +76,7 @@ export function ContactBand({ locale, title, service }: { locale: Locale; title?
   const t = getDictionary(locale);
   const href = `${sectionPath(locale, "contact")}${service ? `?service=${encodeURIComponent(service)}` : ""}`;
   return (
-    <section className="section">
+    <section className="section-cta">
       <div className="cta-band" data-reveal>
         <h2>{title ?? t.cta.talk}</h2>
         <Link className="btn btn-accent" href={href}>
@@ -90,14 +90,14 @@ export function ContactBand({ locale, title, service }: { locale: Locale; title?
 export type ServiceCardData = { title: string; slug: string; summary?: string; icon: ServiceIcon };
 
 // Numbered service cards with icons (home page and Expertise listing).
-export function ServiceGrid({ locale, services }: { locale: Locale; services: ServiceCardData[] }) {
+export function ServiceGrid({ locale, services, numbered = true }: { locale: Locale; services: ServiceCardData[]; numbered?: boolean }) {
   const t = getDictionary(locale);
   return (
     <ol className="service-grid">
       {services.map((s, i) => (
         <li key={s.slug} data-reveal style={{ "--i": i } as React.CSSProperties}>
           <Link className="service-card" href={sectionPath(locale, "expertise", s.slug)}>
-            <span className="service-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            {numbered && <span className="service-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
             <span className="service-icon"><ServiceGlyph name={s.icon} /></span>
             <h3>{s.title}</h3>
             {s.summary && <p>{s.summary}</p>}
@@ -109,6 +109,13 @@ export function ServiceGrid({ locale, services }: { locale: Locale; services: Se
       ))}
     </ol>
   );
+}
+
+// The six service lines from the menu reference, optionally without the current one.
+export function referenceServices(locale: Locale, exceptSlug?: string): ServiceCardData[] {
+  return serviceLines
+    .filter((s) => s[locale].slug !== exceptSlug)
+    .map((s) => ({ title: s[locale].title, slug: s[locale].slug, summary: s[locale].summary, icon: s.icon }));
 }
 
 export function serviceIconFor(locale: Locale, slug: string): ServiceIcon {

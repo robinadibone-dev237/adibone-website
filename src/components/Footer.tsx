@@ -87,11 +87,13 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
       </div>
       <div className="container footer-bottom">
         <span>© {year} Adibone Technology Services</span>
-        <Link href={legalPath(locale, "notice")}>{s.legal.pages.notice}</Link>
-        <Link href={legalPath(locale, "privacy")}>{s.legal.pages.privacy}</Link>
-        <Link href={legalPath(locale, "cookies")}>{s.notice.settings}</Link>
-        <Link href={legalPath(locale, "accessibility")}>{s.legal.pages.accessibility}</Link>
-        <Link href={sectionPath(locale, "contact")}>{t.nav.contact}</Link>
+        <nav className="footer-legal" aria-label={s.legal.pages.notice}>
+          <Link href={legalPath(locale, "notice")}>{s.legal.pages.notice}</Link>
+          <Link href={legalPath(locale, "privacy")}>{s.legal.pages.privacy}</Link>
+          <Link href={legalPath(locale, "cookies")}>{s.notice.settings}</Link>
+          <Link href={legalPath(locale, "accessibility")}>{s.legal.pages.accessibility}</Link>
+          <Link href={sectionPath(locale, "contact")}>{t.nav.contact}</Link>
+        </nav>
       </div>
     </footer>
   );

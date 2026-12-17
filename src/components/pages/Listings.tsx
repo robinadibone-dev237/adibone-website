@@ -37,7 +37,9 @@ export async function IndustriesListing({ locale, entity }: Args) {
   const t = getDictionary(locale);
   const s = getPageStrings(locale);
   const items = await sanityFetch<Card[]>(listQuery, { type: "industry", locale, entity }, []);
-  const list = items.length ? items : industryLines.map((i) => ({ title: i[locale].title, slug: i[locale].slug, summary: undefined }));
+  const refSummary = (slug: string) => industryLines.find((i) => i[locale].slug === slug)?.[locale].summary;
+  const list = (items.length ? items : industryLines.map((i) => ({ title: i[locale].title, slug: i[locale].slug, summary: undefined as string | undefined })))
+    .map((i) => ({ ...i, summary: i.summary || refSummary(i.slug) }));
   return (
     <>
       <PageHero eyebrow={t.nav.industries} title={t.nav.industries} lead={s.listing.industries} />
