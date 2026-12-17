@@ -4,6 +4,7 @@ import { sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { serviceLines, type ServiceIcon } from "@/lib/navigation";
 import { ArrowIcon, ServiceGlyph } from "../Icons";
+import { SplitWords } from "../SplitWords";
 
 export type StoryCard = {
   title: string;
@@ -29,7 +30,9 @@ export function PageHero({ eyebrow, title, lead, image, children }: { eyebrow?: 
       <div className="page-hero-band" aria-hidden="true" />
       <div className="container">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
+        <h1>
+          <SplitWords text={title} />
+        </h1>
         {lead && <p className="lead">{lead}</p>}
         {children}
       </div>

@@ -6,6 +6,7 @@ import homeTeam from "@/assets/hero/home-team.jpg";
 import zohoLogo from "@/assets/partners/zoho.svg";
 import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
 import { ArrowIcon, UiIcon } from "@/components/Icons";
+import { SplitWords } from "@/components/SplitWords";
 import { JsonLd } from "@/components/StructuredData";
 import { homeExtra } from "@/lib/home-content";
 import { CountUp } from "@/components/interactive/CountUp";
@@ -56,7 +57,9 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         </div>
         <div className="container hero-inner">
           <p className="eyebrow eyebrow-light">{t.home.eyebrow}</p>
-          <h1>{home?.heroTitle ?? t.home.title}</h1>
+          <h1>
+            <SplitWords text={home?.heroTitle ?? t.home.title} />
+          </h1>
           <p className="hero-text">{home?.heroText ?? t.home.text}</p>
           <div className="actions">
             <Link className="btn btn-accent" href={sectionPath(locale, "contact")}>
