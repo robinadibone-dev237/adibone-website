@@ -25,8 +25,10 @@ const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llam
 // Marks the visit so the loading screen only shows on its first page (sessionStorage may be blocked: ignore).
 // On that first page, html[data-preloaded] is also set once the screen has faded out, so pages
 // reached afterwards through the menu (no full reload) don't wait for a loading screen that is gone.
+// html[data-intro-done] (set ~1 s after the hero has played) turns the hero text entrance off, so pages
+// reached through the menu show their hero content at once instead of fading it in again.
 const PRELOADER_SCRIPT =
-  "(function(){var d=document.documentElement,done=function(){d.setAttribute('data-preloaded','')};try{if(sessionStorage.getItem('adibone-loaded')){done();return}sessionStorage.setItem('adibone-loaded','1')}catch(e){}setTimeout(done,1800)})();";
+  "(function(){var d=document.documentElement,done=function(){d.setAttribute('data-preloaded','')},intro=function(ms){setTimeout(function(){d.setAttribute('data-intro-done','')},ms)};try{if(sessionStorage.getItem('adibone-loaded')){done();intro(1000);return}sessionStorage.setItem('adibone-loaded','1')}catch(e){}setTimeout(done,1800);intro(2600)})();";
 
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {

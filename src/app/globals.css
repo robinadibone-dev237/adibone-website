@@ -625,6 +625,8 @@ html[data-preloaded] { --intro: 0s; }
 /* Hero text arrives in sequence on load: short and quick, the whole hero is in place in about .6 s. */
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .hero-inner > *, .page-hero > .container > * { animation: rise .5s var(--ease) both; }
+/* After the first page of the visit, heroes appear at once (no fade on menu navigation). */
+html[data-intro-done] :is(.hero-inner, .page-hero > .container) > * { animation: none; }
 .hero-inner > :nth-child(1), .page-hero > .container > :nth-child(1) { animation-delay: var(--intro); }
 .hero-inner > :nth-child(2), .page-hero > .container > :nth-child(2) { animation-delay: calc(var(--intro) + .05s); }
 .hero-inner > :nth-child(3), .page-hero > .container > :nth-child(3) { animation-delay: calc(var(--intro) + .1s); }
