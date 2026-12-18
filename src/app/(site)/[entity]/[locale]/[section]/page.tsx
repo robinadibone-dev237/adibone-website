@@ -10,7 +10,7 @@ import { isLocale, locales, sectionFromSegment, sectionPath, sections, type Loca
 import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { africaContent } from "@/lib/africa-content";
-import { isEntity } from "@/lib/entity";
+import { entityOrigin, isEntity } from "@/lib/entity";
 
 type Params = Promise<{ entity: string; locale: string; section: string }>;
 
@@ -51,12 +51,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     contact: s.contact.lead,
     africa: africaContent[r.locale].lead,
   };
+  // The Africa page also answers on the France host: search engines are pointed to the Africa one.
+  const origin = r.section === "africa" ? entityOrigin("africa") : "";
   return {
     title: titles[r.section],
     description: descriptions[r.section],
     alternates: {
-      canonical: sectionPath(r.locale, r.section),
-      languages: Object.fromEntries(locales.map((l) => [l, sectionPath(l, r.section)])),
+      canonical: `${origin}${sectionPath(r.locale, r.section)}`,
+      languages: Object.fromEntries(locales.map((l) => [l, `${origin}${sectionPath(l, r.section)}`])),
     },
   };
 }

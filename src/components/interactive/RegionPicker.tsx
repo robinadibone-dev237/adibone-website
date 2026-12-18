@@ -76,6 +76,13 @@ export function RegionPicker({
     };
   }, [open]);
 
+  // Switching entity keeps the page, except on the Africa subsidiary page: France then opens its home page.
+  const entityHref = (e: Entity) => {
+    if (e === entity) return `${entityOrigin(e)}${pathname}`;
+    const target = pathInLocale(pathname, locale, null);
+    return `${entityOrigin(e)}${e === "france" && target === sectionPath(locale, "africa") ? `/${locale}` : target}`;
+  };
+
   const panel = (
     <div className="region-groups">
       <div>
@@ -83,11 +90,7 @@ export function RegionPicker({
         <ul>
           {(["france", "africa"] as const).map((e) => (
             <li key={e}>
-              <a
-                href={`${entityOrigin(e)}${e === entity ? pathname : pathInLocale(pathname, locale, null)}`}
-                aria-current={e === entity}
-                className="region-option"
-              >
+              <a href={entityHref(e)} aria-current={e === entity} className="region-option">
                 <span className="dot" aria-hidden="true" />
                 {labels.entity[e]}
                 {e === "africa" && <span className="badge-sm">AFRICA</span>}
