@@ -17,7 +17,9 @@ const NOTICE_KEY = "adibone-notice-seen";
 
 type Paq = unknown[][];
 declare global {
-  interface Window { _paq?: Paq }
+  interface Window {
+    _paq?: Paq;
+  }
 }
 
 function optedOut(): boolean {
@@ -83,8 +85,12 @@ export function AudienceNotice({ strings, moreHref }: { strings: NoticeStrings; 
         {strings.text} <Link href={moreHref}>{strings.more}</Link>
       </p>
       <div className="audience-actions">
-        <button type="button" className="btn btn-secondary btn-sm" onClick={() => close(true)}>{strings.optOut}</button>
-        <button type="button" className="btn btn-primary btn-sm" onClick={() => close(false)}>{strings.ok}</button>
+        <button type="button" className="btn btn-secondary btn-sm" onClick={() => close(true)}>
+          {strings.optOut}
+        </button>
+        <button type="button" className="btn btn-primary btn-sm" onClick={() => close(false)}>
+          {strings.ok}
+        </button>
       </div>
     </div>
   );

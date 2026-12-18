@@ -42,7 +42,16 @@ export function organizationLd(entity: Entity, info: EntityInfo): Record<string,
   return org;
 }
 
-export function articleLd(args: { url: string; title: string; description?: string; image?: string; published?: string; modified?: string; author?: string; entity: Entity }): Record<string, unknown> {
+export function articleLd(args: {
+  url: string;
+  title: string;
+  description?: string;
+  image?: string;
+  published?: string;
+  modified?: string;
+  author?: string;
+  entity: Entity;
+}): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -59,7 +68,15 @@ export function articleLd(args: { url: string; title: string; description?: stri
 
 const employmentTypes: Record<string, string> = { CDI: "FULL_TIME", CDD: "TEMPORARY", Freelance: "CONTRACTOR", Internship: "INTERN" };
 
-export function jobPostingLd(args: { title: string; description: string; posted?: string; contract?: string; location?: string; entity: Entity; info: EntityInfo }): Record<string, unknown> {
+export function jobPostingLd(args: {
+  title: string;
+  description: string;
+  posted?: string;
+  contract?: string;
+  location?: string;
+  entity: Entity;
+  info: EntityInfo;
+}): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "JobPosting",

@@ -30,12 +30,8 @@ export function middleware(request: NextRequest) {
   }
 
   if (!isLocale(firstSegment)) {
-
     // No language prefix: redirect to the remembered or detected language.
-    const locale = negotiateLocale(
-      request.cookies.get(LOCALE_COOKIE)?.value,
-      request.headers.get("accept-language"),
-    );
+    const locale = negotiateLocale(request.cookies.get(LOCALE_COOKIE)?.value, request.headers.get("accept-language"));
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
     return NextResponse.redirect(url);

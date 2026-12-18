@@ -27,14 +27,18 @@ export function PageCurtain() {
       frame = requestAnimationFrame(() => {
         curtain.classList.add("is-lifting");
         // The hero text rises slightly while the curtain uncovers it.
-        document
-          .querySelector("main .page-hero > .container, main .hero-inner")
-          ?.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], {
+        document.querySelector("main .page-hero > .container, main .hero-inner")?.animate(
+          [
+            { opacity: 0, transform: "translateY(18px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          {
             duration: 420,
             delay: 120,
             easing: "cubic-bezier(.2, .7, .2, 1)",
             fill: "backwards",
-          });
+          },
+        );
       });
     });
     return () => cancelAnimationFrame(frame);

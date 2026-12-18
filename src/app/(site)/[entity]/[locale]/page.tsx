@@ -61,7 +61,6 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         ]}
       />
 
-
       {/* Our team (old site's group photo and team text) */}
       <TeamSection locale={locale} />
 
@@ -90,7 +89,9 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         <ol className="method-steps" data-reveal>
           {x.method.steps.map((step, i) => (
             <li key={step.title} className="method-step" style={{ "--i": i } as React.CSSProperties}>
-              <span className="method-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span className="method-num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <span className="method-dot" aria-hidden="true" />
               <h3>{step.title}</h3>
               <p>{step.text}</p>
@@ -116,7 +117,12 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
       {/* Client stories (only once approved stories exist in Sanity) */}
       {home?.stories?.length ? (
         <section className="section container" aria-labelledby="home-stories">
-          <SectionHead eyebrow={t.home.storiesEyebrow} title={t.home.storiesTitle} id="home-stories" link={{ href: sectionPath(locale, "stories"), label: t.cta.allStories }} />
+          <SectionHead
+            eyebrow={t.home.storiesEyebrow}
+            title={t.home.storiesTitle}
+            id="home-stories"
+            link={{ href: sectionPath(locale, "stories"), label: t.cta.allStories }}
+          />
           <div data-reveal>
             <StoryCards locale={locale} stories={home.stories} />
           </div>
@@ -126,10 +132,21 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
       {/* Latest articles */}
       {home?.articles?.length ? (
         <section className="section container" aria-labelledby="home-insights">
-          <SectionHead eyebrow={t.home.insightsEyebrow} title={t.home.insightsTitle} id="home-insights" link={{ href: sectionPath(locale, "insights"), label: t.cta.allArticles }} />
+          <SectionHead
+            eyebrow={t.home.insightsEyebrow}
+            title={t.home.insightsTitle}
+            id="home-insights"
+            link={{ href: sectionPath(locale, "insights"), label: t.cta.allArticles }}
+          />
           <div className="grid">
             {home.articles.map((a, i) => (
-              <Link key={a.slug} className="card card-lift" href={sectionPath(locale, "insights", a.slug)} data-reveal style={{ "--i": i } as React.CSSProperties}>
+              <Link
+                key={a.slug}
+                className="card card-lift"
+                href={sectionPath(locale, "insights", a.slug)}
+                data-reveal
+                style={{ "--i": i } as React.CSSProperties}
+              >
                 {a.publishedAt && (
                   <time className="muted" dateTime={a.publishedAt}>
                     {new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(a.publishedAt))}
@@ -160,7 +177,9 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
               <details key={item.q} className="faq-item" name="home-faq" open={i === 0}>
                 <summary>
                   {item.q}
-                  <span className="faq-toggle"><UiIcon name="plus" size={16} /></span>
+                  <span className="faq-toggle">
+                    <UiIcon name="plus" size={16} />
+                  </span>
                 </summary>
                 <p>{item.a}</p>
               </details>
@@ -172,13 +191,19 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: x.faq.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+          mainEntity: x.faq.items.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
         }}
       />
 
       {/* Final call to action, full width, brand name as an outlined watermark */}
       <section className="final-cta" aria-labelledby="home-final">
-        <span className="final-watermark" aria-hidden="true">ADIBONE</span>
+        <span className="final-watermark" aria-hidden="true">
+          ADIBONE
+        </span>
         <div className="container final-inner" data-reveal="zoom">
           <div>
             <h2 id="home-final">
@@ -219,7 +244,13 @@ function EntityCard({ locale, current, target }: { locale: Locale; current: Enti
     <a className={`entity-card entity-${target}`} href={href} data-reveal={isFrance ? "left" : "right"}>
       <span className="entity-where">{isFrance ? t.home.franceWhere : t.home.africaWhere}</span>
       <h3>
-        Adibone Technology Services{!isFrance && <> <span className="badge">AFRICA</span></>}
+        Adibone Technology Services
+        {!isFrance && (
+          <>
+            {" "}
+            <span className="badge">AFRICA</span>
+          </>
+        )}
       </h3>
       <p>{isFrance ? t.home.franceText : t.home.africaText}</p>
       <span className="link-arrow">

@@ -3,10 +3,27 @@ import { isLocale, legalPath, sectionPath, type LegalKey, type SectionKey } from
 // Public URL of a Sanity document, for the "Voir sur le site" button of the Studio.
 // Runs in the browser: the Studio is embedded in the site, so the France origin is the
 // current one; Africa-only documents open on the Africa host.
-type Doc = { _type?: string; language?: string; slug?: { current?: string }; pageKey?: string; entities?: string[]; entity?: string } | null | undefined;
+type Doc =
+  | { _type?: string; language?: string; slug?: { current?: string }; pageKey?: string; entities?: string[]; entity?: string }
+  | null
+  | undefined;
 
-const sectionOfType: Record<string, SectionKey> = { service: "expertise", industry: "industries", story: "stories", article: "insights", job: "careers" };
-const pageKeys: Record<string, SectionKey | LegalKey> = { about: "about", contact: "contact", careers: "careers", legal: "notice", privacy: "privacy", cookies: "cookies", accessibility: "accessibility" };
+const sectionOfType: Record<string, SectionKey> = {
+  service: "expertise",
+  industry: "industries",
+  story: "stories",
+  article: "insights",
+  job: "careers",
+};
+const pageKeys: Record<string, SectionKey | LegalKey> = {
+  about: "about",
+  contact: "contact",
+  careers: "careers",
+  legal: "notice",
+  privacy: "privacy",
+  cookies: "cookies",
+  accessibility: "accessibility",
+};
 const legalKeys = new Set<string>(["notice", "privacy", "cookies", "accessibility"]);
 
 function origin(africa: boolean): string {
@@ -35,6 +52,7 @@ export function sitePath(doc: Doc): string | null {
 export function siteUrl(doc: Doc): string | null {
   const path = sitePath(doc);
   if (!path) return null;
-  const africaOnly = doc?._type === "entitySettings" ? doc.entity === "africa" : !!doc?.entities?.length && !doc.entities.includes("france");
+  const africaOnly =
+    doc?._type === "entitySettings" ? doc.entity === "africa" : !!doc?.entities?.length && !doc.entities.includes("france");
   return `${origin(africaOnly)}${path}`;
 }

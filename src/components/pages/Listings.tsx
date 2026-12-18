@@ -39,8 +39,11 @@ export async function IndustriesListing({ locale, entity }: Args) {
   const s = getPageStrings(locale);
   const items = await sanityFetch<Card[]>(listQuery, { type: "industry", locale, entity }, []);
   const refSummary = (slug: string) => industryLines.find((i) => i[locale].slug === slug)?.[locale].summary;
-  const list = (items.length ? items : industryLines.map((i) => ({ title: i[locale].title, slug: i[locale].slug, summary: undefined as string | undefined })))
-    .map((i) => ({ ...i, summary: i.summary || refSummary(i.slug) }));
+  const list = (
+    items.length
+      ? items
+      : industryLines.map((i) => ({ title: i[locale].title, slug: i[locale].slug, summary: undefined as string | undefined }))
+  ).map((i) => ({ ...i, summary: i.summary || refSummary(i.slug) }));
   return (
     <>
       <PageHero eyebrow={t.nav.industries} title={t.nav.industries} lead={s.listing.industries} image={textureImage} />
@@ -49,7 +52,9 @@ export async function IndustriesListing({ locale, entity }: Args) {
           {list.map((i, n) => (
             <li key={i.slug} data-reveal style={{ "--i": n } as React.CSSProperties}>
               <Link className="industry-row" href={sectionPath(locale, "industries", i.slug)}>
-                <span className="industry-num" aria-hidden="true">{String(n + 1).padStart(2, "0")}</span>
+                <span className="industry-num" aria-hidden="true">
+                  {String(n + 1).padStart(2, "0")}
+                </span>
                 <span className="industry-text">
                   <span className="industry-title">{i.title}</span>
                   {i.summary && <span className="muted">{i.summary}</span>}
@@ -65,7 +70,10 @@ export async function IndustriesListing({ locale, entity }: Args) {
   );
 }
 
-type StoryListItem = StoryCard & { services?: { title: string; slug: string }[] | null; industries?: { title: string; slug: string }[] | null };
+type StoryListItem = StoryCard & {
+  services?: { title: string; slug: string }[] | null;
+  industries?: { title: string; slug: string }[] | null;
+};
 
 /* Client stories with filters by service, industry and country. */
 export async function StoriesListing({ locale, entity }: Args) {
@@ -88,21 +96,36 @@ export async function StoriesListing({ locale, entity }: Args) {
   const groups: FilterGroup[] = [
     { id: "service", label: s.filters.service, options: uniqueOptions(stories.flatMap((st) => st.services ?? [])) },
     { id: "industry", label: s.filters.industry, options: uniqueOptions(stories.flatMap((st) => st.industries ?? [])) },
-    { id: "country", label: s.filters.country, options: uniqueOptions(stories.filter((st) => st.country).map((st) => ({ slug: st.country!, title: st.country! }))) },
+    {
+      id: "country",
+      label: s.filters.country,
+      options: uniqueOptions(stories.filter((st) => st.country).map((st) => ({ slug: st.country!, title: st.country! }))),
+    },
   ];
 
   return (
     <>
       <PageHero eyebrow={t.nav.insights} title={t.nav.stories} lead={s.listing.stories} />
       <div className="container section">
-        {items.length ? <FilterList items={items} groups={groups} strings={s.filters} /> : <p className="empty-state">{s.listing.emptyStories}</p>}
+        {items.length ? (
+          <FilterList items={items} groups={groups} strings={s.filters} />
+        ) : (
+          <p className="empty-state">{s.listing.emptyStories}</p>
+        )}
         <ContactBand locale={locale} />
       </div>
     </>
   );
 }
 
-type ArticleItem = { title: string; slug: string; excerpt?: string; publishedAt?: string; category?: string; author?: { name: string } | null };
+type ArticleItem = {
+  title: string;
+  slug: string;
+  excerpt?: string;
+  publishedAt?: string;
+  category?: string;
+  author?: { name: string } | null;
+};
 
 /* Expert blog with category filter. */
 export async function InsightsListing({ locale, entity }: Args) {
@@ -126,17 +149,27 @@ export async function InsightsListing({ locale, entity }: Args) {
     {
       id: "category",
       label: s.filters.category,
-      options: Object.entries(s.categories).filter(([k]) => used.has(k)).map(([value, label]) => ({ value, label })),
+      options: Object.entries(s.categories)
+        .filter(([k]) => used.has(k))
+        .map(([value, label]) => ({ value, label })),
     },
   ];
 
   return (
     <>
       <PageHero eyebrow={t.nav.insights} title={t.menu.blog} lead={s.listing.insights}>
-        <p><Link className="link-arrow" href={sectionPath(locale, "stories")}>{t.nav.stories} <ArrowIcon size={14} /></Link></p>
+        <p>
+          <Link className="link-arrow" href={sectionPath(locale, "stories")}>
+            {t.nav.stories} <ArrowIcon size={14} />
+          </Link>
+        </p>
       </PageHero>
       <div className="container section">
-        {items.length ? <FilterList items={items} groups={groups} strings={s.filters} /> : <p className="empty-state">{s.listing.emptyInsights}</p>}
+        {items.length ? (
+          <FilterList items={items} groups={groups} strings={s.filters} />
+        ) : (
+          <p className="empty-state">{s.listing.emptyInsights}</p>
+        )}
       </div>
     </>
   );

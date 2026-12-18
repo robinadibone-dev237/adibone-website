@@ -50,7 +50,10 @@ export async function sendMail(mail: Mail): Promise<void> {
       return;
     }
     if (process.env.NODE_ENV === "production") throw new Error("SMTP is not configured");
-    console.info("[mail:dev]", JSON.stringify({ ...mail, attachments: mail.attachments?.map((a) => `${a.filename} (${a.content.length} B)`) }, null, 2));
+    console.info(
+      "[mail:dev]",
+      JSON.stringify({ ...mail, attachments: mail.attachments?.map((a) => `${a.filename} (${a.content.length} B)`) }, null, 2),
+    );
     return;
   }
   await transport.sendMail({

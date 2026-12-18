@@ -23,7 +23,16 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
   const menu = buildMenu(locale);
   const year = new Date().getFullYear();
   const [france, africa] = await Promise.all([getEntityInfo("france"), getEntityInfo("africa")]);
-  const offices: [Entity, EntityInfo][] = entity === "africa" ? [["africa", africa], ["france", france]] : [["france", france], ["africa", africa]];
+  const offices: [Entity, EntityInfo][] =
+    entity === "africa"
+      ? [
+          ["africa", africa],
+          ["france", france],
+        ]
+      : [
+          ["france", france],
+          ["africa", africa],
+        ];
 
   return (
     <footer className="site-footer">
@@ -45,7 +54,10 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
                   <UiIcon name="pin" />
                   <span>
                     {info.addressLines.map((line) => (
-                      <span key={line}>{line}<br /></span>
+                      <span key={line}>
+                        {line}
+                        <br />
+                      </span>
                     ))}
                     {e === "africa" ? t.home.africaWhere : t.entity.france}
                   </span>
@@ -55,7 +67,10 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
                     <UiIcon name="phone" />
                     <span>
                       {info.phones.map((p, i) => (
-                        <span key={p}>{i > 0 && <br />}<a href={telHref(p)}>{p}</a></span>
+                        <span key={p}>
+                          {i > 0 && <br />}
+                          <a href={telHref(p)}>{p}</a>
+                        </span>
                       ))}
                     </span>
                   </li>
@@ -103,7 +118,9 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
           </ul>
         </div>
       </div>
-      <span className="footer-watermark" aria-hidden="true">{homeExtra[locale].footerWatermark}</span>
+      <span className="footer-watermark" aria-hidden="true">
+        {homeExtra[locale].footerWatermark}
+      </span>
       <div className="container footer-bottom">
         <span>© {year} Adibone Technology Services</span>
         <nav className="footer-legal" aria-label={s.legal.pages.notice}>

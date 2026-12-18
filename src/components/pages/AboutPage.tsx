@@ -18,7 +18,10 @@ import { pageQuery } from "@/sanity/queries";
 
 type Img = { asset?: { _ref: string } } | null | undefined;
 type About = {
-  title?: string; intro?: string; history?: PortableTextBlock[]; heroImage?: SanityHeroImage;
+  title?: string;
+  intro?: string;
+  history?: PortableTextBlock[];
+  heroImage?: SanityHeroImage;
   leaders?: { name: string; role?: string; bio?: string; photo?: Img; linkedin?: string }[];
   partners?: { name: string; description?: string; logo?: Img; url?: string }[];
 } | null;
@@ -36,7 +39,12 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
 
   return (
     <>
-      <PageHero eyebrow={s.about.eyebrow} title={page?.title ?? s.about.title} lead={page?.intro ?? s.about.lead} image={heroImageOr(page?.heroImage, heroImage)} />
+      <PageHero
+        eyebrow={s.about.eyebrow}
+        title={page?.title ?? s.about.title}
+        lead={page?.intro ?? s.about.lead}
+        image={heroImageOr(page?.heroImage, heroImage)}
+      />
 
       <nav className="container anchor-nav" aria-label={s.about.eyebrow}>
         <a href="#history">{s.about.history}</a>
@@ -62,7 +70,6 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
             </dl>
           </div>
         </section>
-
       </div>
 
       {/* Who is Eric Pauwawe? then the team (old site's photo and text) */}
@@ -72,30 +79,38 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
       <div className="container">
         {/* Other leaders entered in Sanity, if any (the CEO already has his own section above). */}
         {others.length > 0 && (
-        <section className="block" aria-labelledby="h-leadership">
-          <h2 id="h-leadership">{s.about.leadership}</h2>
-          <ul className="people">
-            {others.map((l, i) => (
-              <li key={l.name} className="person" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                {"photo" in l && l.photo?.asset ? (
-                  <Image src={urlFor(l.photo).width(240).height(240).url()} alt="" width={120} height={120} className="person-photo" />
-                ) : "localPhoto" in l ? (
-                  <Image src={l.localPhoto} alt="" sizes="120px" placeholder="blur" className="person-photo" />
-                ) : (
-                  <span className="person-initials" aria-hidden="true">{l.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>
-                )}
-                <div>
-                  <h3>{l.name}</h3>
-                  {l.role && <p className="person-role">{l.role}</p>}
-                  {"bio" in l && l.bio && <p className="muted">{l.bio}</p>}
-                  {"linkedin" in l && l.linkedin && (
-                    <a href={l.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <section className="block" aria-labelledby="h-leadership">
+            <h2 id="h-leadership">{s.about.leadership}</h2>
+            <ul className="people">
+              {others.map((l, i) => (
+                <li key={l.name} className="person" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                  {"photo" in l && l.photo?.asset ? (
+                    <Image src={urlFor(l.photo).width(240).height(240).url()} alt="" width={120} height={120} className="person-photo" />
+                  ) : "localPhoto" in l ? (
+                    <Image src={l.localPhoto} alt="" sizes="120px" placeholder="blur" className="person-photo" />
+                  ) : (
+                    <span className="person-initials" aria-hidden="true">
+                      {l.name
+                        .split(" ")
+                        .map((w) => w[0])
+                        .join("")
+                        .slice(0, 2)}
+                    </span>
                   )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+                  <div>
+                    <h3>{l.name}</h3>
+                    {l.role && <p className="person-role">{l.role}</p>}
+                    {"bio" in l && l.bio && <p className="muted">{l.bio}</p>}
+                    {"linkedin" in l && l.linkedin && (
+                      <a href={l.linkedin} target="_blank" rel="noopener noreferrer">
+                        LinkedIn
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         <section id="partners" className="block" aria-labelledby="h-partners">
@@ -105,7 +120,13 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
               <li key={p.name}>
                 <a className="card partner" href={p.url} target="_blank" rel="noopener noreferrer">
                   {"logo" in p && p.logo?.asset ? (
-                    <Image src={urlFor(p.logo).height(80).url()} alt={p.name} width={160} height={40} style={{ objectFit: "contain", width: "auto", height: 40 }} />
+                    <Image
+                      src={urlFor(p.logo).height(80).url()}
+                      alt={p.name}
+                      width={160}
+                      height={40}
+                      style={{ objectFit: "contain", width: "auto", height: 40 }}
+                    />
                   ) : /zoho/i.test(p.name) ? (
                     // Official Zoho logo (zoho.com/branding) until a logo is uploaded in Sanity.
                     <Image src={zohoLogo} alt="Zoho" className="partner-logo" />

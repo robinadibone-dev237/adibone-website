@@ -1,5 +1,15 @@
 import {
-  BookIcon, CaseIcon, CogIcon, DocumentsIcon, EarthGlobeIcon, HomeIcon, LaunchIcon, PresentationIcon, StarIcon, UserIcon, UsersIcon,
+  BookIcon,
+  CaseIcon,
+  CogIcon,
+  DocumentsIcon,
+  EarthGlobeIcon,
+  HomeIcon,
+  LaunchIcon,
+  PresentationIcon,
+  StarIcon,
+  UserIcon,
+  UsersIcon,
 } from "@sanity/icons";
 import type { DocumentActionComponent, DocumentActionsResolver, NewDocumentOptionsResolver } from "sanity";
 import type { StructureBuilder, StructureResolver } from "sanity/structure";
@@ -60,9 +70,7 @@ export const structure: StructureResolver = (S) =>
       S.listItem()
         .title("Page d'accueil")
         .icon(HomeIcon)
-        .child(
-          S.documentList().title("Page d'accueil").schemaType("homePage").apiVersion("2025-01-01").filter('_type == "homePage"'),
-        ),
+        .child(S.documentList().title("Page d'accueil").schemaType("homePage").apiVersion("2025-01-01").filter('_type == "homePage"')),
       S.listItem()
         .title("Pages du site")
         .icon(DocumentsIcon)
@@ -86,12 +94,27 @@ export const structure: StructureResolver = (S) =>
             ),
         ),
       S.divider(),
-      S.listItem().title("Expertises").icon(PresentationIcon).child(byLanguage(S, "service", "Expertises", [{ field: "order", direction: "asc" }])),
-      S.listItem().title("Secteurs").icon(CaseIcon).child(byLanguage(S, "industry", "Secteurs", [{ field: "order", direction: "asc" }])),
-      S.listItem().title("Références clients").icon(StarIcon).child(byLanguage(S, "story", "Références clients")),
-      S.listItem().title("Blog : articles").icon(BookIcon).child(byLanguage(S, "article", "Articles", [{ field: "publishedAt", direction: "desc" }])),
+      S.listItem()
+        .title("Expertises")
+        .icon(PresentationIcon)
+        .child(byLanguage(S, "service", "Expertises", [{ field: "order", direction: "asc" }])),
+      S.listItem()
+        .title("Secteurs")
+        .icon(CaseIcon)
+        .child(byLanguage(S, "industry", "Secteurs", [{ field: "order", direction: "asc" }])),
+      S.listItem()
+        .title("Références clients")
+        .icon(StarIcon)
+        .child(byLanguage(S, "story", "Références clients")),
+      S.listItem()
+        .title("Blog : articles")
+        .icon(BookIcon)
+        .child(byLanguage(S, "article", "Articles", [{ field: "publishedAt", direction: "desc" }])),
       S.documentTypeListItem("author").title("Blog : auteurs").icon(UserIcon),
-      S.listItem().title("Offres d'emploi").icon(UsersIcon).child(byLanguage(S, "job", "Offres d'emploi")),
+      S.listItem()
+        .title("Offres d'emploi")
+        .icon(UsersIcon)
+        .child(byLanguage(S, "job", "Offres d'emploi")),
       S.divider(),
       S.listItem()
         .title("Réglages France")

@@ -39,8 +39,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     legal: s.legal.pages.notice,
   };
   const descriptions: Partial<Record<string, string>> = {
-    expertise: s.listing.expertise, industries: s.listing.industries, insights: s.listing.insights,
-    stories: s.listing.stories, careers: s.careers.lead, about: s.about.lead, contact: s.contact.lead,
+    expertise: s.listing.expertise,
+    industries: s.listing.industries,
+    insights: s.listing.insights,
+    stories: s.listing.stories,
+    careers: s.careers.lead,
+    about: s.about.lead,
+    contact: s.contact.lead,
   };
   return {
     title: titles[r.section],

@@ -5,7 +5,17 @@ import type { Locale } from "@/i18n/config";
 // FAQ answers must be validated by management before go-live.
 
 type HomeExtra = {
-  about: { eyebrow: string; title: string; text: string; points: string[]; badgeYear: string; badgeText: string; link: string; photoAlt: string; partnerLabel: string };
+  about: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    points: string[];
+    badgeYear: string;
+    badgeText: string;
+    link: string;
+    photoAlt: string;
+    partnerLabel: string;
+  };
   faq: { eyebrow: string; title: string; text: string; cta: string; items: { q: string; a: string }[] };
   final: { title: string; highlight: string; text: string };
   footerWatermark: string;
@@ -42,14 +52,33 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       text: "Vous ne trouvez pas votre réponse ? Notre équipe vous répond directement.",
       cta: "Contacter l'équipe",
       items: [
-        { q: "Où êtes-vous situés ?", a: "Adibone Technology Services est basée au 46 rue de l'Égalité à Colombes (92), près de Paris. Adibone Technology Services Africa est basée au Cameroun." },
-        { q: "Intervenez-vous en Afrique ?", a: "Oui. Notre entité Adibone Technology Services Africa accompagne les entreprises africaines avec une équipe sur place." },
-        { q: "Quels secteurs accompagnez-vous ?", a: "Principalement les banques et les acteurs du paiement, les entreprises et PME, ainsi que le secteur public, les ambassades et les ONG." },
-        { q: "Comment se passe une demande de devis ?", a: "Décrivez votre besoin dans le formulaire de contact : l'expert concerné revient vers vous. Vous pouvez aussi nous appeler ou nous écrire directement." },
-        { q: "Êtes-vous revendeur Zoho ?", a: "Oui, Adibone est revendeur agréé Zoho Workplace (messagerie, visioconférence) et accompagne sa mise en place." },
+        {
+          q: "Où êtes-vous situés ?",
+          a: "Adibone Technology Services est basée au 46 rue de l'Égalité à Colombes (92), près de Paris. Adibone Technology Services Africa est basée au Cameroun.",
+        },
+        {
+          q: "Intervenez-vous en Afrique ?",
+          a: "Oui. Notre entité Adibone Technology Services Africa accompagne les entreprises africaines avec une équipe sur place.",
+        },
+        {
+          q: "Quels secteurs accompagnez-vous ?",
+          a: "Principalement les banques et les acteurs du paiement, les entreprises et PME, ainsi que le secteur public, les ambassades et les ONG.",
+        },
+        {
+          q: "Comment se passe une demande de devis ?",
+          a: "Décrivez votre besoin dans le formulaire de contact : l'expert concerné revient vers vous. Vous pouvez aussi nous appeler ou nous écrire directement.",
+        },
+        {
+          q: "Êtes-vous revendeur Zoho ?",
+          a: "Oui, Adibone est revendeur agréé Zoho Workplace (messagerie, visioconférence) et accompagne sa mise en place.",
+        },
       ],
     },
-    final: { title: "Prêt à lancer votre projet ?", highlight: "Parlons-en.", text: "Décrivez-nous votre besoin, un expert revient vers vous." },
+    final: {
+      title: "Prêt à lancer votre projet ?",
+      highlight: "Parlons-en.",
+      text: "Décrivez-nous votre besoin, un expert revient vers vous.",
+    },
     footerWatermark: "depuis 2019",
     method: {
       eyebrow: "Notre méthode",
@@ -62,11 +91,34 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       ],
     },
     slides: [
-      { eyebrow: "Espace de travail et cloud", title: "Faites le pas : le cloud est là.", text: "Construisez l'avenir avec des outils plus rapides, plus performants et sécurisés : messagerie, visioconférence, hébergement.", cta: "Découvrir l'offre cloud" },
-      { eyebrow: "Développement sur mesure", title: "Faites-vous valoir sur le marché.", text: "Applications web et mobiles, outils métier et sites internet, conçus pour vous démarquer.", cta: "Découvrir l'offre" },
+      {
+        eyebrow: "Espace de travail et cloud",
+        title: "Faites le pas : le cloud est là.",
+        text: "Construisez l'avenir avec des outils plus rapides, plus performants et sécurisés : messagerie, visioconférence, hébergement.",
+        cta: "Découvrir l'offre cloud",
+      },
+      {
+        eyebrow: "Développement sur mesure",
+        title: "Faites-vous valoir sur le marché.",
+        text: "Applications web et mobiles, outils métier et sites internet, conçus pour vous démarquer.",
+        cta: "Découvrir l'offre",
+      },
     ],
     carousel: { label: "À la une", prev: "Diapositive précédente", next: "Diapositive suivante", pause: "Mettre en pause" },
-    marquee: ["IA et conformité", "AI Act", "DORA", "RGPD", "Paiements", "Swift & SEPA", "Cybersécurité", "Cloud", "Zoho Workplace", "DevSecOps", "Infogérance", "Développement sur mesure"],
+    marquee: [
+      "IA et conformité",
+      "AI Act",
+      "DORA",
+      "RGPD",
+      "Paiements",
+      "Swift & SEPA",
+      "Cybersécurité",
+      "Cloud",
+      "Zoho Workplace",
+      "DevSecOps",
+      "Infogérance",
+      "Développement sur mesure",
+    ],
   },
   en: {
     about: {
@@ -91,14 +143,33 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       text: "Can't find your answer? Our team will reply directly.",
       cta: "Contact the team",
       items: [
-        { q: "Where are you based?", a: "Adibone Technology Services is based at 46 rue de l'Égalité in Colombes, near Paris, France. Adibone Technology Services Africa is based in Cameroon." },
-        { q: "Do you work in Africa?", a: "Yes. Our entity Adibone Technology Services Africa supports African businesses with a team on site." },
-        { q: "Which sectors do you work with?", a: "Mainly banks and payment players, businesses and SMEs, and the public sector, embassies and NGOs." },
-        { q: "How does a quote request work?", a: "Describe your needs in the contact form and the relevant expert will get back to you. You can also call or email us directly." },
-        { q: "Are you a Zoho reseller?", a: "Yes, Adibone is an authorised Zoho Workplace reseller (mail, meetings) and helps you set it up." },
+        {
+          q: "Where are you based?",
+          a: "Adibone Technology Services is based at 46 rue de l'Égalité in Colombes, near Paris, France. Adibone Technology Services Africa is based in Cameroon.",
+        },
+        {
+          q: "Do you work in Africa?",
+          a: "Yes. Our entity Adibone Technology Services Africa supports African businesses with a team on site.",
+        },
+        {
+          q: "Which sectors do you work with?",
+          a: "Mainly banks and payment players, businesses and SMEs, and the public sector, embassies and NGOs.",
+        },
+        {
+          q: "How does a quote request work?",
+          a: "Describe your needs in the contact form and the relevant expert will get back to you. You can also call or email us directly.",
+        },
+        {
+          q: "Are you a Zoho reseller?",
+          a: "Yes, Adibone is an authorised Zoho Workplace reseller (mail, meetings) and helps you set it up.",
+        },
       ],
     },
-    final: { title: "Ready to start your project?", highlight: "Let's talk.", text: "Tell us what you need and an expert will get back to you." },
+    final: {
+      title: "Ready to start your project?",
+      highlight: "Let's talk.",
+      text: "Tell us what you need and an expert will get back to you.",
+    },
     footerWatermark: "since 2019",
     method: {
       eyebrow: "How we work",
@@ -111,11 +182,34 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       ],
     },
     slides: [
-      { eyebrow: "Workspace and cloud", title: "Take the step: the cloud is here.", text: "Build the future with faster, more capable and secure tools: mail, video meetings, hosting.", cta: "Discover our cloud offer" },
-      { eyebrow: "Custom development", title: "Stand out in your market.", text: "Web and mobile apps, business tools and websites, designed to set you apart.", cta: "Discover the offer" },
+      {
+        eyebrow: "Workspace and cloud",
+        title: "Take the step: the cloud is here.",
+        text: "Build the future with faster, more capable and secure tools: mail, video meetings, hosting.",
+        cta: "Discover our cloud offer",
+      },
+      {
+        eyebrow: "Custom development",
+        title: "Stand out in your market.",
+        text: "Web and mobile apps, business tools and websites, designed to set you apart.",
+        cta: "Discover the offer",
+      },
     ],
     carousel: { label: "Highlights", prev: "Previous slide", next: "Next slide", pause: "Pause" },
-    marquee: ["AI and compliance", "AI Act", "DORA", "GDPR", "Payments", "Swift & SEPA", "Cybersecurity", "Cloud", "Zoho Workplace", "DevSecOps", "IT outsourcing", "Custom development"],
+    marquee: [
+      "AI and compliance",
+      "AI Act",
+      "DORA",
+      "GDPR",
+      "Payments",
+      "Swift & SEPA",
+      "Cybersecurity",
+      "Cloud",
+      "Zoho Workplace",
+      "DevSecOps",
+      "IT outsourcing",
+      "Custom development",
+    ],
   },
   es: {
     about: {
@@ -140,14 +234,33 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       text: "¿No encuentra su respuesta? Nuestro equipo le responde directamente.",
       cta: "Contactar al equipo",
       items: [
-        { q: "¿Dónde se encuentran?", a: "Adibone Technology Services está en el 46 rue de l'Égalité, en Colombes, cerca de París (Francia). Adibone Technology Services Africa está en Camerún." },
-        { q: "¿Trabajan en África?", a: "Sí. Nuestra entidad Adibone Technology Services Africa acompaña a las empresas africanas con un equipo local." },
-        { q: "¿Con qué sectores trabajan?", a: "Principalmente bancos y actores del pago, empresas y pymes, y el sector público, embajadas y ONG." },
-        { q: "¿Cómo funciona una solicitud de presupuesto?", a: "Describa su necesidad en el formulario de contacto y el experto correspondiente le responderá. También puede llamarnos o escribirnos directamente." },
-        { q: "¿Son distribuidores de Zoho?", a: "Sí, Adibone es distribuidor autorizado de Zoho Workplace (correo, videoconferencia) y acompaña su implantación." },
+        {
+          q: "¿Dónde se encuentran?",
+          a: "Adibone Technology Services está en el 46 rue de l'Égalité, en Colombes, cerca de París (Francia). Adibone Technology Services Africa está en Camerún.",
+        },
+        {
+          q: "¿Trabajan en África?",
+          a: "Sí. Nuestra entidad Adibone Technology Services Africa acompaña a las empresas africanas con un equipo local.",
+        },
+        {
+          q: "¿Con qué sectores trabajan?",
+          a: "Principalmente bancos y actores del pago, empresas y pymes, y el sector público, embajadas y ONG.",
+        },
+        {
+          q: "¿Cómo funciona una solicitud de presupuesto?",
+          a: "Describa su necesidad en el formulario de contacto y el experto correspondiente le responderá. También puede llamarnos o escribirnos directamente.",
+        },
+        {
+          q: "¿Son distribuidores de Zoho?",
+          a: "Sí, Adibone es distribuidor autorizado de Zoho Workplace (correo, videoconferencia) y acompaña su implantación.",
+        },
       ],
     },
-    final: { title: "¿Listo para lanzar su proyecto?", highlight: "Hablemos.", text: "Cuéntenos lo que necesita y un experto le responderá." },
+    final: {
+      title: "¿Listo para lanzar su proyecto?",
+      highlight: "Hablemos.",
+      text: "Cuéntenos lo que necesita y un experto le responderá.",
+    },
     footerWatermark: "desde 2019",
     method: {
       eyebrow: "Nuestro método",
@@ -160,10 +273,33 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       ],
     },
     slides: [
-      { eyebrow: "Espacio de trabajo y nube", title: "Dé el paso: la nube ya está aquí.", text: "Construya el futuro con herramientas más rápidas, eficaces y seguras: correo, videoconferencia, alojamiento.", cta: "Descubrir la oferta nube" },
-      { eyebrow: "Desarrollo a medida", title: "Destaque en su mercado.", text: "Aplicaciones web y móviles, herramientas de negocio y sitios web, diseñados para diferenciarle.", cta: "Descubrir la oferta" },
+      {
+        eyebrow: "Espacio de trabajo y nube",
+        title: "Dé el paso: la nube ya está aquí.",
+        text: "Construya el futuro con herramientas más rápidas, eficaces y seguras: correo, videoconferencia, alojamiento.",
+        cta: "Descubrir la oferta nube",
+      },
+      {
+        eyebrow: "Desarrollo a medida",
+        title: "Destaque en su mercado.",
+        text: "Aplicaciones web y móviles, herramientas de negocio y sitios web, diseñados para diferenciarle.",
+        cta: "Descubrir la oferta",
+      },
     ],
     carousel: { label: "Destacados", prev: "Diapositiva anterior", next: "Diapositiva siguiente", pause: "Pausar" },
-    marquee: ["IA y cumplimiento", "AI Act", "DORA", "RGPD", "Pagos", "Swift & SEPA", "Ciberseguridad", "Nube", "Zoho Workplace", "DevSecOps", "Externalización IT", "Desarrollo a medida"],
+    marquee: [
+      "IA y cumplimiento",
+      "AI Act",
+      "DORA",
+      "RGPD",
+      "Pagos",
+      "Swift & SEPA",
+      "Ciberseguridad",
+      "Nube",
+      "Zoho Workplace",
+      "DevSecOps",
+      "Externalización IT",
+      "Desarrollo a medida",
+    ],
   },
 };

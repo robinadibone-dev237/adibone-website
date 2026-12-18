@@ -9,7 +9,13 @@ import { sitemapQuery } from "@/sanity/queries";
 type Doc = { _type: string; language?: string; slug: string; _updatedAt?: string };
 type Entry = MetadataRoute.Sitemap[number];
 
-const sectionOfType: Record<string, SectionKey> = { service: "expertise", industry: "industries", story: "stories", article: "insights", job: "careers" };
+const sectionOfType: Record<string, SectionKey> = {
+  service: "expertise",
+  industry: "industries",
+  story: "stories",
+  article: "insights",
+  job: "careers",
+};
 
 // XML sitemap with hreflang alternates (spec §8 SEO), one per host (France / Africa).
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -19,10 +25,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Pages that exist in every language, with their alternates.
   const groups: Record<Locale, string>[] = [
     Object.fromEntries(locales.map((l) => [l, `/${l}`])) as Record<Locale, string>,
-    ...(Object.keys(sections) as SectionKey[]).map((s) => Object.fromEntries(locales.map((l) => [l, sectionPath(l, s)])) as Record<Locale, string>),
-    ...(Object.keys(legalPages) as (keyof typeof legalPages)[]).map((k) => Object.fromEntries(locales.map((l) => [l, legalPath(l, k)])) as Record<Locale, string>),
-    ...serviceLines.map((s) => Object.fromEntries(locales.map((l) => [l, sectionPath(l, "expertise", s[l].slug)])) as Record<Locale, string>),
-    ...industries.map((i) => Object.fromEntries(locales.map((l) => [l, sectionPath(l, "industries", i[l].slug)])) as Record<Locale, string>),
+    ...(Object.keys(sections) as SectionKey[]).map(
+      (s) => Object.fromEntries(locales.map((l) => [l, sectionPath(l, s)])) as Record<Locale, string>,
+    ),
+    ...(Object.keys(legalPages) as (keyof typeof legalPages)[]).map(
+      (k) => Object.fromEntries(locales.map((l) => [l, legalPath(l, k)])) as Record<Locale, string>,
+    ),
+    ...serviceLines.map(
+      (s) => Object.fromEntries(locales.map((l) => [l, sectionPath(l, "expertise", s[l].slug)])) as Record<Locale, string>,
+    ),
+    ...industries.map(
+      (i) => Object.fromEntries(locales.map((l) => [l, sectionPath(l, "industries", i[l].slug)])) as Record<Locale, string>,
+    ),
   ];
   const entries: Entry[] = groups.flatMap((byLocale) =>
     locales.map((l) => ({

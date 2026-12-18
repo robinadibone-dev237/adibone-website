@@ -7,9 +7,25 @@ import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { urlFor } from "@/sanity/image";
 import { RichText } from "../RichText";
-import { Block, ContactBand, LinkCards, PageHero, ServiceGrid, StoryCards, referenceServices, storyClient, type LinkCard, type SanityHeroImage, type StoryCard } from "./shared";
+import {
+  Block,
+  ContactBand,
+  LinkCards,
+  PageHero,
+  ServiceGrid,
+  StoryCards,
+  referenceServices,
+  storyClient,
+  type LinkCard,
+  type SanityHeroImage,
+  type StoryCard,
+} from "./shared";
 
-const otherServicesTitle: Record<Locale, string> = { fr: "Nos autres expertises", en: "Our other expertise", es: "Nuestros otros servicios" };
+const otherServicesTitle: Record<Locale, string> = {
+  fr: "Nos autres expertises",
+  en: "Our other expertise",
+  es: "Nuestros otros servicios",
+};
 
 type Rich = PortableTextBlock[] | null | undefined;
 type SanityImage = { asset?: { _ref: string }; alt?: string } | null | undefined;
@@ -17,8 +33,13 @@ type WithHero = { heroImage?: SanityHeroImage };
 
 /* Expertise page (x6): client challenges, offer, method, technologies, related stories, contact. */
 export type ServiceDoc = {
-  title: string; summary?: string; challenges?: Rich; offer?: Rich; method?: Rich;
-  technologies?: string[]; stories?: StoryCard[];
+  title: string;
+  summary?: string;
+  challenges?: Rich;
+  offer?: Rich;
+  method?: Rich;
+  technologies?: string[];
+  stories?: StoryCard[];
 } & WithHero;
 
 export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: ServiceDoc; slug: string }) {
@@ -27,16 +48,34 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
     <>
       <PageHero eyebrow={t.nav.expertise} title={doc.title} lead={doc.summary} image={doc.heroImage} />
       <div className="container">
-        {doc.challenges && <Block title={t.labels.challenges}><RichText value={doc.challenges} /></Block>}
-        {doc.offer && <Block title={t.labels.offer}><RichText value={doc.offer} /></Block>}
-        {doc.method && <Block title={t.labels.method}><RichText value={doc.method} /></Block>}
+        {doc.challenges && (
+          <Block title={t.labels.challenges}>
+            <RichText value={doc.challenges} />
+          </Block>
+        )}
+        {doc.offer && (
+          <Block title={t.labels.offer}>
+            <RichText value={doc.offer} />
+          </Block>
+        )}
+        {doc.method && (
+          <Block title={t.labels.method}>
+            <RichText value={doc.method} />
+          </Block>
+        )}
         {doc.technologies?.length ? (
           <Block title={t.labels.technologies}>
-            <ul className="tags">{doc.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+            <ul className="tags">
+              {doc.technologies.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+            </ul>
           </Block>
         ) : null}
         {doc.stories?.length ? (
-          <Block title={t.labels.relatedStories}><StoryCards locale={locale} stories={doc.stories} /></Block>
+          <Block title={t.labels.relatedStories}>
+            <StoryCards locale={locale} stories={doc.stories} />
+          </Block>
         ) : null}
         {/* Always a way forward, even before the detailed content is written in Sanity. */}
         <Block title={otherServicesTitle[locale]}>
@@ -57,16 +96,24 @@ export function IndustryTemplate({ locale, doc }: { locale: Locale; doc: Industr
     <>
       <PageHero eyebrow={t.nav.industries} title={doc.title} lead={doc.summary} image={doc.heroImage} />
       <div className="container">
-        {doc.challenges && <Block title={t.labels.challenges}><RichText value={doc.challenges} /></Block>}
+        {doc.challenges && (
+          <Block title={t.labels.challenges}>
+            <RichText value={doc.challenges} />
+          </Block>
+        )}
         {doc.services?.length ? (
-          <Block title={t.labels.relatedServices}><LinkCards locale={locale} section="expertise" items={doc.services} /></Block>
+          <Block title={t.labels.relatedServices}>
+            <LinkCards locale={locale} section="expertise" items={doc.services} />
+          </Block>
         ) : (
           <Block title={t.labels.relatedServices}>
             <ServiceGrid locale={locale} services={referenceServices(locale)} numbered={false} />
           </Block>
         )}
         {doc.stories?.length ? (
-          <Block title={t.labels.relatedStories}><StoryCards locale={locale} stories={doc.stories} /></Block>
+          <Block title={t.labels.relatedStories}>
+            <StoryCards locale={locale} stories={doc.stories} />
+          </Block>
         ) : null}
         <ContactBand locale={locale} />
       </div>
@@ -76,8 +123,12 @@ export function IndustryTemplate({ locale, doc }: { locale: Locale; doc: Industr
 
 /* Client story: context, solution, result. */
 export type StoryDoc = StoryCard & {
-  logo?: SanityImage; context?: Rich; solution?: Rich; result?: Rich;
-  services?: { title: string; slug: string }[]; industries?: { title: string; slug: string }[];
+  logo?: SanityImage;
+  context?: Rich;
+  solution?: Rich;
+  result?: Rich;
+  services?: { title: string; slug: string }[];
+  industries?: { title: string; slug: string }[];
 } & WithHero;
 
 export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }) {
@@ -89,10 +140,20 @@ export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }
         <div className="meta">
           {/* Logo only for named stories, i.e. with the client's written approval. */}
           {!doc.anonymised && doc.logo?.asset && (
-            <Image src={urlFor(doc.logo).height(64).url()} alt={doc.clientName ?? ""} width={160} height={64} style={{ objectFit: "contain", width: "auto" }} />
+            <Image
+              src={urlFor(doc.logo).height(64).url()}
+              alt={doc.clientName ?? ""}
+              width={160}
+              height={64}
+              style={{ objectFit: "contain", width: "auto" }}
+            />
           )}
           {client && <span>{client}</span>}
-          {doc.country && <span>{t.labels.country} : {doc.country}</span>}
+          {doc.country && (
+            <span>
+              {t.labels.country} : {doc.country}
+            </span>
+          )}
         </div>
       </PageHero>
       <div className="container">
@@ -104,7 +165,10 @@ export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }
           ].map((step) =>
             step.value ? (
               <div key={step.n} className="card">
-                <h3><span className="num">0{step.n}</span>{step.title}</h3>
+                <h3>
+                  <span className="num">0{step.n}</span>
+                  {step.title}
+                </h3>
                 <RichText value={step.value} />
               </div>
             ) : null,
@@ -112,8 +176,16 @@ export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }
         </div>
         {doc.services?.length || doc.industries?.length ? (
           <ul className="tags">
-            {doc.services?.map((s) => <li key={s.slug}><Link href={sectionPath(locale, "expertise", s.slug)}>{s.title}</Link></li>)}
-            {doc.industries?.map((i) => <li key={i.slug}><Link href={sectionPath(locale, "industries", i.slug)}>{i.title}</Link></li>)}
+            {doc.services?.map((s) => (
+              <li key={s.slug}>
+                <Link href={sectionPath(locale, "expertise", s.slug)}>{s.title}</Link>
+              </li>
+            ))}
+            {doc.industries?.map((i) => (
+              <li key={i.slug}>
+                <Link href={sectionPath(locale, "industries", i.slug)}>{i.title}</Link>
+              </li>
+            ))}
           </ul>
         ) : null}
         <ContactBand locale={locale} />
@@ -124,8 +196,14 @@ export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }
 
 /* Article: category, author, date, reading time, LinkedIn sharing, related articles. */
 export type ArticleDoc = {
-  title: string; excerpt?: string; publishedAt?: string; category?: string; mainImage?: SanityImage; body?: Rich;
-  plainText?: string; author?: { name: string; role?: string; photo?: SanityImage; linkedin?: string } | null;
+  title: string;
+  excerpt?: string;
+  publishedAt?: string;
+  category?: string;
+  mainImage?: SanityImage;
+  body?: Rich;
+  plainText?: string;
+  author?: { name: string; role?: string; photo?: SanityImage; linkedin?: string } | null;
   related?: LinkCard[];
 } & WithHero;
 
@@ -150,7 +228,9 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
             </span>
           )}
           {date && <time dateTime={doc.publishedAt}>{date}</time>}
-          <span>{readingMinutes(doc.plainText)} {t.labels.minRead}</span>
+          <span>
+            {readingMinutes(doc.plainText)} {t.labels.minRead}
+          </span>
         </div>
       </PageHero>
       <article className="container section">
@@ -172,7 +252,9 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
           </a>
         </p>
         {doc.related?.length ? (
-          <Block title={t.labels.relatedArticles}><LinkCards locale={locale} section="insights" items={doc.related} /></Block>
+          <Block title={t.labels.relatedArticles}>
+            <LinkCards locale={locale} section="insights" items={doc.related} />
+          </Block>
         ) : null}
       </article>
     </>
@@ -190,12 +272,22 @@ export function JobTemplate({ locale, doc }: { locale: Locale; doc: JobDoc }) {
     <>
       <PageHero eyebrow={t.nav.careers} title={doc.title} image={doc.heroImage}>
         <div className="meta">
-          {doc.location && <span>{t.labels.location} : {doc.location}</span>}
-          {doc.contract && <span>{t.labels.contract} : {doc.contract}</span>}
+          {doc.location && (
+            <span>
+              {t.labels.location} : {doc.location}
+            </span>
+          )}
+          {doc.contract && (
+            <span>
+              {t.labels.contract} : {doc.contract}
+            </span>
+          )}
         </div>
         {open && (
           <p>
-            <a className="btn btn-primary" href="#apply">{t.cta.apply}</a>
+            <a className="btn btn-primary" href="#apply">
+              {t.cta.apply}
+            </a>
           </p>
         )}
       </PageHero>

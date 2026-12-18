@@ -16,7 +16,13 @@ export function TeamSection({ locale, id, link = true }: { locale: Locale; id?: 
     <section id={id} className="section container about-teaser team-section" aria-labelledby="team-title">
       <div className="about-visual team-visual" data-reveal="right">
         <span className="about-square" aria-hidden="true" />
-        <Image src={teamPhoto} alt={c.photoAlt} placeholder="blur" sizes="(max-width: 899px) 92vw, 680px" className="about-photo team-photo" />
+        <Image
+          src={teamPhoto}
+          alt={c.photoAlt}
+          placeholder="blur"
+          sizes="(max-width: 899px) 92vw, 680px"
+          className="about-photo team-photo"
+        />
         <div className="about-badge">
           <strong>{c.badge}</strong>
         </div>
@@ -28,7 +34,9 @@ export function TeamSection({ locale, id, link = true }: { locale: Locale; id?: 
         <ul className="value-list">
           {c.values.map((v) => (
             <li key={v.title}>
-              <span className="check-box"><UiIcon name="check" size={14} /></span>
+              <span className="check-box">
+                <UiIcon name="check" size={14} />
+              </span>
               <span>
                 <strong>{v.title}</strong>
                 {v.text}
@@ -63,7 +71,9 @@ export function CeoSection({ locale, id }: { locale: Locale; id?: string }) {
           <h2 id="ceo-title">{c.title}</h2>
           <p className="ceo-role">{c.role}</p>
           {c.paragraphs.map((p) => (
-            <p key={p} className="ceo-text">{p}</p>
+            <p key={p} className="ceo-text">
+              {p}
+            </p>
           ))}
           <dl className="ceo-facts">
             {c.facts.map((f) => (

@@ -2,7 +2,17 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { isLocale, legalFromSlug, legalPath, localeLabels, locales, sectionFromSegment, sectionPath, sections, type Locale } from "@/i18n/config";
+import {
+  isLocale,
+  legalFromSlug,
+  legalPath,
+  localeLabels,
+  locales,
+  sectionFromSegment,
+  sectionPath,
+  sections,
+  type Locale,
+} from "@/i18n/config";
 import { entityOrigin, type Entity } from "@/lib/entity";
 import { useAlternates, type AlternatePaths } from "./Alternates";
 
@@ -28,7 +38,17 @@ function pathInLocale(pathname: string, target: Locale, alternates: AlternatePat
 
 // Entity + language selector in one control, as on capgemini.com ("France | FR").
 // "dropdown" in the desktop header, "inline" inside the mobile drawer.
-export function RegionPicker({ locale, entity, labels, variant = "dropdown" }: { locale: Locale; entity: Entity; labels: Labels; variant?: "dropdown" | "inline" }) {
+export function RegionPicker({
+  locale,
+  entity,
+  labels,
+  variant = "dropdown",
+}: {
+  locale: Locale;
+  entity: Entity;
+  labels: Labels;
+  variant?: "dropdown" | "inline";
+}) {
   // usePathname() can return the internal rewritten path (/france/fr/...): drop the entity.
   const pathname = (usePathname() ?? `/${locale}`).replace(/^\/(france|africa)(?=\/|$)/, "") || `/${locale}`;
   const alternates = useAlternates();
@@ -63,7 +83,11 @@ export function RegionPicker({ locale, entity, labels, variant = "dropdown" }: {
         <ul>
           {(["france", "africa"] as const).map((e) => (
             <li key={e}>
-              <a href={`${entityOrigin(e)}${e === entity ? pathname : pathInLocale(pathname, locale, null)}`} aria-current={e === entity} className="region-option">
+              <a
+                href={`${entityOrigin(e)}${e === entity ? pathname : pathInLocale(pathname, locale, null)}`}
+                aria-current={e === entity}
+                className="region-option"
+              >
                 <span className="dot" aria-hidden="true" />
                 {labels.entity[e]}
                 {e === "africa" && <span className="badge-sm">AFRICA</span>}
@@ -93,12 +117,29 @@ export function RegionPicker({ locale, entity, labels, variant = "dropdown" }: {
 
   return (
     <div className="region" ref={rootRef}>
-      <button ref={buttonRef} type="button" className="region-button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <button
+        ref={buttonRef}
+        type="button"
+        className="region-button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
         </svg>
-        {labels.entity[entity]} <span className="sep">|</span> <span className={`flag flag-${locale}`} aria-hidden="true" /> {localeLabels[locale]}
+        {labels.entity[entity]} <span className="sep">|</span> <span className={`flag flag-${locale}`} aria-hidden="true" />{" "}
+        {localeLabels[locale]}
       </button>
       <div id={panelId} className="region-panel" hidden={!open}>
         {panel}

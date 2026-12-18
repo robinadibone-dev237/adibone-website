@@ -44,9 +44,18 @@ export const entityFallbacks: Record<Entity, EntityInfo> = {
 };
 
 type SanitySettings = Partial<{
-  legalName: string; address: string; phones: string[]; email: string; whatsapp: string;
-  currency: string; paymentMethods: string[]; legalForm: string; shareCapital: string;
-  registration: string; vatNumber: string; publicationDirector: string;
+  legalName: string;
+  address: string;
+  phones: string[];
+  email: string;
+  whatsapp: string;
+  currency: string;
+  paymentMethods: string[];
+  legalForm: string;
+  shareCapital: string;
+  registration: string;
+  vatNumber: string;
+  publicationDirector: string;
 }> | null;
 
 export async function getEntityInfo(entity: Entity): Promise<EntityInfo> {
@@ -58,7 +67,12 @@ export async function getEntityInfo(entity: Entity): Promise<EntityInfo> {
   return {
     ...base,
     legalName: pick("legalName", s.legalName) as string,
-    addressLines: s.address ? s.address.split("\n").map((l) => l.trim()).filter(Boolean) : base.addressLines,
+    addressLines: s.address
+      ? s.address
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean)
+      : base.addressLines,
     phones: pick("phones", s.phones) as string[],
     email: pick("email", s.email),
     whatsapp: pick("whatsapp", s.whatsapp),
