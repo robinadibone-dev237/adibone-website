@@ -9,12 +9,8 @@ import { homeExtra } from "@/lib/home-content";
 import { buildMenu } from "@/lib/navigation";
 import { SocialIcon, UiIcon } from "./Icons";
 
-// Social accounts taken from the old site (adibone-ts.com, 16 Dec 2026). LinkedIn first (spec §2).
-const socials = [
-  { name: "linkedin" as const, label: "LinkedIn", href: "https://www.linkedin.com/company/adibone-technology-services/" },
-  { name: "facebook" as const, label: "Facebook", href: "https://www.facebook.com/Adibone-Technology-Services-102301084569947" },
-  { name: "x" as const, label: "X (Twitter)", href: "https://twitter.com/AdiboneTS" },
-];
+// LinkedIn only: the company's one social account shown on the site.
+const socials = [{ name: "linkedin" as const, label: "LinkedIn", href: "https://www.linkedin.com/company/adibone-technology-services/" }];
 
 // Dense footer with both entities (spec §4); details come from Entity settings.
 export async function Footer({ locale, entity }: { locale: Locale; entity: Entity }) {

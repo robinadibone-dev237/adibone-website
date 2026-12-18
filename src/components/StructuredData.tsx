@@ -8,11 +8,8 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
-const sameAs = [
-  "https://www.linkedin.com/company/adibone-technology-services/",
-  "https://www.facebook.com/Adibone-Technology-Services-102301084569947",
-  "https://twitter.com/AdiboneTS",
-];
+// LinkedIn is the company's only social account shown on the site.
+const sameAs = ["https://www.linkedin.com/company/adibone-technology-services/"];
 
 export function organizationLd(entity: Entity, info: EntityInfo): Record<string, unknown> {
   const url = entityOrigin(entity);

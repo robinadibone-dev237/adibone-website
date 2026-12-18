@@ -104,8 +104,6 @@ export function UiIcon({ name, size = 18 }: { name: keyof typeof ui; size?: numb
 
 const social = {
   linkedin: "M6 9v9M6 6v.01M10 18v-5a3 3 0 0 1 6 0v5M10 9v9",
-  facebook: "M14 21v-8h3l.5-3.5H14V7.75c0-1 .3-1.75 1.75-1.75H17.6V3.1A24 24 0 0 0 15 3c-2.6 0-4.4 1.6-4.4 4.5v2H8V13h2.6v8",
-  x: "M4 4l16 16M20 4L4 20",
 } as const;
 
 export function SocialIcon({ name }: { name: keyof typeof social }) {
