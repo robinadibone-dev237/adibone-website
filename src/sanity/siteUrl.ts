@@ -23,6 +23,7 @@ const pageKeys: Record<string, SectionKey | LegalKey> = {
   privacy: "privacy",
   cookies: "cookies",
   accessibility: "accessibility",
+  africa: "africa",
 };
 const legalKeys = new Set<string>(["notice", "privacy", "cookies", "accessibility"]);
 
@@ -53,6 +54,8 @@ export function siteUrl(doc: Doc): string | null {
   const path = sitePath(doc);
   if (!path) return null;
   const africaOnly =
-    doc?._type === "entitySettings" ? doc.entity === "africa" : !!doc?.entities?.length && !doc.entities.includes("france");
+    doc?._type === "entitySettings"
+      ? doc.entity === "africa"
+      : (doc?._type === "page" && doc.pageKey === "africa") || (!!doc?.entities?.length && !doc.entities.includes("france"));
   return `${origin(africaOnly)}${path}`;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/pages/AboutPage";
+import { AfricaPage } from "@/components/pages/AfricaPage";
 import { CareersPage } from "@/components/pages/CareersPage";
 import { ContactPage } from "@/components/pages/ContactPage";
 import { LegalPage } from "@/components/pages/LegalPage";
@@ -8,6 +9,7 @@ import { ExpertiseListing, IndustriesListing, InsightsListing, StoriesListing } 
 import { isLocale, locales, sectionFromSegment, sectionPath, sections, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
+import { africaContent } from "@/lib/africa-content";
 import { isEntity } from "@/lib/entity";
 
 type Params = Promise<{ entity: string; locale: string; section: string }>;
@@ -37,6 +39,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ...t.nav,
     insights: t.menu.blog,
     legal: s.legal.pages.notice,
+    africa: africaContent[r.locale].title,
   };
   const descriptions: Partial<Record<string, string>> = {
     expertise: s.listing.expertise,
@@ -46,6 +49,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     careers: s.careers.lead,
     about: s.about.lead,
     contact: s.contact.lead,
+    africa: africaContent[r.locale].lead,
   };
   return {
     title: titles[r.section],
@@ -79,5 +83,7 @@ export default async function SectionPage({ params }: { params: Params }) {
       return <ContactPage locale={locale} entity={entity} />;
     case "legal":
       return <LegalPage locale={locale} entity={entity} page="notice" />;
+    case "africa":
+      return <AfricaPage locale={locale} entity={entity} />;
   }
 }

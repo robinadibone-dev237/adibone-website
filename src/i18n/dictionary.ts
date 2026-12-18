@@ -38,7 +38,7 @@ const dictionary = {
       allStories: "All client stories",
       allArticles: "All articles",
     },
-    entity: { france: "France", africa: "Africa", label: "Entity" },
+    entity: { france: "France", africa: "Africa", label: "Entity", discover: "Discover Adibone Africa" },
     labels: {
       challenges: "Your challenges",
       offer: "Our offer",
@@ -127,7 +127,7 @@ const dictionary = {
       allStories: "Toutes les références",
       allArticles: "Tous les articles",
     },
-    entity: { france: "France", africa: "Afrique", label: "Entité" },
+    entity: { france: "France", africa: "Afrique", label: "Entité", discover: "Découvrir Adibone Africa" },
     labels: {
       challenges: "Vos enjeux",
       offer: "Notre offre",
@@ -216,7 +216,7 @@ const dictionary = {
       allStories: "Todos los casos",
       allArticles: "Todos los artículos",
     },
-    entity: { france: "Francia", africa: "África", label: "Entidad" },
+    entity: { france: "Francia", africa: "África", label: "Entidad", discover: "Descubrir Adibone Africa" },
     labels: {
       challenges: "Sus retos",
       offer: "Nuestra oferta",

@@ -82,6 +82,9 @@ const ui = {
   mail: "M4 6h16v12H4zM4 7l8 6 8-6",
   check: "M5 12.5l4.5 4.5L19 7.5",
   plus: "M12 5v14M5 12h14",
+  users:
+    "M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM21 20v-1.5a4 4 0 0 0-3-3.87M15.5 4.13a3.25 3.25 0 0 1 0 6.24",
+  wallet: "M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zM4 7V6a2 2 0 0 1 2-2h10M15.5 13.5h.01",
 } as const;
 
 export function UiIcon({ name, size = 18 }: { name: keyof typeof ui; size?: number }) {

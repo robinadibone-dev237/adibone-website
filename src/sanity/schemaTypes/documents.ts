@@ -39,6 +39,7 @@ export const page = defineType({
           { title: "Privacy policy", value: "privacy" },
           { title: "Cookies", value: "cookies" },
           { title: "Accessibility", value: "accessibility" },
+          { title: "Adibone Africa (subsidiary page)", value: "africa" },
         ],
       },
       validation: (r) => r.required(),

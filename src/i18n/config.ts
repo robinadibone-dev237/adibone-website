@@ -22,6 +22,7 @@ export const sections = {
   about: { en: "about", fr: "a-propos", es: "quienes-somos" },
   contact: { en: "contact", fr: "contact", es: "contacto" },
   legal: { en: "legal", fr: "mentions-legales", es: "aviso-legal" },
+  africa: { en: "africa", fr: "afrique", es: "africa" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type SectionKey = keyof typeof sections;
