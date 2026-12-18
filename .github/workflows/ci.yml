@@ -32,5 +32,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
-      - run: npm run typecheck
       - run: npm run build
+      # After the build: it generates next-env.d.ts (types of imported images), which is not in Git.
+      - run: npm run typecheck
