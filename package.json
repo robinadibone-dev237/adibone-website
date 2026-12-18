@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:e2e": "playwright test",
     "sanity:deploy-schema": "sanity schema deploy",
     "sanity:export": "sanity dataset export production backups/production.tar.gz",
     "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
@@ -31,6 +32,8 @@
     "styled-components": "^6.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.0.0",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.1.0",

@@ -1750,8 +1750,9 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   border-color: var(--blue);
   color: var(--ink);
 }
+/* On the tinted drop zone: the darker blue keeps 4.5:1. */
 .dz-cta {
-  color: var(--blue);
+  color: var(--blue-dark);
 }
 .dropzone input {
   position: absolute;
@@ -2680,7 +2681,8 @@ html:not([data-scrolled])
   display: flex;
   flex-direction: column;
   gap: 4px;
-  background: var(--blue);
+  /* Darker brand blue: the orange figure passes WCAG AA large-text contrast (3.9:1). */
+  background: var(--blue-dark);
   color: #fff;
   padding: 22px 26px;
   border-radius: var(--radius);
@@ -3028,7 +3030,7 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
 }
 .ceo-role {
   margin: 0 0 18px;
-  color: var(--blue);
+  color: var(--blue-dark);
   font-weight: 700;
 }
 .ceo-text {
@@ -3166,7 +3168,7 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
   display: none;
 }
 .faq-item summary:hover {
-  color: var(--blue);
+  color: var(--blue-dark);
 }
 .faq-toggle {
   flex: none;
@@ -3226,7 +3228,7 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
   transition: color 0.2s;
 }
 .faq-item[open] summary {
-  color: var(--blue);
+  color: var(--blue-dark);
 }
 @media (max-width: 899px) {
   .faq {
@@ -3235,10 +3237,11 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
 }
 
 /* ---------- Home: final call to action with outlined watermark ---------- */
+/* Darker brand blue: orange and white text on it pass WCAG AA (orange on the logo blue is 2.6:1). */
 .final-cta {
   position: relative;
   overflow: hidden;
-  background: var(--blue);
+  background: var(--blue-dark);
   color: #fff;
   padding-block: clamp(56px, 8vw, 104px);
 }

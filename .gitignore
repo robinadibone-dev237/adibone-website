@@ -18,3 +18,7 @@ seed-preview.json
 
 # Vercel CLI link (project id, local only)
 .vercel
+
+# Playwright output
+playwright-report/
+test-results/

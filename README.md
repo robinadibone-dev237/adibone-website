@@ -111,6 +111,20 @@ Le reverse proxy (HTTPS) sert `adibone-ts.com` et `africa.adibone-ts.com` vers l
 - Destinataires : `MAIL_TO_FRANCE` / `MAIL_TO_AFRICA` selon le site, copie à l'autre entité si `MAIL_CC_ALL=true`.
 - Sans `SMTP_*` : emails affichés dans la console en dev, refusés (502) en production.
 
+## Tests navigateurs et accessibilité
+
+`e2e/` (Playwright), lancés par la CI sur le build de production, dans Chrome, Firefox, Safari (WebKit)
+et deux profils de téléphone :
+
+- toutes les pages fixes dans les 3 langues (200, un seul h1), 404, redirections WordPress (301/410),
+  site Afrique, en-têtes de sécurité ;
+- menu, changement de langue, validation du formulaire de devis, aucune erreur JavaScript ;
+- audit WCAG 2.1 AA automatique (axe-core) de chaque modèle de page : toute anomalie grave fait échouer la CI.
+
+En local, avec le serveur de dev lancé et Edge déjà installé (pas de téléchargement de navigateurs) :
+`$env:E2E_BASE_URL="http://localhost:3000"; $env:E2E_CHANNEL="msedge"; npm run test:e2e`.
+L'audit automatique ne couvre qu'une partie du WCAG : clavier et lecteur d'écran restent à vérifier à la main.
+
 ## Revalidation Sanity
 
 Sanity → API → Webhooks : URL `https://adibone-ts.com/api/revalidate`, POST, create/update/delete,

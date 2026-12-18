@@ -1,5 +1,5 @@
 # Quality gate (onboarding "Quality and CI"): install, lint, format, typecheck, build.
-# Runs on every pull request and on main. There are no automated tests yet.
+# Runs on every pull request and on main, then the end-to-end and accessibility tests (Playwright).
 name: CI
 
 on:
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       NEXT_TELEMETRY_DISABLED: 1
       # Public values (they are in the browser bundle anyway). No secret is needed to build.
@@ -35,3 +35,13 @@ jobs:
       - run: npm run build
       # After the build: it generates next-env.d.ts (types of imported images), which is not in Git.
       - run: npm run typecheck
+      # End-to-end + WCAG tests against the production build, in Chromium, Firefox, WebKit (Safari)
+      # and two phone profiles. See playwright.config.ts and e2e/.
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
