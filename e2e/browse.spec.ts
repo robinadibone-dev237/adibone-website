@@ -29,7 +29,8 @@ test("menu opens and leads to a page", async ({ page, isMobile }) => {
   await page.locator(".mega-trigger").first().click();
   const panel = page.locator(".mega-panel:not([hidden])").first();
   await expect(panel).toBeVisible();
-  await panel.locator("a").first().click();
+  // First sub-page link (the panel heading is hidden in the phone drawer).
+  await panel.locator(".mega-links a").first().click();
   await expect(page).not.toHaveURL(/\/fr$/);
   await expect(page.locator("h1")).toBeVisible();
 });
