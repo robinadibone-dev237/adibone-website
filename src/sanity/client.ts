@@ -6,7 +6,10 @@ export const client = createClient({
   projectId: projectId || "missing",
   dataset,
   apiVersion,
-  useCdn: true,
+  // No Sanity CDN: the publish webhook rebuilds pages within a second, sometimes before the CDN
+  // has dropped its copy, and the page then kept the old text for up to an hour (seen 2026-12-18).
+  // Pages are static, so Sanity is only queried when a page is rebuilt: the live API is fine.
+  useCdn: false,
   perspective: "published",
 });
 
