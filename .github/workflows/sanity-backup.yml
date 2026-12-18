@@ -1,0 +1,58 @@
+# Daily backup of the Sanity content (documents + images), spec §9.
+# The archive is encrypted before upload: artifacts of a public repository can be downloaded by
+# any GitHub user, and drafts are not public. Kept 30 days. Restore: see README "Sauvegardes".
+#
+# Repository secrets needed (Settings > Secrets and variables > Actions):
+#   SANITY_BACKUP_TOKEN  Sanity token, Viewer role (sanity.io/manage > API > Tokens)
+#   BACKUP_PASSPHRASE    long random passphrase, also kept outside GitHub (password manager)
+name: Sanity backup
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # every day at 02:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SANITY_PROJECT_ID: hb6xkla7
+      NEXT_PUBLIC_SANITY_DATASET: production
+    steps:
+      - name: Check secrets
+        env:
+          TOKEN: ${{ secrets.SANITY_BACKUP_TOKEN }}
+          PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$PASSPHRASE" ]; then
+            echo "::error::SANITY_BACKUP_TOKEN and BACKUP_PASSPHRASE secrets are required (see the header of this file)."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Export dataset
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_BACKUP_TOKEN }}
+        run: npx sanity dataset export production "sanity-$(date -u +%F).tar.gz" --overwrite
+      - name: Encrypt
+        env:
+          PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          f=$(ls sanity-*.tar.gz)
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 -o "$f.gpg" "$f" <<< "$PASSPHRASE"
+          rm "$f"
+          ls -lh "$f.gpg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sanity-backup-${{ github.run_id }}
+          path: sanity-*.tar.gz.gpg
+          retention-days: 30
+          if-no-files-found: error

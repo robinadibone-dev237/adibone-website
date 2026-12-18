@@ -1,0 +1,35 @@
+# Availability check every 15 minutes (spec §9 monitoring). A failed run sends GitHub's
+# "workflow failed" email to the repository owner.
+# URLs: repository variable MONITOR_URLS (Settings > Secrets and variables > Actions > Variables),
+# space separated. Default: the staging sites. Switch it to adibone-ts.com at go-live.
+# Note: GitHub pauses scheduled workflows after 60 days without commits in the repository.
+name: Uptime
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URLS: ${{ vars.MONITOR_URLS || 'https://adibone-test.vercel.app/fr https://adibone-test.vercel.app/fr/contact https://adibone-africa-test.vercel.app/fr/afrique' }}
+    steps:
+      - name: Check pages
+        run: |
+          failed=0
+          for url in $URLS; do
+            # Two tries, 20 s each: a single slow answer is not an outage.
+            out=$(curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 20 --retry 1 --retry-delay 10 "$url" || true)
+            code=${out%% *}
+            echo "$out s $url"
+            if [ "$code" != "200" ]; then
+              echo "::error title=Site down::$url answered $code"
+              failed=1
+            fi
+          done
+          exit $failed

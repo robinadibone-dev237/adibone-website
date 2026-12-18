@@ -122,6 +122,16 @@ Matomo sans cookie (exemption CNIL), chargé seulement si `NEXT_PUBLIC_MATOMO_UR
 sont renseignés au build. Bandeau d'information (pas de recueil de consentement) et bouton de refus sur la page Cookies.
 Côté serveur Matomo : activer l'anonymisation IP (2 octets) et une conservation ≤ 25 mois.
 
+## Sauvegardes et surveillance
+
+- **Sauvegarde Sanity** (`.github/workflows/sanity-backup.yml`) : export complet (documents + images) chaque nuit,
+  chiffré (AES-256, `gpg`), gardé 30 jours dans les artefacts GitHub Actions. Secrets à créer dans le repo :
+  `SANITY_BACKUP_TOKEN` (jeton Sanity rôle Viewer) et `BACKUP_PASSPHRASE` (aussi rangée hors de GitHub).
+  Restaurer : télécharger l'artefact, puis
+  `gpg -d sanity-AAAA-MM-JJ.tar.gz.gpg > backup.tar.gz` et `npx sanity dataset import backup.tar.gz production --replace`.
+- **Surveillance** (`.github/workflows/uptime.yml`) : les pages clés sont testées toutes les 15 minutes ; en cas de panne,
+  GitHub envoie un email « workflow failed ». Adresses dans la variable de repo `MONITOR_URLS` (staging par défaut).
+
 ## Reste à faire
 
 - [x] Mega-menu (sous-entrées Expertise et Industries), tiroir mobile
