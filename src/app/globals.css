@@ -1216,8 +1216,11 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   background: var(--tint);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
-.page-hero .eyebrow {
-  color: var(--blue);
+/* On the light blue tint, the logo blue is just under the 4.5:1 contrast minimum (4.41): one shade darker. */
+.page-hero .eyebrow,
+.section-tint .eyebrow,
+.ceo-section .eyebrow {
+  color: var(--blue-dark);
 }
 .page-hero .lead {
   font-size: 1.2rem;
@@ -3406,12 +3409,8 @@ main {
 html[data-preloader-gone] .preloader {
   display: none;
 }
-/* While the loading screen covers the page, the page behind it is not painted (it still loads),
-   so the browser spends its frames on the logo. Only with JavaScript (attributes set by the inline
-   script in the layout): without it, nothing is ever hidden. */
-html[data-preloading]:not([data-preloaded]) :is(main, .site-footer) {
-  visibility: hidden;
-}
+/* The page behind the loading screen is painted normally: hiding it would delay the largest
+   content paint (Core Web Vitals, LCP) by the length of the screen. */
 /* The hero entrance waits for the loading screen. */
 :root {
   --intro: 1.15s;
