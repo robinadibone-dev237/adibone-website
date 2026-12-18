@@ -1,0 +1,36 @@
+# Quality gate (onboarding "Quality and CI"): install, lint, format, typecheck, build.
+# Runs on every pull request and on main. There are no automated tests yet.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      # Public values (they are in the browser bundle anyway). No secret is needed to build.
+      NEXT_PUBLIC_SANITY_PROJECT_ID: hb6xkla7
+      NEXT_PUBLIC_SANITY_DATASET: production
+      NEXT_PUBLIC_SITE_URL: https://adibone-ts.com
+      NEXT_PUBLIC_AFRICA_HOST: africa.adibone-ts.com
+      NEXT_PUBLIC_NOINDEX: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run build
