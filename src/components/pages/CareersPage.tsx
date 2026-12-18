@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { ArrowIcon } from "@/components/Icons";
 import heroImage from "@/assets/hero/careers-office.jpg";
-import { PageHero } from "@/components/templates/shared";
+import { PageHero, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
 import { getPageStrings } from "@/i18n/pages";
 import type { Entity } from "@/lib/entity";
@@ -10,7 +10,7 @@ import { sanityFetch } from "@/sanity/client";
 import { jobsListQuery, pageQuery } from "@/sanity/queries";
 
 type Job = { title: string; slug: string; location?: string; contract?: string; entities?: Entity[] | null };
-type Page = { title?: string; intro?: string } | null;
+type Page = { title?: string; intro?: string; heroImage?: SanityHeroImage } | null;
 
 // Careers (spec §5): offers grouped by entity (menu anchors #france and #africa),
 // then a spontaneous application with CV.
@@ -31,7 +31,7 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
 
   return (
     <>
-      <PageHero eyebrow={s.careers.eyebrow} title={page?.title ?? s.careers.title} lead={page?.intro ?? s.careers.lead} image={heroImage}>
+      <PageHero eyebrow={s.careers.eyebrow} title={page?.title ?? s.careers.title} lead={page?.intro ?? s.careers.lead} image={heroImageOr(page?.heroImage, heroImage)}>
         <p>
           <a className="btn btn-primary" href="#apply">{s.form.spontaneousTitle} <ArrowIcon /></a>
         </p>

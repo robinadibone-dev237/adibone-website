@@ -7,24 +7,25 @@ import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { urlFor } from "@/sanity/image";
 import { RichText } from "../RichText";
-import { Block, ContactBand, LinkCards, PageHero, ServiceGrid, StoryCards, referenceServices, storyClient, type LinkCard, type StoryCard } from "./shared";
+import { Block, ContactBand, LinkCards, PageHero, ServiceGrid, StoryCards, referenceServices, storyClient, type LinkCard, type SanityHeroImage, type StoryCard } from "./shared";
 
 const otherServicesTitle: Record<Locale, string> = { fr: "Nos autres expertises", en: "Our other expertise", es: "Nuestros otros servicios" };
 
 type Rich = PortableTextBlock[] | null | undefined;
 type SanityImage = { asset?: { _ref: string }; alt?: string } | null | undefined;
+type WithHero = { heroImage?: SanityHeroImage };
 
 /* Expertise page (x6): client challenges, offer, method, technologies, related stories, contact. */
 export type ServiceDoc = {
   title: string; summary?: string; challenges?: Rich; offer?: Rich; method?: Rich;
   technologies?: string[]; stories?: StoryCard[];
-};
+} & WithHero;
 
 export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: ServiceDoc; slug: string }) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageHero eyebrow={t.nav.expertise} title={doc.title} lead={doc.summary} />
+      <PageHero eyebrow={t.nav.expertise} title={doc.title} lead={doc.summary} image={doc.heroImage} />
       <div className="container">
         {doc.challenges && <Block title={t.labels.challenges}><RichText value={doc.challenges} /></Block>}
         {doc.offer && <Block title={t.labels.offer}><RichText value={doc.offer} /></Block>}
@@ -48,13 +49,13 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
 }
 
 /* Industry page (x3): challenges, offers, stories. */
-export type IndustryDoc = { title: string; summary?: string; challenges?: Rich; services?: LinkCard[]; stories?: StoryCard[] };
+export type IndustryDoc = { title: string; summary?: string; challenges?: Rich; services?: LinkCard[]; stories?: StoryCard[] } & WithHero;
 
 export function IndustryTemplate({ locale, doc }: { locale: Locale; doc: IndustryDoc }) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageHero eyebrow={t.nav.industries} title={doc.title} lead={doc.summary} />
+      <PageHero eyebrow={t.nav.industries} title={doc.title} lead={doc.summary} image={doc.heroImage} />
       <div className="container">
         {doc.challenges && <Block title={t.labels.challenges}><RichText value={doc.challenges} /></Block>}
         {doc.services?.length ? (
@@ -77,14 +78,14 @@ export function IndustryTemplate({ locale, doc }: { locale: Locale; doc: Industr
 export type StoryDoc = StoryCard & {
   logo?: SanityImage; context?: Rich; solution?: Rich; result?: Rich;
   services?: { title: string; slug: string }[]; industries?: { title: string; slug: string }[];
-};
+} & WithHero;
 
 export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }) {
   const t = getDictionary(locale);
   const client = storyClient(doc);
   return (
     <>
-      <PageHero eyebrow={t.nav.stories} title={doc.title}>
+      <PageHero eyebrow={t.nav.stories} title={doc.title} image={doc.heroImage}>
         <div className="meta">
           {/* Logo only for named stories, i.e. with the client's written approval. */}
           {!doc.anonymised && doc.logo?.asset && (
@@ -126,7 +127,7 @@ export type ArticleDoc = {
   title: string; excerpt?: string; publishedAt?: string; category?: string; mainImage?: SanityImage; body?: Rich;
   plainText?: string; author?: { name: string; role?: string; photo?: SanityImage; linkedin?: string } | null;
   related?: LinkCard[];
-};
+} & WithHero;
 
 export function readingMinutes(text?: string): number {
   const words = text?.trim().split(/\s+/).filter(Boolean).length ?? 0;
@@ -140,7 +141,7 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
 
   return (
     <>
-      <PageHero eyebrow={t.nav.insights} title={doc.title} lead={doc.excerpt}>
+      <PageHero eyebrow={t.nav.insights} title={doc.title} lead={doc.excerpt} image={doc.heroImage}>
         <div className="meta">
           {doc.author && (
             <span className="author">
@@ -179,7 +180,7 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
 }
 
 /* Job offer with the application form (CV upload). */
-export type JobDoc = { title: string; location?: string; contract?: string; open?: boolean; description?: Rich };
+export type JobDoc = { title: string; location?: string; contract?: string; open?: boolean; description?: Rich } & WithHero;
 
 export function JobTemplate({ locale, doc }: { locale: Locale; doc: JobDoc }) {
   const t = getDictionary(locale);
@@ -187,7 +188,7 @@ export function JobTemplate({ locale, doc }: { locale: Locale; doc: JobDoc }) {
   const open = doc.open !== false;
   return (
     <>
-      <PageHero eyebrow={t.nav.careers} title={doc.title}>
+      <PageHero eyebrow={t.nav.careers} title={doc.title} image={doc.heroImage}>
         <div className="meta">
           {doc.location && <span>{t.labels.location} : {doc.location}</span>}
           {doc.contract && <span>{t.labels.contract} : {doc.contract}</span>}

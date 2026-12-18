@@ -18,9 +18,11 @@ import { urlFor } from "@/sanity/image";
 import { detailQueries, type DetailType } from "@/sanity/queries";
 
 type Params = Promise<{ entity: string; locale: string; section: string; slug: string }>;
-type Translation = { language?: string; slug?: string } | null;
+type ShareImage = { asset?: { _ref: string } | null } | null;
+type Translation ={ language?: string; slug?: string } | null;
 type Doc = {
-  title: string; summary?: string; excerpt?: string; seo?: { title?: string; description?: string };
+  title: string; summary?: string; excerpt?: string;
+  seo?: { title?: string; description?: string; image?: ShareImage }; heroImage?: ShareImage; mainImage?: ShareImage;
   translations?: Translation[] | null;
 } & Record<string, unknown>;
 
@@ -94,11 +96,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     };
   }
   const { doc, alternates, locale, section, slug } = data;
+  // Link preview: the "Share image" of the SEO block, else the header photo, else the default logo card.
+  const share = [doc.seo?.image, doc.heroImage, doc.mainImage].find((img) => img?.asset);
+  const images = share ? [{ url: urlFor(share).width(1200).height(630).fit("crop").url(), width: 1200, height: 630 }] : undefined;
+  const article = data.type === "article" ? { type: "article" as const, title: doc.title, description: doc.excerpt } : {};
   return {
     title: doc.seo?.title ?? doc.title,
     description: doc.seo?.description ?? doc.summary ?? doc.excerpt,
     alternates: { canonical: sectionPath(locale, section, slug), languages: alternates },
-    openGraph: data.type === "article" ? { type: "article", title: doc.title, description: doc.excerpt } : undefined,
+    openGraph: images || data.type === "article" ? { ...article, images } : undefined,
+    twitter: images ? { card: "summary_large_image", images } : undefined,
   };
 }
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { PortableTextBlock } from "next-sanity";
 import { AnalyticsOptOut } from "@/components/interactive/Analytics";
 import { RichText } from "@/components/RichText";
-import { PageHero } from "@/components/templates/shared";
+import { PageHero, type SanityHeroImage } from "@/components/templates/shared";
 import { legalPath, type LegalKey, type Locale } from "@/i18n/config";
 import { getPageStrings } from "@/i18n/pages";
 import type { Entity } from "@/lib/entity";
@@ -11,7 +11,7 @@ import { fill, host, legalContent, noticeLabels } from "@/lib/legal-content";
 import { sanityFetch } from "@/sanity/client";
 import { pageQuery } from "@/sanity/queries";
 
-type Page = { title?: string; intro?: string; body?: PortableTextBlock[]; _updatedAt?: string } | null;
+type Page = { title?: string; intro?: string; body?: PortableTextBlock[]; _updatedAt?: string; heroImage?: SanityHeroImage } | null;
 const keys: LegalKey[] = ["notice", "privacy", "cookies", "accessibility"];
 
 // The four legal pages (note de cadrage §2) share one layout with a side menu.
@@ -31,7 +31,7 @@ export async function LegalPage({ locale, entity, page: key }: { locale: Locale;
 
   return (
     <>
-      <PageHero eyebrow={s.legal.eyebrow} title={title} lead={intro} />
+      <PageHero eyebrow={s.legal.eyebrow} title={title} lead={intro} image={doc?.heroImage} />
       <div className="container section legal-layout">
         <nav className="legal-nav" aria-label={s.legal.nav}>
           <ul>

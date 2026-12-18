@@ -3,6 +3,7 @@ import Link from "next/link";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { serviceLines, type ServiceIcon } from "@/lib/navigation";
+import { urlFor } from "@/sanity/image";
 import { ArrowIcon, ServiceGlyph } from "../Icons";
 import { SplitWords } from "../SplitWords";
 
@@ -22,11 +23,41 @@ export function storyClient(story: StoryCard): string | undefined {
   return story.anonymised ? story.anonymousLabel : story.clientName;
 }
 
-// `image`: optional photo background (shown in black and white under a brand-blue veil, white text).
-export function PageHero({ eyebrow, title, lead, image, children }: { eyebrow?: string; title: string; lead?: string; image?: StaticImageData; children?: React.ReactNode }) {
+// "Photo du haut de page" from Sanity (see heroImage in queries.ts).
+export type SanityHeroImage = { asset?: { _ref: string } | null; hotspot?: { x: number; y: number } | null; lqip?: string | null } | null | undefined;
+
+// The Sanity photo when the editor set one, otherwise the page's built-in photo (if any).
+export function heroImageOr(sanity: SanityHeroImage, builtIn?: StaticImageData): StaticImageData | SanityHeroImage {
+  return sanity?.asset ? sanity : builtIn;
+}
+
+function HeroPhoto({ image }: { image: StaticImageData | SanityHeroImage }) {
+  if (!image) return null;
+  if ("src" in image) return <Image className="hero-photo" src={image} alt="" fill priority placeholder="blur" sizes="100vw" />;
+  if (!image.asset) return null;
+  // Built-in photos are stored in black and white; Sanity photos are converted by its image service.
+  const src = urlFor(image).width(2400).saturation(-100).quality(75).url();
+  const position = image.hotspot ? `${Math.round(image.hotspot.x * 100)}% ${Math.round(image.hotspot.y * 100)}%` : undefined;
   return (
-    <section className={`page-hero section${image ? " page-hero-photo" : ""}`}>
-      {image && <Image className="hero-photo" src={image} alt="" fill priority placeholder="blur" sizes="100vw" />}
+    <Image
+      className="hero-photo"
+      src={src}
+      alt=""
+      fill
+      priority
+      sizes="100vw"
+      {...(image.lqip ? { placeholder: "blur" as const, blurDataURL: image.lqip } : {})}
+      style={position ? { objectPosition: position } : undefined}
+    />
+  );
+}
+
+// `image`: optional photo background (shown in black and white under a brand-blue veil, white text).
+export function PageHero({ eyebrow, title, lead, image, children }: { eyebrow?: string; title: string; lead?: string; image?: StaticImageData | SanityHeroImage; children?: React.ReactNode }) {
+  const hasPhoto = !!image && ("src" in image || !!image.asset);
+  return (
+    <section className={`page-hero section${hasPhoto ? " page-hero-photo" : ""}`}>
+      {hasPhoto && <HeroPhoto image={image} />}
       <div className="page-hero-band" aria-hidden="true" />
       <div className="container">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}

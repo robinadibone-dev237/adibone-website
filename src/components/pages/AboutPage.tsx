@@ -4,7 +4,7 @@ import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
 import type { PortableTextBlock } from "next-sanity";
 import { RichText } from "@/components/RichText";
 import heroImage from "@/assets/hero/texture-data.jpg";
-import { ContactBand, PageHero } from "@/components/templates/shared";
+import { ContactBand, PageHero, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { peopleContent } from "@/lib/people-content";
 import { CeoSection, TeamSection } from "./People";
 import type { Locale } from "@/i18n/config";
@@ -18,7 +18,7 @@ import { pageQuery } from "@/sanity/queries";
 
 type Img = { asset?: { _ref: string } } | null | undefined;
 type About = {
-  title?: string; intro?: string; history?: PortableTextBlock[];
+  title?: string; intro?: string; history?: PortableTextBlock[]; heroImage?: SanityHeroImage;
   leaders?: { name: string; role?: string; bio?: string; photo?: Img; linkedin?: string }[];
   partners?: { name: string; description?: string; logo?: Img; url?: string }[];
 } | null;
@@ -36,7 +36,7 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
 
   return (
     <>
-      <PageHero eyebrow={s.about.eyebrow} title={page?.title ?? s.about.title} lead={page?.intro ?? s.about.lead} image={heroImage} />
+      <PageHero eyebrow={s.about.eyebrow} title={page?.title ?? s.about.title} lead={page?.intro ?? s.about.lead} image={heroImageOr(page?.heroImage, heroImage)} />
 
       <nav className="container anchor-nav" aria-label={s.about.eyebrow}>
         <a href="#history">{s.about.history}</a>

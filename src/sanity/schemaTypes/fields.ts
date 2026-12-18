@@ -31,4 +31,14 @@ export const slugField = defineField({
   validation: (rule) => rule.required(),
 });
 
-export const seoField = defineField({ name: "seo", title: "SEO", type: "seo" });
+// Background photo of the page header (PageHero). Empty = the page keeps its default header.
+export const heroImageField = defineField({
+  name: "heroImage",
+  title: "Photo du haut de page",
+  type: "image",
+  options: { hotspot: true },
+  description:
+    "Photo en fond du titre, affichée en noir et blanc sous un voile bleu. Format paysage, 1920 px de large minimum. Le point clé (bouton crayon sur l'image) choisit la partie gardée à l'écran. Laisser vide pour garder le haut de page par défaut.",
+});
+
+export const seoField =defineField({ name: "seo", title: "SEO", type: "seo" });

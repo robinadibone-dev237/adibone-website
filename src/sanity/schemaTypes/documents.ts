@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { entitiesField, languageField, seoField, slugField } from "./fields";
+import { entitiesField, heroImageField, languageField, seoField, slugField } from "./fields";
 
 // Content model from spec §5. Each translated type is one document per language,
 // linked by @sanity/document-internationalization.
@@ -45,6 +45,7 @@ export const page = defineType({
     }),
     defineField({ name: "title", type: "string", validation: (r) => r.required() }),
     defineField({ name: "intro", type: "text", rows: 3 }),
+    heroImageField,
     defineField({
       name: "body",
       type: "richText",
@@ -106,6 +107,7 @@ export const service = defineType({
     slugField,
     defineField({ name: "order", type: "number", description: "Position in menus (1 to 6)." }),
     defineField({ name: "summary", type: "text", rows: 2 }),
+    heroImageField,
     defineField({ name: "challenges", title: "Client challenges", type: "richText" }),
     defineField({ name: "offer", type: "richText" }),
     defineField({ name: "method", type: "richText" }),
@@ -127,6 +129,7 @@ export const industry = defineType({
     slugField,
     defineField({ name: "order", type: "number" }),
     defineField({ name: "summary", type: "text", rows: 2 }),
+    heroImageField,
     defineField({ name: "challenges", type: "richText" }),
     defineField({ name: "services", title: "Related services", type: "array", of: [{ type: "reference", to: [{ type: "service" }] }] }),
     seoField,
@@ -143,6 +146,7 @@ export const story = defineType({
     entitiesField,
     defineField({ name: "title", type: "string", validation: (r) => r.required() }),
     slugField,
+    heroImageField,
     defineField({ name: "clientName", type: "string" }),
     defineField({
       name: "clientApproval",
@@ -205,6 +209,7 @@ export const article = defineType({
     }),
     defineField({ name: "publishedAt", type: "datetime", validation: (r) => r.required() }),
     defineField({ name: "excerpt", type: "text", rows: 3 }),
+    heroImageField,
     defineField({
       name: "mainImage",
       type: "image",
@@ -229,6 +234,7 @@ export const job = defineType({
     defineField({ name: "location", type: "string" }),
     defineField({ name: "contract", type: "string", options: { list: ["CDI", "CDD", "Freelance", "Internship"] } }),
     defineField({ name: "open", type: "boolean", initialValue: true }),
+    heroImageField,
     defineField({ name: "description", type: "richText" }),
     seoField,
   ],
