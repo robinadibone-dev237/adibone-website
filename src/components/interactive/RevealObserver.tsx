@@ -26,11 +26,14 @@ export function RevealObserver() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
 
-    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)");
+    const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)")];
     // Elements already on screen at load are shown at once, without waiting for an animation.
+    // All positions are read first, then classes are written: alternating the two forced
+    // a full layout per element.
     const fold = window.innerHeight;
-    targets.forEach((el) => {
-      if (el.getBoundingClientRect().top < fold) el.classList.add("is-visible");
+    const above = targets.map((el) => el.getBoundingClientRect().top < fold);
+    targets.forEach((el, i) => {
+      if (above[i]) el.classList.add("is-visible");
       else observer.observe(el);
     });
     root.classList.add("reveal-ready");

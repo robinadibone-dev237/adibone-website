@@ -1,4 +1,6 @@
-import { createClient, type QueryParams } from "next-sanity";
+// Plain @sanity/client, not the "next-sanity" barrel: importing that one from server code made Next ship
+// its live/preview client components (about 60 KB compressed) to every visitor.
+import { createClient, type QueryParams } from "@sanity/client";
 import { draftMode } from "next/headers";
 import { apiVersion, dataset, isSanityConfigured, projectId } from "./env";
 

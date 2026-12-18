@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { PortableTextBlock } from "next-sanity";
+import type { PortableTextBlock } from "@portabletext/react";
 import { AnalyticsOptOut } from "@/components/interactive/Analytics";
 import { RichText } from "@/components/RichText";
 import { PageHero, type SanityHeroImage } from "@/components/templates/shared";
