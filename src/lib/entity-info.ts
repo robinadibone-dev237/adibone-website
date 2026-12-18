@@ -19,6 +19,8 @@ export type EntityInfo = {
   registration?: string;
   vatNumber?: string;
   publicationDirector?: string;
+  /** Office position for the Contact page map. */
+  geo?: { lat: number; lng: number };
 };
 
 export const entityFallbacks: Record<Entity, EntityInfo> = {
@@ -30,6 +32,8 @@ export const entityFallbacks: Record<Entity, EntityInfo> = {
     email: "contact@adibone-ts.com",
     currency: "EUR",
     publicationDirector: "Eric Pauwawe",
+    // Rue de l'Égalité, Colombes (OpenStreetMap). Can be refined in Sanity (Entity settings > location).
+    geo: { lat: 48.92154, lng: 2.24187 },
   },
   africa: {
     legalName: "Adibone Technology Services Africa",
@@ -56,6 +60,7 @@ type SanitySettings = Partial<{
   registration: string;
   vatNumber: string;
   publicationDirector: string;
+  location: { lat?: number; lng?: number };
 }> | null;
 
 export async function getEntityInfo(entity: Entity): Promise<EntityInfo> {
@@ -83,6 +88,8 @@ export async function getEntityInfo(entity: Entity): Promise<EntityInfo> {
     registration: pick("registration", s.registration),
     vatNumber: pick("vatNumber", s.vatNumber),
     publicationDirector: pick("publicationDirector", s.publicationDirector),
+    geo:
+      typeof s.location?.lat === "number" && typeof s.location?.lng === "number" ? { lat: s.location.lat, lng: s.location.lng } : base.geo,
   };
 }
 

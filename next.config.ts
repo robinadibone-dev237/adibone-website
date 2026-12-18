@@ -27,6 +27,8 @@ const securityHeaders = [
       `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${matomo}`.trim(),
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self'",
+      // Office map on the Contact page (OpenStreetMap embed).
+      "frame-src https://www.openstreetmap.org",
       `connect-src 'self' https://*.sanity.io https://*.api.sanity.io ${matomo}`.trim(),
       "form-action 'self'",
       "base-uri 'self'",
