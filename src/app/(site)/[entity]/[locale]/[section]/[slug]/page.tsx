@@ -131,14 +131,20 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // Link preview: the "Share image" of the SEO block, else the header photo, else the default logo card.
   const share = [doc.seo?.image, doc.heroImage, doc.mainImage].find((img) => img?.asset);
   const images = share ? [{ url: urlFor(share).width(1200).height(630).fit("crop").url(), width: 1200, height: 630 }] : undefined;
-  const article = data.type === "article" ? { type: "article" as const, title: doc.title, description: doc.excerpt } : {};
-  return {
-    title: doc.seo?.title ?? doc.title,
-    description: doc.seo?.description ?? doc.summary ?? doc.excerpt,
+  const title = doc.seo?.title ?? doc.title;
+  const description = doc.seo?.description ?? doc.summary ?? doc.excerpt;
+  const metadata: Metadata = {
+    title,
+    description,
     alternates: { canonical: sectionPath(locale, section, slug), languages: alternates },
-    openGraph: images || data.type === "article" ? { ...article, images } : undefined,
-    twitter: images ? { card: "summary_large_image", images } : undefined,
   };
+  // Only set openGraph/twitter when this page has something of its own: a key set to undefined
+  // would wipe the preview inherited from the layout (logo card) instead of keeping it.
+  if (images || data.type === "article") {
+    metadata.openGraph = { title, description, ...(data.type === "article" ? { type: "article" } : {}), ...(images ? { images } : {}) };
+  }
+  if (images) metadata.twitter = { card: "summary_large_image", images };
+  return metadata;
 }
 
 export default async function DetailPage({ params }: { params: Params }) {
