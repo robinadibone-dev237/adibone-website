@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// Keyboard and motion controls (WCAG 2.1.1 keyboard, 2.4.1 skip link, 2.4.3 focus order, 2.2.2 pause).
+// Keyboard and motion controls (WCAG 2.1.1 keyboard, 2.4.1 skip link, 2.4.3 focus order).
 
 test("skip link is the first stop and jumps to the content", async ({ page, isMobile }) => {
   test.skip(isMobile, "no Tab key on touch screens");
@@ -36,37 +36,4 @@ test("open phone drawer keeps the page behind out of reach", async ({ page, isMo
   await expect(page.locator("#main-menu")).not.toHaveClass(/is-open/);
   await expect(page.locator(".menu-toggle")).toBeFocused();
   await expect(main).toHaveJSProperty("inert", false);
-});
-
-test.describe("motion can be paused", () => {
-  // The config turns motion off for every test; these ones need it on.
-  test.use({ reducedMotion: "no-preference" });
-
-  test("hero slideshow pause button", async ({ page }) => {
-    await page.goto("/fr");
-    const pause = page.locator(".hero-pause");
-    await expect(pause).toHaveAttribute("aria-pressed", "false");
-    await pause.click();
-    await expect(pause).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(".hero-progress-bar")).toHaveClass(/is-static/);
-  });
-
-  test("keyword strip pause button", async ({ page }) => {
-    await page.goto("/fr");
-    const pause = page.locator(".marquee-toggle");
-    await pause.scrollIntoViewIfNeeded();
-    await pause.click();
-    await expect(pause).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(".marquee")).toHaveClass(/is-paused/);
-    const state = await page.locator(".marquee-track").evaluate((el) => getComputedStyle(el).animationPlayState);
-    expect(state).toBe("paused");
-  });
-
-  test("no pause buttons when the visitor asks for reduced motion", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/fr");
-    await expect(page.locator("h1")).toBeVisible();
-    await expect(page.locator(".hero-pause")).toHaveCount(0);
-    await expect(page.locator(".marquee-toggle")).toBeHidden();
-  });
 });

@@ -4,7 +4,6 @@ import Image, { type StaticImageData } from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowIcon } from "../Icons";
 import { SplitWords } from "../SplitWords";
-import { MotionToggle } from "./MotionToggle";
 
 export type HeroSlide = {
   image: StaticImageData;
@@ -18,8 +17,7 @@ const DELAY = 7000;
 // Home hero carousel, like the old site's slider: one photo and one message per slide, the title
 // rising word by word at each change, arrows and a 01 / 03 counter with a progress bar.
 // Slide 1 holds the page's h1; the other titles are paragraphs styled the same way.
-// Autoplay pauses on hover and keyboard focus, can be stopped with the pause button (WCAG 2.2.2),
-// and is off for visitors who ask for reduced motion (no button then: nothing moves).
+// Autoplay pauses on hover and keyboard focus, and is off for visitors who ask for reduced motion.
 export function HeroSlider({
   slides,
   labels,
@@ -32,8 +30,6 @@ export function HeroSlider({
   const [replayed, setReplayed] = useState(false);
   const [paused, setPaused] = useState(false);
   const [autoplay, setAutoplay] = useState(false);
-  // Stopped by the visitor with the pause button: stays stopped until they press it again.
-  const [stopped, setStopped] = useState(false);
   const count = slides.length;
 
   const go = useCallback(
@@ -49,10 +45,10 @@ export function HeroSlider({
   }, []);
 
   useEffect(() => {
-    if (!autoplay || paused || stopped) return;
+    if (!autoplay || paused) return;
     const timer = window.setTimeout(() => go(index + 1), DELAY);
     return () => window.clearTimeout(timer);
-  }, [autoplay, paused, stopped, index, go]);
+  }, [autoplay, paused, index, go]);
 
   const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -106,17 +102,9 @@ export function HeroSlider({
           <div className="hero-controls">
             <span className="hero-count">{pad(index + 1)}</span>
             <span className="hero-progress" aria-hidden="true">
-              <span key={index} className={`hero-progress-bar${autoplay && !stopped ? "" : " is-static"}${paused ? " is-paused" : ""}`} />
+              <span key={index} className={`hero-progress-bar${autoplay ? "" : " is-static"}${paused ? " is-paused" : ""}`} />
             </span>
             <span className="hero-count is-total">{pad(count)}</span>
-            {autoplay && (
-              <MotionToggle
-                paused={stopped}
-                onToggle={() => setStopped((s) => !s)}
-                label={labels.pause}
-                className="hero-arrow hero-pause"
-              />
-            )}
             <button type="button" className="hero-arrow" onClick={() => go(index - 1)} aria-label={labels.prev}>
               <ArrowIcon direction="left" size={18} />
             </button>
