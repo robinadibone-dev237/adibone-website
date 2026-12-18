@@ -272,8 +272,6 @@ export const entitySettings = defineType({
     defineField({ name: "currency", type: "string", options: { list: ["EUR", "XAF"] } }),
     defineField({ name: "paymentMethods", type: "array", of: [{ type: "string" }], options: { layout: "tags" } }),
     defineField({ name: "linkedin", type: "url" }),
-    defineField({ name: "facebook", type: "url" }),
-    defineField({ name: "twitter", type: "url" }),
   ],
   preview: { select: { title: "legalName", subtitle: "entity" } },
 });
