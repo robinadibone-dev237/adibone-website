@@ -3,16 +3,18 @@ import { expect, test, type Page } from "@playwright/test";
 // Main pages and interactions, in every browser of the config (desktop and mobile).
 const keyPages = ["/fr", "/fr/expertises", "/fr/expertises/ia-et-conformite", "/fr/contact", "/fr/a-propos", "/en", "/es"];
 
-// Uncaught script errors make a test fail.
-function trackErrors(page: Page): string[] {
+// Uncaught script errors make a test fail. The OpenStreetMap embed (Contact) is a third party
+// and needs WebGL, which headless Firefox in CI lacks: it is not loaded, only our own code is checked.
+async function trackErrors(page: Page): Promise<string[]> {
   const errors: string[] = [];
+  await page.route("https://*.openstreetmap.org/**", (route) => route.abort());
   page.on("pageerror", (e) => errors.push(e.message));
   return errors;
 }
 
 for (const path of keyPages) {
   test(`${path} renders without script errors`, async ({ page }) => {
-    const errors = trackErrors(page);
+    const errors = await trackErrors(page);
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.locator("footer")).toBeAttached();
