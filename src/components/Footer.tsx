@@ -36,7 +36,8 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
         <p className="tagline">
           Think <span>digitally</span>
         </p>
-        <Link href={sectionPath(locale, "contact")} className="btn btn-accent">
+        {/* Hidden on desktop (globals.css), kept on phones and tablets. */}
+        <Link href={sectionPath(locale, "contact")} className="btn btn-accent footer-quote">
           {t.cta.quote}
         </Link>
       </div>
