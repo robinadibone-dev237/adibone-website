@@ -4,7 +4,6 @@ import contactCall from "@/assets/hero/contact-call.jpg";
 import homeTeam from "@/assets/hero/home-team.jpg";
 import { ArrowIcon, UiIcon } from "@/components/Icons";
 import { HeroSlider } from "@/components/interactive/HeroSlider";
-import { Marquee } from "@/components/interactive/Marquee";
 import { CeoSection, TeamSection } from "@/components/pages/People";
 import { JsonLd } from "@/components/StructuredData";
 import { homeExtra } from "@/lib/home-content";
@@ -71,8 +70,18 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         <ServiceGrid locale={locale} services={services} />
       </section>
 
-      {/* Scrolling keyword strip, right after the services it summarises (words decorative: same as the cards; pause button for WCAG 2.2.2) */}
-      <Marquee words={x.marquee} pauseLabel={x.carousel.marqueePause} />
+      {/* Scrolling keyword strip, right after the services it summarises (decorative: same words as the cards) */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy}>
+              {x.marquee.map((word) => (
+                <li key={word}>{word}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
 
       {/* How we work: four steps along a line that draws itself in */}
       <section className="section container method" aria-labelledby="home-method">
