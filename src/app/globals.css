@@ -3687,8 +3687,39 @@ html[data-intro-done] .split:not(.split-replay) .wi {
   width: max-content;
   animation: marquee 40s linear infinite;
 }
-.marquee:hover .marquee-track {
+.marquee:hover .marquee-track,
+.marquee.is-paused .marquee-track {
   animation-play-state: paused;
+}
+/* Pause / play for self-moving content (WCAG 2.2.2) */
+.marquee {
+  position: relative;
+}
+.motion-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--blue-dark);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--blue-dark);
+  cursor: pointer;
+}
+.motion-toggle:hover {
+  background: var(--tint);
+}
+.motion-toggle:focus-visible {
+  outline: 2px solid var(--blue-dark);
+  outline-offset: 2px;
+}
+.marquee-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 6px #fff;
 }
 .marquee ul {
   display: flex;
@@ -3916,6 +3947,10 @@ html[data-intro-done] .split:not(.split-replay) .wi {
     animation: none !important;
   }
   .preloader {
+    display: none;
+  }
+  /* Nothing moves, so nothing to pause */
+  .marquee-toggle {
     display: none;
   }
   :root {

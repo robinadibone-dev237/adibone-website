@@ -44,10 +44,16 @@ export function MegaMenu({ entries, labels, footer }: Props) {
     };
   }, [openId, drawerOpen]);
 
-  // No page scroll behind the open drawer.
+  // No page scroll behind the open drawer, and no keyboard or screen reader access to it either:
+  // Tab stays in the header and the drawer (WCAG 2.4.3 focus order).
   useEffect(() => {
     document.body.classList.toggle("no-scroll", drawerOpen);
-    return () => document.body.classList.remove("no-scroll");
+    const behind = drawerOpen ? [...document.querySelectorAll<HTMLElement>("main, .site-footer, .whatsapp-fab, .back-to-top")] : [];
+    behind.forEach((el) => (el.inert = true));
+    return () => {
+      document.body.classList.remove("no-scroll");
+      behind.forEach((el) => (el.inert = false));
+    };
   }, [drawerOpen]);
 
   return (
