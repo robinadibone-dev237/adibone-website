@@ -1,4 +1,5 @@
 import { createClient, type QueryParams } from "next-sanity";
+import { draftMode } from "next/headers";
 import { apiVersion, dataset, isSanityConfigured, projectId } from "./env";
 
 export const client = createClient({
@@ -9,13 +10,31 @@ export const client = createClient({
   perspective: "published",
 });
 
+// Draft preview (Studio > Aperçu): a read-only "Viewer" token, server side only, never NEXT_PUBLIC.
+// Without it the preview is simply unavailable and the site works as before.
+export const previewToken = process.env.SANITY_API_READ_TOKEN;
+export const previewClient = client.withConfig({ token: previewToken, useCdn: false, perspective: "drafts" });
+
 // Every Sanity read carries this tag; /api/revalidate clears it when an editor publishes.
 export const SANITY_TAG = "sanity";
+
+// True while an editor previews drafts. Outside a request (build-time params, sitemap generation)
+// draftMode() throws: that is never a preview.
+async function isPreview(): Promise<boolean> {
+  if (!previewToken) return false;
+  try {
+    return (await draftMode()).isEnabled;
+  } catch {
+    return false;
+  }
+}
 
 // Pages are static. They are rebuilt right after a publish (webhook) and, as a safety net
 // if the webhook is not set up or fails, at most every hour.
 export async function sanityFetch<T>(query: string, params: QueryParams = {}, fallback: T): Promise<T> {
   if (!isSanityConfigured) return fallback;
+  // Preview: drafts, never cached (Next renders the page on each request in draft mode).
+  if (await isPreview()) return previewClient.fetch<T>(query, params, { cache: "no-store" });
   const request = client.fetch<T>(query, params, { next: { tags: [SANITY_TAG], revalidate: 3600 } });
   // In production, no catch on purpose: if Sanity is down during a rebuild, Next keeps serving
   // the last good version of the page instead of replacing it with empty content.

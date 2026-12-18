@@ -1,8 +1,9 @@
 import imageUrlBuilder from "@sanity/image-url";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
-import { client } from "./client";
+import { dataset, projectId } from "./env";
 
-const builder = imageUrlBuilder(client);
+// Built from the project settings, not from the data client (which is server only: draft mode).
+const builder = imageUrlBuilder({ projectId: projectId || "missing", dataset });
 
 // The Sanity image pipeline serves WebP/AVIF automatically (spec §8 Performance).
 export function urlFor(source: SanityImageSource) {

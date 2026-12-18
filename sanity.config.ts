@@ -3,8 +3,10 @@
 import { documentInternationalization } from "@sanity/document-internationalization";
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
+import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import { apiVersion, dataset, projectId } from "./src/sanity/env";
+import { presentationOptions } from "./src/sanity/presentation";
 import { schemaTypes, translatedTypes } from "./src/sanity/schemaTypes";
 import { documentActions, newDocumentOptions, structure } from "./src/sanity/structure";
 
@@ -19,6 +21,8 @@ export default defineConfig({
   document: { newDocumentOptions, actions: documentActions },
   plugins: [
     structureTool({ structure, title: "Contenu" }),
+    // Draft preview of the site (needs SANITY_API_READ_TOKEN on the server).
+    presentationTool(presentationOptions),
     documentInternationalization({
       supportedLanguages: [
         { id: "en", title: "English" },
