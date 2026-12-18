@@ -266,6 +266,13 @@ export const entitySettings = defineType({
     defineField({ name: "vatNumber", type: "string" }),
     defineField({ name: "publicationDirector", type: "string" }),
     defineField({ name: "address", type: "text", rows: 3, description: "One line per row." }),
+    defineField({
+      name: "location",
+      title: "Position sur la carte",
+      type: "geopoint",
+      description:
+        "Latitude et longitude du bureau, pour la carte de la page Contact (clic droit sur openstreetmap.org > Afficher l'adresse).",
+    }),
     defineField({ name: "phones", type: "array", of: [{ type: "string" }] }),
     defineField({ name: "email", type: "string", description: "Receives quote requests." }),
     defineField({ name: "whatsapp", type: "string", description: "International format, e.g. +2376…" }),
