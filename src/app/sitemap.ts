@@ -25,9 +25,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Pages that exist in every language, with their alternates.
   const groups: Record<Locale, string>[] = [
     Object.fromEntries(locales.map((l) => [l, `/${l}`])) as Record<Locale, string>,
-    ...(Object.keys(sections) as SectionKey[]).map(
-      (s) => Object.fromEntries(locales.map((l) => [l, sectionPath(l, s)])) as Record<Locale, string>,
-    ),
+    // The Africa subsidiary page is listed on the Africa host only.
+    ...(Object.keys(sections) as SectionKey[])
+      .filter((s) => s !== "africa" || entity === "africa")
+      .map((s) => Object.fromEntries(locales.map((l) => [l, sectionPath(l, s)])) as Record<Locale, string>),
     ...(Object.keys(legalPages) as (keyof typeof legalPages)[]).map(
       (k) => Object.fromEntries(locales.map((l) => [l, legalPath(l, k)])) as Record<Locale, string>,
     ),
