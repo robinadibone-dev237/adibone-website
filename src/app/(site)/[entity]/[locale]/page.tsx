@@ -239,7 +239,12 @@ function SectionHead({ eyebrow, title, id, link }: { eyebrow: string; title: str
 function EntityCard({ locale, current, target }: { locale: Locale; current: Entity; target: Entity }) {
   const t = getDictionary(locale);
   const isFrance = target === "france";
-  const href = current === target ? sectionPath(locale, "about") : `${entityOrigin(target)}/${locale}`;
+  // The Africa card leads to the subsidiary page on the Africa site (spec §5: promoted from this banner).
+  const href = isFrance
+    ? current === "france"
+      ? sectionPath(locale, "about")
+      : `${entityOrigin("france")}/${locale}`
+    : `${entityOrigin("africa")}${sectionPath(locale, "africa")}`;
   return (
     <a className={`entity-card entity-${target}`} href={href} data-reveal={isFrance ? "left" : "right"}>
       <span className="entity-where">{isFrance ? t.home.franceWhere : t.home.africaWhere}</span>
@@ -254,7 +259,7 @@ function EntityCard({ locale, current, target }: { locale: Locale; current: Enti
       </h3>
       <p>{isFrance ? t.home.franceText : t.home.africaText}</p>
       <span className="link-arrow">
-        {current === target ? t.cta.learnMore : t.home.visit} <ArrowIcon size={14} />
+        {current === target || !isFrance ? t.cta.learnMore : t.home.visit} <ArrowIcon size={14} />
       </span>
     </a>
   );

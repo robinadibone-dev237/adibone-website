@@ -16,7 +16,7 @@ import {
 import { entityOrigin, type Entity } from "@/lib/entity";
 import { useAlternates, type AlternatePaths } from "./Alternates";
 
-type Labels = { entity: { france: string; africa: string; label: string }; language: string };
+type Labels = { entity: { france: string; africa: string; label: string; discover: string }; language: string };
 
 const languageNames: Record<Locale, string> = { en: "English", fr: "Français", es: "Español" };
 
@@ -95,6 +95,10 @@ export function RegionPicker({
             </li>
           ))}
         </ul>
+        {/* Spec §5: the Africa subsidiary page is promoted from the entity selector. */}
+        <a className="region-more" href={`${entityOrigin("africa")}${sectionPath(locale, "africa")}`}>
+          {labels.entity.discover} →
+        </a>
       </div>
       <div>
         <p className="region-title">{labels.language}</p>

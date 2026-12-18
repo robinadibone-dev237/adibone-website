@@ -61,6 +61,7 @@ const pageKinds = [
   { key: "privacy", title: "Politique de confidentialité" },
   { key: "cookies", title: "Cookies" },
   { key: "accessibility", title: "Accessibilité" },
+  { key: "africa", title: "Adibone Africa (filiale)" },
 ];
 
 export const structure: StructureResolver = (S) =>

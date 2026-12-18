@@ -1821,6 +1821,101 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 .office-details address {
   font-style: normal;
 }
+
+/* ---------- Adibone Technology Services Africa page ---------- */
+.africa-overview {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+.africa-overview h2 {
+  margin-top: 0;
+}
+.africa-facts {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+.africa-facts div {
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+}
+.africa-facts div:first-child {
+  border-top: 0;
+}
+.africa-facts dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.africa-facts dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+/* Four tailored offers: two by two rather than three plus an orphan. */
+@media (min-width: 800px) {
+  .africa-offers .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Local team, payment and local contact side by side. */
+.africa-duo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.africa-duo .card {
+  color: var(--ink);
+}
+.africa-duo .card svg {
+  color: var(--blue);
+}
+.africa-duo h2 {
+  font-size: 1.3rem;
+  margin: 12px 0 8px;
+}
+.africa-duo p {
+  margin: 0;
+  color: var(--muted);
+}
+.africa-contact h2 {
+  font-size: 1.3rem;
+}
+.africa-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+@media (max-width: 999px) {
+  .africa-duo {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 799px) {
+  .africa-overview {
+    grid-template-columns: 1fr;
+  }
+}
+/* "Discover Adibone Africa" link under the entity choices of the region selector. */
+.region-more {
+  display: inline-block;
+  margin: 8px 10px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+}
+.region-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media (max-width: 899px) {
   .contact-layout {
     grid-template-columns: 1fr;
