@@ -1,4 +1,5 @@
 import { QuoteForm } from "@/components/forms/QuoteForm";
+import { OfficeMap } from "@/components/interactive/OfficeMap";
 import heroImage from "@/assets/hero/contact-call.jpg";
 import { PageHero, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { legalPath, type Locale } from "@/i18n/config";
@@ -11,32 +12,6 @@ import { sanityFetch } from "@/sanity/client";
 import { pageQuery } from "@/sanity/queries";
 
 type Page = { title?: string; intro?: string; heroImage?: SanityHeroImage } | null;
-
-// Office map (spec §5 Contact): OpenStreetMap, no cookies and no API key. Loaded only when
-// scrolled into view, so it costs nothing to the first paint.
-function OfficeMap({ geo, title, openLabel }: { geo: { lat: number; lng: number }; title: string; openLabel: string }) {
-  const d = 0.004;
-  const bbox = [geo.lng - d, geo.lat - d / 2, geo.lng + d, geo.lat + d / 2].map((n) => n.toFixed(5)).join(",");
-  return (
-    <figure className="office-map">
-      <iframe
-        title={title}
-        src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${geo.lat},${geo.lng}`}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-      />
-      <figcaption>
-        <a
-          href={`https://www.openstreetmap.org/?mlat=${geo.lat}&mlon=${geo.lng}#map=17/${geo.lat}/${geo.lng}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {openLabel} ↗
-        </a>
-      </figcaption>
-    </figure>
-  );
-}
 
 // Contact and quote request (spec §5). The visitor's own entity is shown first.
 export async function ContactPage({ locale, entity }: { locale: Locale; entity: Entity }) {
@@ -135,7 +110,17 @@ export async function ContactPage({ locale, entity }: { locale: Locale; entity: 
                   {countryLabel(e)} · {s.contact.detailsSoon}
                 </p>
               )}
-              {info.geo && <OfficeMap geo={info.geo} title={`${s.contact.map} · ${info.legalName}`} openLabel={s.contact.openMap} />}
+              {info.geo && (
+                <OfficeMap
+                  geo={info.geo}
+                  labels={{
+                    title: `${s.contact.map} · ${info.legalName}`,
+                    show: s.contact.showMap,
+                    notice: s.contact.mapNotice,
+                    open: s.contact.openMap,
+                  }}
+                />
+              )}
               {info.whatsapp && (
                 <a
                   className="btn btn-secondary btn-sm"

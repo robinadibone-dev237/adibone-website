@@ -56,7 +56,10 @@ h2 {
 h3 {
   font-size: 1.25rem;
 }
-p {
+/* "pretty" line breaking only on the large intro texts: on every paragraph it made the first
+   layout of a page much slower on phones (Lighthouse, Dec 2026). */
+.lead,
+.hero-text {
   text-wrap: pretty;
 }
 a {
@@ -1822,6 +1825,31 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 .office-map figcaption {
   margin-top: 6px;
   font-size: 0.85rem;
+}
+/* Before the visitor asks for the map: same size as the map, nothing loaded from OpenStreetMap. */
+.office-map-placeholder {
+  height: 220px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--tint);
+  color: var(--blue-dark);
+}
+/* On the tint, the logo blue is under 4.5:1: the button takes the darker blue. */
+.office-map-placeholder .btn-secondary {
+  color: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+.office-map-placeholder p {
+  margin: 0;
+  max-width: 300px;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 .office-details {
   margin: 0 0 12px;

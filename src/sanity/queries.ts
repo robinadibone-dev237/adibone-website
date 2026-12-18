@@ -1,4 +1,4 @@
-import { groq } from "next-sanity";
+import groq from "groq";
 
 // Every query filters by language (document-level i18n) and by entity.
 const forSite = `language == $locale && (!defined(entities) || $entity in entities)`;

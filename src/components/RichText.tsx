@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PortableText, type PortableTextBlock, type PortableTextComponents } from "next-sanity";
+import { PortableText, type PortableTextBlock, type PortableTextComponents } from "@portabletext/react";
 import { urlFor } from "@/sanity/image";
 
 type ImageValue = { asset?: { _ref: string }; alt?: string };
