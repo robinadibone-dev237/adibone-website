@@ -1,7 +1,10 @@
-# Same line endings everywhere (Windows, WSL, the Linux VPS).
+# Unix line endings everywhere, also for files committed from Windows.
 * text=auto eol=lf
+
 *.png binary
 *.jpg binary
 *.jpeg binary
-*.woff2 binary
+*.webp binary
 *.ico binary
+*.woff2 binary
+*.pdf binary

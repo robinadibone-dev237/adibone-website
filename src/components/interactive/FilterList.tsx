@@ -70,7 +70,13 @@ export function FilterList({ items, groups, strings }: { items: FilterItem[]; gr
                     {strings.all}
                   </button>
                   {g.options.map((o) => (
-                    <button key={o.value} type="button" className="chip" aria-pressed={selected[g.id] === o.value} onClick={() => select(g.id, selected[g.id] === o.value ? null : o.value)}>
+                    <button
+                      key={o.value}
+                      type="button"
+                      className="chip"
+                      aria-pressed={selected[g.id] === o.value}
+                      onClick={() => select(g.id, selected[g.id] === o.value ? null : o.value)}
+                    >
                       {o.label}
                     </button>
                   ))}
@@ -78,7 +84,9 @@ export function FilterList({ items, groups, strings }: { items: FilterItem[]; gr
               </div>
             ))}
           <div className="filter-summary">
-            <span role="status" aria-live="polite">{count}</span>
+            <span role="status" aria-live="polite">
+              {count}
+            </span>
             {active && (
               <button type="button" className="btn-link" onClick={() => apply({})}>
                 {strings.reset}

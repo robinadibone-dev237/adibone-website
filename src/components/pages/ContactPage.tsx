@@ -23,14 +23,30 @@ export async function ContactPage({ locale, entity }: { locale: Locale; entity: 
   ]);
   const current = entity === "africa" ? africa : france;
   const countryLabel = (e: Entity) => (e === "africa" ? t.home.africaWhere : t.entity.france);
-  const offices: [Entity, EntityInfo][] = entity === "africa" ? [["africa", africa], ["france", france]] : [["france", france], ["africa", africa]];
+  const offices: [Entity, EntityInfo][] =
+    entity === "africa"
+      ? [
+          ["africa", africa],
+          ["france", france],
+        ]
+      : [
+          ["france", france],
+          ["africa", africa],
+        ];
 
   return (
     <>
-      <PageHero eyebrow={s.contact.eyebrow} title={page?.title ?? s.contact.title} lead={page?.intro ?? s.contact.lead} image={heroImageOr(page?.heroImage, heroImage)} />
+      <PageHero
+        eyebrow={s.contact.eyebrow}
+        title={page?.title ?? s.contact.title}
+        lead={page?.intro ?? s.contact.lead}
+        image={heroImageOr(page?.heroImage, heroImage)}
+      />
       <div className="container section contact-layout">
         <section className="form-card" aria-labelledby="quote-title" id="form">
-          <h2 id="quote-title" className="form-title">{s.contact.formTitle}</h2>
+          <h2 id="quote-title" className="form-title">
+            {s.contact.formTitle}
+          </h2>
           <QuoteForm
             strings={s.form}
             services={serviceLines.map((l) => ({ value: l[locale].slug, label: l[locale].title }))}
@@ -48,29 +64,58 @@ export async function ContactPage({ locale, entity }: { locale: Locale; entity: 
               {info.addressLines.length || info.phones.length || info.email ? (
                 <dl className="office-details">
                   {info.addressLines.length > 0 && (
-                    <div><dt className="sr-only">{s.contact.coordinates}</dt><dd><address>{[...info.addressLines, countryLabel(e)].join(", ")}</address></dd></div>
+                    <div>
+                      <dt className="sr-only">{s.contact.coordinates}</dt>
+                      <dd>
+                        <address>{[...info.addressLines, countryLabel(e)].join(", ")}</address>
+                      </dd>
+                    </div>
                   )}
                   {info.phones.length > 0 && (
                     <div>
                       <dt>{s.contact.byPhone}</dt>
-                      <dd>{info.phones.map((p) => <a key={p} href={telHref(p)}>{p}</a>)}</dd>
+                      <dd>
+                        {info.phones.map((p) => (
+                          <a key={p} href={telHref(p)}>
+                            {p}
+                          </a>
+                        ))}
+                      </dd>
                     </div>
                   )}
                   {info.email && (
-                    <div><dt>{s.contact.byEmail}</dt><dd><a href={`mailto:${info.email}`}>{info.email}</a></dd></div>
+                    <div>
+                      <dt>{s.contact.byEmail}</dt>
+                      <dd>
+                        <a href={`mailto:${info.email}`}>{info.email}</a>
+                      </dd>
+                    </div>
                   )}
                   {e === "france" && (
-                    <div><dt>{s.contact.hours}</dt><dd>{t.hours}</dd></div>
+                    <div>
+                      <dt>{s.contact.hours}</dt>
+                      <dd>{t.hours}</dd>
+                    </div>
                   )}
                   {info.paymentMethods?.length ? (
-                    <div><dt>{s.contact.payment}</dt><dd>{info.paymentMethods.join(", ")}</dd></div>
+                    <div>
+                      <dt>{s.contact.payment}</dt>
+                      <dd>{info.paymentMethods.join(", ")}</dd>
+                    </div>
                   ) : null}
                 </dl>
               ) : (
-                <p className="muted">{countryLabel(e)} · {s.contact.detailsSoon}</p>
+                <p className="muted">
+                  {countryLabel(e)} · {s.contact.detailsSoon}
+                </p>
               )}
               {info.whatsapp && (
-                <a className="btn btn-secondary btn-sm" href={whatsappHref(info.whatsapp, s.whatsapp.text)} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="btn btn-secondary btn-sm"
+                  href={whatsappHref(info.whatsapp, s.whatsapp.text)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {s.contact.whatsapp}
                 </a>
               )}

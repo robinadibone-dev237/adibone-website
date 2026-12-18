@@ -11,7 +11,13 @@ const validate = (form: FormData) => requireFields(form, ["name", "email", "mess
 
 // Quote request form (Contact page). "?service=<slug>" in the URL preselects the service,
 // so the call to action of each expertise page lands on a prefilled form.
-export function QuoteForm({ strings, services, budgets, privacyHref, defaultCountry }: {
+export function QuoteForm({
+  strings,
+  services,
+  budgets,
+  privacyHref,
+  defaultCountry,
+}: {
   strings: FormStrings;
   services: Option[];
   budgets: string[];
@@ -27,7 +33,15 @@ export function QuoteForm({ strings, services, budgets, privacyHref, defaultCoun
   }, [services]);
 
   if (status === "success") {
-    return <Success title={strings.successTitle} text={strings.successText} again={strings.another} onAgain={reset} note={demo ? strings.demoNote : undefined} />;
+    return (
+      <Success
+        title={strings.successTitle}
+        text={strings.successText}
+        again={strings.another}
+        onAgain={reset}
+        note={demo ? strings.demoNote : undefined}
+      />
+    );
   }
 
   const common = { errors, strings, onInput: clearError };
@@ -39,16 +53,30 @@ export function QuoteForm({ strings, services, budgets, privacyHref, defaultCoun
         <TextField name="email" type="email" label={strings.email} required autoComplete="email" maxLength={160} {...common} />
         <TextField name="company" label={strings.company} autoComplete="organization" maxLength={160} {...common} />
         <TextField name="phone" type="tel" label={strings.phone} autoComplete="tel" maxLength={40} {...common} />
-        <TextField name="country" label={strings.country} autoComplete="country-name" maxLength={80} defaultValue={defaultCountry} {...common} />
-        <SelectField
-          name="service" label={strings.service} placeholder={strings.servicePlaceholder}
-          options={[...services, { value: "other", label: strings.serviceOther }]}
-          value={service} onChange={setService} {...common}
+        <TextField
+          name="country"
+          label={strings.country}
+          autoComplete="country-name"
+          maxLength={80}
+          defaultValue={defaultCountry}
+          {...common}
         />
         <SelectField
-          name="budget" label={strings.budget} placeholder={strings.budgetPlaceholder}
+          name="service"
+          label={strings.service}
+          placeholder={strings.servicePlaceholder}
+          options={[...services, { value: "other", label: strings.serviceOther }]}
+          value={service}
+          onChange={setService}
+          {...common}
+        />
+        <SelectField
+          name="budget"
+          label={strings.budget}
+          placeholder={strings.budgetPlaceholder}
           options={[...budgets.map((b) => ({ value: b, label: b })), { value: "unknown", label: strings.budgetUnknown }]}
-          wide {...common}
+          wide
+          {...common}
         />
         <TextArea name="message" label={strings.message} hint={strings.messageHint} required {...common} />
         <ConsentField errors={errors} strings={strings} privacyHref={privacyHref} onInput={clearError} />

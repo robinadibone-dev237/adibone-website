@@ -32,7 +32,9 @@ export function looksLikeSpam(form: FormData, now = Date.now()): boolean {
 }
 
 export function field(form: FormData, name: string, max = 200): string {
-  return String(form.get(name) ?? "").trim().slice(0, max);
+  return String(form.get(name) ?? "")
+    .trim()
+    .slice(0, max);
 }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -55,7 +57,13 @@ export const cvMime = {
 } as const;
 
 export function safeFilename(name: string, ext: string): string {
-  const base = name.replace(/\.[^.]+$/, "").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  const base = name
+    .replace(/\.[^.]+$/, "")
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^\w-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
   return `${base || "cv"}.${ext}`;
 }
 

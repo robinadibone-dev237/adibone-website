@@ -25,7 +25,12 @@ const block = (text: string, list = false) => ({
 const paragraphs = (...texts: string[]) => texts.map((t) => block(t));
 const bullets = (...texts: string[]) => texts.map((t) => block(t, true));
 
-type Content = { challenges: ReturnType<typeof paragraphs>; offer: ReturnType<typeof bullets>; method: ReturnType<typeof paragraphs>; technologies: string[] };
+type Content = {
+  challenges: ReturnType<typeof paragraphs>;
+  offer: ReturnType<typeof bullets>;
+  method: ReturnType<typeof paragraphs>;
+  technologies: string[];
+};
 
 const content: Record<string, Content> = {
   "seed-service-ai-fr": {
@@ -103,7 +108,12 @@ const content: Record<string, Content> = {
     challenges: paragraphs(
       "Postes de travail, serveurs, réseau : un parc mal suivi ralentit les équipes et augmente les risques. L'infogérance confie ce suivi à des spécialistes, pour que vos équipes se concentrent sur leur métier.",
     ),
-    offer: bullets("Fourniture de matériel informatique", "Installation et configuration", "Infogérance du parc", "Support aux utilisateurs"),
+    offer: bullets(
+      "Fourniture de matériel informatique",
+      "Installation et configuration",
+      "Infogérance du parc",
+      "Support aux utilisateurs",
+    ),
     method: paragraphs(
       "Nous faisons l'inventaire de votre parc, définissons avec vous le niveau de service attendu, puis assurons le suivi, la maintenance et le support.",
     ),

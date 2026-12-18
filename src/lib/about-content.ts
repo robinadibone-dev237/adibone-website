@@ -8,7 +8,9 @@ export const aboutContent: Record<Locale, { history: string[]; partners: { name:
       "Adibone Technology Services was founded in 2019 in Colombes, near Paris. It advises banks, payment players and regulated organisations on AI, compliance and data security.",
       "Adibone Technology Services Africa, based in Cameroon, brings turnkey digital services to African businesses with a local team.",
     ],
-    partners: [{ name: "Zoho", description: "Authorised reseller of Zoho Workplace (mail, meeting).", url: "https://www.zoho.com/workplace/" }],
+    partners: [
+      { name: "Zoho", description: "Authorised reseller of Zoho Workplace (mail, meeting).", url: "https://www.zoho.com/workplace/" },
+    ],
   },
   fr: {
     history: [
@@ -22,7 +24,13 @@ export const aboutContent: Record<Locale, { history: string[]; partners: { name:
       "Adibone Technology Services se fundó en 2019 en Colombes, cerca de París. Asesora a bancos, actores de pagos y organizaciones reguladas en IA, cumplimiento y seguridad de datos.",
       "Adibone Technology Services Africa, con sede en Camerún, ofrece servicios digitales llave en mano a las empresas africanas, con un equipo local.",
     ],
-    partners: [{ name: "Zoho", description: "Revendedor autorizado de Zoho Workplace (correo, reuniones).", url: "https://www.zoho.com/es-xl/workplace/" }],
+    partners: [
+      {
+        name: "Zoho",
+        description: "Revendedor autorizado de Zoho Workplace (correo, reuniones).",
+        url: "https://www.zoho.com/es-xl/workplace/",
+      },
+    ],
   },
 };
 

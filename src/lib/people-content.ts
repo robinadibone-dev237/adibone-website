@@ -5,8 +5,26 @@ import type { Locale } from "@/i18n/config";
 // NB: the old site says "created in 2014, based in Yaoundé"; the new site says 2019 / Colombes: to settle.
 
 type People = {
-  team: { eyebrow: string; title: string; text: string; values: { title: string; text: string }[]; photoAlt: string; badge: string; link: string };
-  ceo: { eyebrow: string; title: string; role: string; paragraphs: string[]; facts: { label: string; value: string }[]; promiseLabel: string; promise: string; cta: string; photoAlt: string };
+  team: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    values: { title: string; text: string }[];
+    photoAlt: string;
+    badge: string;
+    link: string;
+  };
+  ceo: {
+    eyebrow: string;
+    title: string;
+    role: string;
+    paragraphs: string[];
+    facts: { label: string; value: string }[];
+    promiseLabel: string;
+    promise: string;
+    cta: string;
+    photoAlt: string;
+  };
 };
 
 export const peopleContent: Record<Locale, People> = {

@@ -1,7 +1,18 @@
 import { NextResponse } from "next/server";
 import { entityFromHost } from "@/lib/entity";
 import {
-  EMAIL_RE, MAX_CV_BYTES, backLink, clientIp, cvKind, cvMime, field, looksLikeSpam, plainResult, rateLimited, safeFilename, wantsJson,
+  EMAIL_RE,
+  MAX_CV_BYTES,
+  backLink,
+  clientIp,
+  cvKind,
+  cvMime,
+  field,
+  looksLikeSpam,
+  plainResult,
+  rateLimited,
+  safeFilename,
+  wantsJson,
   type FieldErrors,
 } from "@/lib/forms";
 import { isDemoMail, recipientsFor, sendMail } from "@/lib/mail";

@@ -11,6 +11,14 @@ npm install
 npm run dev
 ```
 
+Ou toute la pile dans Docker, comme sur le serveur : `docker compose up --build` (version de production, sans rechargement à chaud).
+
+Outils (voir l'onboarding développeur) : Node LTS, VS Code avec les extensions recommandées de `.vscode/` (Prettier au save, ESLint auto-fix, fins de ligne LF).
+
+Avant chaque pull request : `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm run build`. La CI GitHub (`.github/workflows/ci.yml`) relance les mêmes étapes.
+
+Git : GitHub Flow. Une branche par tâche (`feat/…`, `fix/…`, `chore/…`), commits `type(scope): résumé`, pull request vers `main`, squash & merge. Pas de push direct sur `main`.
+
 - Site France : http://localhost:3000/fr
 - Site Africa : http://africa.localhost:3000/fr (Chrome et Edge résolvent `*.localhost` sans configuration)
 - Studio : http://localhost:3000/studio

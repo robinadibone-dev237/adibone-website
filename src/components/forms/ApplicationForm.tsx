@@ -19,7 +19,17 @@ const validate = (form: FormData): Errors => {
 };
 
 // Application with CV upload (job page and spontaneous application on Careers).
-export function ApplicationForm({ strings, job, privacyHref, title }: { strings: FormStrings; job?: string; privacyHref: string; title: string }) {
+export function ApplicationForm({
+  strings,
+  job,
+  privacyHref,
+  title,
+}: {
+  strings: FormStrings;
+  job?: string;
+  privacyHref: string;
+  title: string;
+}) {
   const { formRef, status, errors, globalError, enhanced, demo, onSubmit, clearError } = useAjaxForm("/api/apply", validate);
   const headingId = useId();
 
@@ -29,8 +39,19 @@ export function ApplicationForm({ strings, job, privacyHref, title }: { strings:
 
   const common = { errors, strings, onInput: clearError };
   return (
-    <form ref={formRef} className="form" action="/api/apply" method="post" encType="multipart/form-data" noValidate={enhanced} onSubmit={onSubmit} aria-labelledby={headingId}>
-      <h2 id={headingId} className="form-title">{title}</h2>
+    <form
+      ref={formRef}
+      className="form"
+      action="/api/apply"
+      method="post"
+      encType="multipart/form-data"
+      noValidate={enhanced}
+      onSubmit={onSubmit}
+      aria-labelledby={headingId}
+    >
+      <h2 id={headingId} className="form-title">
+        {title}
+      </h2>
       <p className="form-required">{strings.required}</p>
       {job && <input type="hidden" name="job" value={job} />}
       <div className="form-grid">
@@ -65,12 +86,19 @@ function FileField({ strings, errors, onInput }: { strings: FormStrings; errors:
   return (
     <div className={`field field-wide${error ? " has-error" : ""}`}>
       <span className="label" id={`${id}-label`}>
-        {strings.cv}<span className="req" aria-hidden="true"> *</span>
+        {strings.cv}
+        <span className="req" aria-hidden="true">
+          {" "}
+          *
+        </span>
       </span>
       <label
         className={`dropzone${over ? " is-over" : ""}${file ? " has-file" : ""}`}
         htmlFor={id}
-        onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setOver(true);
+        }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => {
           e.preventDefault();
@@ -84,22 +112,51 @@ function FileField({ strings, errors, onInput }: { strings: FormStrings; errors:
           }
         }}
       >
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3" />
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+          <path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3" />
         </svg>
         {file ? (
-          <span><strong>{file.name}</strong> · {file.size}</span>
+          <span>
+            <strong>{file.name}</strong> · {file.size}
+          </span>
         ) : (
-          <span><strong className="dz-cta">{strings.cvChoose}</strong> {strings.cvDrop}</span>
+          <span>
+            <strong className="dz-cta">{strings.cvChoose}</strong> {strings.cvDrop}
+          </span>
         )}
         <input
-          ref={inputRef} id={id} name="cv" type="file" accept={ACCEPT} required aria-required
-          aria-labelledby={`${id}-label`} aria-invalid={!!error} aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`}
+          ref={inputRef}
+          id={id}
+          name="cv"
+          type="file"
+          accept={ACCEPT}
+          required
+          aria-required
+          aria-labelledby={`${id}-label`}
+          aria-invalid={!!error}
+          aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`}
           onChange={(e) => show(e.target.files?.[0])}
         />
       </label>
-      <p id={`${id}-hint`} className="field-hint">{strings.cvHint}</p>
-      {error && <p id={`${id}-error`} className="field-error">{strings.errors[error]}</p>}
+      <p id={`${id}-hint`} className="field-hint">
+        {strings.cvHint}
+      </p>
+      {error && (
+        <p id={`${id}-error`} className="field-error">
+          {strings.errors[error]}
+        </p>
+      )}
     </div>
   );
 }

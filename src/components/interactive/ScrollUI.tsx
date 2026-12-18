@@ -67,7 +67,13 @@ export function ScrollUI({ backToTopLabel, quick }: { backToTopLabel: string; qu
       <div className="scroll-progress" aria-hidden="true">
         <div ref={barRef} className="scroll-progress-bar" />
       </div>
-      <button type="button" className={`back-to-top${showTop ? " is-visible" : ""}`} onClick={toTop} aria-label={backToTopLabel} tabIndex={showTop ? 0 : -1}>
+      <button
+        type="button"
+        className={`back-to-top${showTop ? " is-visible" : ""}`}
+        onClick={toTop}
+        aria-label={backToTopLabel}
+        tabIndex={showTop ? 0 : -1}
+      >
         <svg className="ring" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
           <circle cx="26" cy="26" r={R} className="ring-track" />
           <circle ref={ringRef} cx="26" cy="26" r={R} className="ring-value" strokeDasharray={RING} strokeDashoffset={RING} />
@@ -77,7 +83,11 @@ export function ScrollUI({ backToTopLabel, quick }: { backToTopLabel: string; qu
       {quickEnabled && quick && (
         <div className={`mobile-actions${showQuick ? " is-visible" : ""}`} inert={!showQuick}>
           {quick.second && (
-            <a className="btn btn-secondary" href={quick.second.href} {...(quick.second.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            <a
+              className="btn btn-secondary"
+              href={quick.second.href}
+              {...(quick.second.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
               {quick.second.label}
             </a>
           )}

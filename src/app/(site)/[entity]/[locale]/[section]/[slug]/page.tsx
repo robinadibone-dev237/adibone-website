@@ -4,10 +4,29 @@ import { SetAlternates, type AlternatePaths } from "@/components/interactive/Alt
 import { LegalPage } from "@/components/pages/LegalPage";
 import { JsonLd, articleLd, jobPostingLd } from "@/components/StructuredData";
 import {
-  ArticleTemplate, IndustryTemplate, JobTemplate, ServiceTemplate, StoryTemplate,
-  type ArticleDoc, type IndustryDoc, type JobDoc, type ServiceDoc, type StoryDoc,
+  ArticleTemplate,
+  IndustryTemplate,
+  JobTemplate,
+  ServiceTemplate,
+  StoryTemplate,
+  type ArticleDoc,
+  type IndustryDoc,
+  type JobDoc,
+  type ServiceDoc,
+  type StoryDoc,
 } from "@/components/templates/DetailTemplates";
-import { isLocale, legalFromSlug, legalPages, legalPath, locales, sectionFromSegment, sectionPath, sections, type Locale, type SectionKey } from "@/i18n/config";
+import {
+  isLocale,
+  legalFromSlug,
+  legalPages,
+  legalPath,
+  locales,
+  sectionFromSegment,
+  sectionPath,
+  sections,
+  type Locale,
+  type SectionKey,
+} from "@/i18n/config";
 import { getPageStrings } from "@/i18n/pages";
 import { entityOrigin, isEntity, type Entity } from "@/lib/entity";
 import { getEntityInfo } from "@/lib/entity-info";
@@ -19,10 +38,14 @@ import { detailQueries, type DetailType } from "@/sanity/queries";
 
 type Params = Promise<{ entity: string; locale: string; section: string; slug: string }>;
 type ShareImage = { asset?: { _ref: string } | null } | null;
-type Translation ={ language?: string; slug?: string } | null;
+type Translation = { language?: string; slug?: string } | null;
 type Doc = {
-  title: string; summary?: string; excerpt?: string;
-  seo?: { title?: string; description?: string; image?: ShareImage }; heroImage?: ShareImage; mainImage?: ShareImage;
+  title: string;
+  summary?: string;
+  excerpt?: string;
+  seo?: { title?: string; description?: string; image?: ShareImage };
+  heroImage?: ShareImage;
+  mainImage?: ShareImage;
   translations?: Translation[] | null;
 } & Record<string, unknown>;
 
@@ -82,7 +105,16 @@ async function load(params: Params) {
   // A Sanity page without a summary still gets the reference one as its lead.
   else if (doc && !doc.summary && ref?.[locale].summary) doc = { ...doc, summary: ref[locale].summary };
   if (!doc) return null;
-  return { kind: "doc" as const, entity: entity as Entity, locale: locale as Locale, section, type, slug, doc, alternates: alternatesFor(section, locale, slug, doc.translations) };
+  return {
+    kind: "doc" as const,
+    entity: entity as Entity,
+    locale: locale as Locale,
+    section,
+    type,
+    slug,
+    doc,
+    alternates: alternatesFor(section, locale, slug, doc.translations),
+  };
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -137,7 +169,13 @@ export default async function DetailPage({ params }: { params: Params }) {
           <>
             <JsonLd
               data={articleLd({
-                url, entity, title: a.title, description: a.excerpt, published: a.publishedAt, modified: a._updatedAt, author: a.author?.name,
+                url,
+                entity,
+                title: a.title,
+                description: a.excerpt,
+                published: a.publishedAt,
+                modified: a._updatedAt,
+                author: a.author?.name,
                 image: a.mainImage?.asset ? urlFor(a.mainImage).width(1200).url() : undefined,
               })}
             />
@@ -151,7 +189,17 @@ export default async function DetailPage({ params }: { params: Params }) {
         return (
           <>
             {j.open !== false && (
-              <JsonLd data={jobPostingLd({ title: j.title, description: j.plainText || j.title, posted: j._createdAt, contract: j.contract, location: j.location, entity, info })} />
+              <JsonLd
+                data={jobPostingLd({
+                  title: j.title,
+                  description: j.plainText || j.title,
+                  posted: j._createdAt,
+                  contract: j.contract,
+                  location: j.location,
+                  entity,
+                  info,
+                })}
+              />
             )}
             <JobTemplate locale={locale} doc={j} />
           </>

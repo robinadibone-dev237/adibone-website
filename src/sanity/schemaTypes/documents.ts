@@ -167,7 +167,12 @@ export const story = defineType({
             : true,
         ),
     }),
-    defineField({ name: "anonymousLabel", type: "string", description: "e.g. 'A diplomatic mission in Paris'", hidden: ({ document }) => !document?.anonymised }),
+    defineField({
+      name: "anonymousLabel",
+      type: "string",
+      description: "e.g. 'A diplomatic mission in Paris'",
+      hidden: ({ document }) => !document?.anonymised,
+    }),
     defineField({ name: "logo", type: "image", hidden: ({ document }) => !!document?.anonymised }),
     defineField({ name: "country", type: "string" }),
     defineField({ name: "services", type: "array", of: [{ type: "reference", to: [{ type: "service" }] }] }),
@@ -252,7 +257,11 @@ export const entitySettings = defineType({
     // Legal notice (LCEN art. 6 in France): shown on the legal notice page of this entity.
     defineField({ name: "legalForm", type: "string", description: "e.g. SAS, SARL" }),
     defineField({ name: "shareCapital", type: "string", description: "e.g. 10 000 €" }),
-    defineField({ name: "registration", type: "string", description: "France: RCS + SIREN, e.g. 'RCS Nanterre 123 456 789'. Cameroon: RCCM + NIU." }),
+    defineField({
+      name: "registration",
+      type: "string",
+      description: "France: RCS + SIREN, e.g. 'RCS Nanterre 123 456 789'. Cameroon: RCCM + NIU.",
+    }),
     defineField({ name: "vatNumber", type: "string" }),
     defineField({ name: "publicationDirector", type: "string" }),
     defineField({ name: "address", type: "text", rows: 3, description: "One line per row." }),

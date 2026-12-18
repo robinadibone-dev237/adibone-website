@@ -53,14 +53,20 @@ export async function LegalPage({ locale, entity, page: key }: { locale: Locale;
             fallback!.sections.map((sec) => (
               <section key={sec.h}>
                 <h2>{sec.h}</h2>
-                {sec.p.map((p) => <p key={p}>{fill(p, vars)}</p>)}
+                {sec.p.map((p) => (
+                  <p key={p}>{fill(p, vars)}</p>
+                ))}
               </section>
             ))
           )}
           {key === "cookies" && (
             <AnalyticsOptOut strings={{ optOut: s.notice.optOut, optedOut: s.notice.optedOut, optIn: s.notice.optIn }} />
           )}
-          {updated && <p className="muted legal-updated">{s.legal.updated} : {updated}</p>}
+          {updated && (
+            <p className="muted legal-updated">
+              {s.legal.updated} : {updated}
+            </p>
+          )}
         </div>
       </div>
     </>
@@ -86,14 +92,26 @@ function Notice({ locale, info }: { locale: Locale; info: EntityInfo }) {
       <section>
         <h2>{l.publisher}</h2>
         <dl className="legal-dl">
-          {rows.filter(([, v]) => v).map(([k, v]) => (
-            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-          ))}
+          {rows
+            .filter(([, v]) => v)
+            .map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
         </dl>
       </section>
       <section>
         <h2>{l.host}</h2>
-        <p>{host.map((line, i) => <span key={line}>{line}{i < host.length - 1 && <br />}</span>)}</p>
+        <p>
+          {host.map((line, i) => (
+            <span key={line}>
+              {line}
+              {i < host.length - 1 && <br />}
+            </span>
+          ))}
+        </p>
       </section>
       <section>
         <h2>{l.ip}</h2>

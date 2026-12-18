@@ -24,7 +24,8 @@ export function storyClient(story: StoryCard): string | undefined {
 }
 
 // "Photo du haut de page" from Sanity (see heroImage in queries.ts).
-export type SanityHeroImage = { asset?: { _ref: string } | null; hotspot?: { x: number; y: number } | null; lqip?: string | null } | null | undefined;
+export type SanityHeroImage =
+  { asset?: { _ref: string } | null; hotspot?: { x: number; y: number } | null; lqip?: string | null } | null | undefined;
 
 // The Sanity photo when the editor set one, otherwise the page's built-in photo (if any).
 export function heroImageOr(sanity: SanityHeroImage, builtIn?: StaticImageData): StaticImageData | SanityHeroImage {
@@ -53,7 +54,19 @@ function HeroPhoto({ image }: { image: StaticImageData | SanityHeroImage }) {
 }
 
 // `image`: optional photo background (shown in black and white under a brand-blue veil, white text).
-export function PageHero({ eyebrow, title, lead, image, children }: { eyebrow?: string; title: string; lead?: string; image?: StaticImageData | SanityHeroImage; children?: React.ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  lead,
+  image,
+  children,
+}: {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  image?: StaticImageData | SanityHeroImage;
+  children?: React.ReactNode;
+}) {
   const hasPhoto = !!image && ("src" in image || !!image.asset);
   return (
     <section className={`page-hero section${hasPhoto ? " page-hero-photo" : ""}`}>
@@ -94,7 +107,15 @@ export function StoryCards({ locale, stories }: { locale: Locale; stories?: Stor
   );
 }
 
-export function LinkCards({ locale, section, items }: { locale: Locale; section: "expertise" | "industries" | "insights"; items?: LinkCard[] }) {
+export function LinkCards({
+  locale,
+  section,
+  items,
+}: {
+  locale: Locale;
+  section: "expertise" | "industries" | "insights";
+  items?: LinkCard[];
+}) {
   if (!items?.length) return null;
   return (
     <div className="grid">
@@ -134,8 +155,14 @@ export function ServiceGrid({ locale, services, numbered = true }: { locale: Loc
       {services.map((s, i) => (
         <li key={s.slug} data-reveal style={{ "--i": i } as React.CSSProperties}>
           <Link className="service-card" href={sectionPath(locale, "expertise", s.slug)}>
-            {numbered && <span className="service-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
-            <span className="service-icon"><ServiceGlyph name={s.icon} /></span>
+            {numbered && (
+              <span className="service-num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            )}
+            <span className="service-icon">
+              <ServiceGlyph name={s.icon} />
+            </span>
             <h3>{s.title}</h3>
             {s.summary && <p>{s.summary}</p>}
             <span className="link-arrow">

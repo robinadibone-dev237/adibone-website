@@ -57,7 +57,16 @@ export function HeroSlider({ slides, labels }: { slides: HeroSlide[]; labels: { 
       onBlur={() => setPaused(false)}
     >
       {slides.map((s, i) => (
-        <Image key={i} className={`hero-photo hero-slide${i === index ? " is-active" : ""}`} src={s.image} alt="" fill priority={i === 0} placeholder="blur" sizes="100vw" />
+        <Image
+          key={i}
+          className={`hero-photo hero-slide${i === index ? " is-active" : ""}`}
+          src={s.image}
+          alt=""
+          fill
+          priority={i === 0}
+          placeholder="blur"
+          sizes="100vw"
+        />
       ))}
       <div className="container hero-inner">
         <div className="slides">

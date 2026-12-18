@@ -31,9 +31,16 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
 
   return (
     <>
-      <PageHero eyebrow={s.careers.eyebrow} title={page?.title ?? s.careers.title} lead={page?.intro ?? s.careers.lead} image={heroImageOr(page?.heroImage, heroImage)}>
+      <PageHero
+        eyebrow={s.careers.eyebrow}
+        title={page?.title ?? s.careers.title}
+        lead={page?.intro ?? s.careers.lead}
+        image={heroImageOr(page?.heroImage, heroImage)}
+      >
         <p>
-          <a className="btn btn-primary" href="#apply">{s.form.spontaneousTitle} <ArrowIcon /></a>
+          <a className="btn btn-primary" href="#apply">
+            {s.form.spontaneousTitle} <ArrowIcon />
+          </a>
         </p>
       </PageHero>
       <div className="container">
@@ -47,7 +54,9 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
                     <Link className="job-row" href={sectionPath(locale, "careers", j.slug)}>
                       <span className="job-title">{j.title}</span>
                       <span className="job-meta">{[j.location, j.contract].filter(Boolean).join(" · ")}</span>
-                      <span className="link-arrow">{s.careers.view} <ArrowIcon size={14} /></span>
+                      <span className="link-arrow">
+                        {s.careers.view} <ArrowIcon size={14} />
+                      </span>
                     </Link>
                   </li>
                 ))}

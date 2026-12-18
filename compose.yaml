@@ -1,0 +1,19 @@
+# Whole stack in one command (onboarding "Docker: run the stack"): docker compose up --build
+# The site is the only service: content lives in Sanity (cloud), there is no database to run.
+# Runs the production build, like the OVH server. For day-to-day coding, `npm run dev` is faster (hot reload).
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SANITY_PROJECT_ID: ${NEXT_PUBLIC_SANITY_PROJECT_ID:-hb6xkla7}
+        NEXT_PUBLIC_SITE_URL: http://localhost:3000
+        NEXT_PUBLIC_AFRICA_HOST: africa.localhost:3000
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      NEXT_PUBLIC_NOINDEX: 1
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
