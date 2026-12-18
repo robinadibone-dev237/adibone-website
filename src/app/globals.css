@@ -1400,6 +1400,12 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
     grid-template-columns: 1.35fr 1fr 1.25fr 1.2fr 0.9fr;
   }
 }
+/* Desktop: no quote button in the footer (nor in the header). */
+@media (min-width: 1080px) {
+  .footer-quote {
+    display: none;
+  }
+}
 @media (max-width: 640px) {
   .footer-bottom {
     flex-direction: column;
@@ -2459,17 +2465,6 @@ html:not([data-scrolled])
   .region-button
   .sep {
   color: rgba(255, 255, 255, 0.4);
-}
-html:not([data-scrolled])
-  body:not(.no-scroll):has(main > .hero, main > .page-hero-photo):not(
-    :has(.mega-trigger[aria-expanded="true"], .region-button[aria-expanded="true"])
-  )
-  .site-header
-  .header-end
-  .btn-primary {
-  background: #fff;
-  border-color: #fff;
-  color: var(--blue);
 }
 .site-header :is(.logo-img) {
   transition:

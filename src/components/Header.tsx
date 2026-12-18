@@ -33,10 +33,8 @@ export function Header({ locale, entity }: { locale: Locale; entity: Entity }) {
         </Link>
         <MegaMenu entries={buildMenu(locale)} labels={{ open: t.menu.open, close: t.menu.close }} footer={drawerFooter} />
         <div className="header-end">
+          {/* No quote button on desktop: the pages carry their own calls to action. Phones keep it in the drawer. */}
           <RegionPicker locale={locale} entity={entity} labels={pickerLabels} />
-          <Link href={sectionPath(locale, "contact")} className="btn btn-primary">
-            {t.cta.quote}
-          </Link>
         </div>
       </div>
     </header>
