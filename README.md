@@ -116,6 +116,14 @@ Le reverse proxy (HTTPS) sert `adibone-ts.com` et `africa.adibone-ts.com` vers l
 Sanity → API → Webhooks : URL `https://adibone-ts.com/api/revalidate`, POST, create/update/delete,
 projection `{_type}`, secret = `SANITY_REVALIDATE_SECRET`. Filet de sécurité : rafraîchissement horaire.
 
+## Aperçu des brouillons
+
+Studio → onglet **Aperçu** : le site avec les brouillons, à côté de l'éditeur, rafraîchi à chaque modification.
+Un bandeau « Aperçu des brouillons » s'affiche en bas de page, avec un lien pour quitter l'aperçu.
+Prérequis : `SANITY_API_READ_TOKEN` sur le serveur (sanity.io/manage → API → Tokens → rôle **Viewer**).
+Sans ce jeton, l'aperçu répond 501 et le site public fonctionne normalement.
+Limite : l'aperçu s'ouvre sur le site France (même domaine que le Studio).
+
 ## Mesure d'audience
 
 Matomo sans cookie (exemption CNIL), chargé seulement si `NEXT_PUBLIC_MATOMO_URL` et `NEXT_PUBLIC_MATOMO_SITE_ID`

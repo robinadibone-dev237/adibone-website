@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { body, heading } from "@/app/fonts";
+import { DraftBar } from "@/components/DraftBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Analytics, AudienceNotice } from "@/components/interactive/Analytics";
@@ -92,6 +93,7 @@ export default async function SiteLayout({ children, params }: { children: React
         <RevealObserver />
         <PageCurtain />
         <JsonLd data={organizationLd(entity, info)} />
+        <DraftBar locale={locale} />
       </body>
     </html>
   );
