@@ -41,6 +41,7 @@ export const legalContent: Record<Key, Record<Locale, LegalText>> = {
           h: "Destinataires",
           p: [
             "Les équipes d'Adibone chargées de votre demande, ainsi que nos sous-traitants techniques : l'hébergeur du site (OVHcloud, France) et notre prestataire de messagerie. Vos données ne sont ni vendues ni utilisées à des fins publicitaires.",
+            "La carte de la page Contact est fournie par OpenStreetMap (Fondation OpenStreetMap, Royaume-Uni) : elle reçoit votre adresse IP lorsqu'elle s'affiche, sans cookie. Le Royaume-Uni bénéficie d'une décision d'adéquation de la Commission européenne.",
           ],
         },
         {
@@ -88,6 +89,7 @@ export const legalContent: Record<Key, Record<Locale, LegalText>> = {
           h: "Recipients",
           p: [
             "The Adibone teams handling your request and our technical processors: the site host (OVHcloud, France) and our email provider. Your data is never sold or used for advertising.",
+            "The map on the Contact page is provided by OpenStreetMap (OpenStreetMap Foundation, United Kingdom): it receives your IP address when it is displayed, without cookies. The United Kingdom is covered by an adequacy decision of the European Commission.",
           ],
         },
         {
@@ -136,6 +138,7 @@ export const legalContent: Record<Key, Record<Locale, LegalText>> = {
           h: "Destinatarios",
           p: [
             "Los equipos de Adibone que gestionan su solicitud y nuestros encargados técnicos: el alojamiento del sitio (OVHcloud, Francia) y nuestro proveedor de correo. Sus datos nunca se venden ni se utilizan con fines publicitarios.",
+            "El mapa de la página Contacto lo proporciona OpenStreetMap (Fundación OpenStreetMap, Reino Unido): recibe su dirección IP cuando se muestra, sin cookies. El Reino Unido cuenta con una decisión de adecuación de la Comisión Europea.",
           ],
         },
         {
