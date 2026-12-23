@@ -28,8 +28,13 @@ const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llam
 // drift when the page is slow to load): data-preloader-gone when it ends, data-intro-done shortly
 // after (menu pages then show their hero at once). The page behind the screen is painted meanwhile.
 // Reduced motion: no screen, everything set at once. Safety net: all set after 5 s whatever happens.
-const PRELOADER_SCRIPT =
-  "(function(){var d=document.documentElement,s=function(n){d.setAttribute(n,'')},done=false,fin=function(){if(done)return;done=true;s('data-preloader-gone');setTimeout(function(){s('data-intro-done')},900)};if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}document.addEventListener('animationend',function(e){if(e.animationName==='preloader-out')fin()});setTimeout(fin,5000)})();";
+// Arriving from the other entity's site (France <-> Africa, a full load on another domain): its picker
+// already showed this screen with this logo while the page loaded (data-leaving, RegionPicker), so the
+// screen only shows the full logo and lifts at once (data-preloader-quick). The referrer carries the
+// other site's origin (Referrer-Policy strict-origin-when-cross-origin, next.config.ts).
+// Back button: a page restored from the back-forward cache drops the leaving screen.
+const preloaderScript = (otherOrigin: string) =>
+  `(function(){var d=document.documentElement,s=function(n){d.setAttribute(n,'')},done=false,fin=function(){if(done)return;done=true;s('data-preloader-gone');setTimeout(function(){s('data-intro-done')},q?1500:900)},q=false;addEventListener('pageshow',function(e){if(e.persisted)d.removeAttribute('data-leaving')});if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}if(document.referrer.indexOf(${JSON.stringify(`${otherOrigin}/`)})===0){q=true;s('data-preloader-quick')}document.addEventListener('animationend',function(e){if(e.animationName==='preloader-out')fin()});setTimeout(fin,5000)})();`;
 
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {
@@ -61,7 +66,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <body>
         {/* Loading screen like the old site (logo filling with colour), first page of the visit only.
             The inline script runs before the overlay is parsed, so later pages never flash it. */}
-        <script dangerouslySetInnerHTML={{ __html: PRELOADER_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: preloaderScript(entityOrigin(entity === "france" ? "africa" : "france")) }} />
         <div className="preloader" aria-hidden="true">
           <div className={entity === "africa" ? "preloader-logo is-africa" : "preloader-logo"} />
           <span className="preloader-pct" />
