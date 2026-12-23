@@ -31,10 +31,11 @@ const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llam
 // Arriving from the other entity's site (France <-> Africa, a full load on another domain): its picker
 // already showed this screen with this logo while the page loaded (data-leaving, RegionPicker), so the
 // screen only shows the full logo and lifts at once (data-preloader-quick). The referrer carries the
-// other site's origin (Referrer-Policy strict-origin-when-cross-origin, next.config.ts).
+// other site's origin (Referrer-Policy strict-origin-when-cross-origin, next.config.ts). Only on a
+// fresh navigation: a reload or history visit keeps the old referrer and plays the full screen.
 // Back button: a page restored from the back-forward cache drops the leaving screen.
 const preloaderScript = (otherOrigin: string) =>
-  `(function(){var d=document.documentElement,s=function(n){d.setAttribute(n,'')},done=false,fin=function(){if(done)return;done=true;s('data-preloader-gone');setTimeout(function(){s('data-intro-done')},q?1500:900)},q=false;addEventListener('pageshow',function(e){if(e.persisted)d.removeAttribute('data-leaving')});if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}if(document.referrer.indexOf(${JSON.stringify(`${otherOrigin}/`)})===0){q=true;s('data-preloader-quick')}document.addEventListener('animationend',function(e){if(e.animationName==='preloader-out')fin()});setTimeout(fin,5000)})();`;
+  `(function(){var d=document.documentElement,s=function(n){d.setAttribute(n,'')},done=false,fin=function(){if(done)return;done=true;s('data-preloader-gone');setTimeout(function(){s('data-intro-done')},q?1500:900)},q=false;addEventListener('pageshow',function(e){if(e.persisted)d.removeAttribute('data-leaving')});if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if((!n||n.type==='navigate')&&document.referrer.indexOf(${JSON.stringify(`${otherOrigin}/`)})===0){q=true;s('data-preloader-quick')}document.addEventListener('animationend',function(e){if(e.animationName==='preloader-out')fin()});setTimeout(fin,5000)})();`;
 
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {
