@@ -37,6 +37,10 @@ const callLabel: Record<Locale, string> = { fr: "Appeler", en: "Call", es: "Llam
 const preloaderScript = (otherOrigin: string) =>
   `(function(){var d=document.documentElement,s=function(n){d.setAttribute(n,'')},done=false,fin=function(){if(done)return;done=true;s('data-preloader-gone');setTimeout(function(){s('data-intro-done')},q?1500:900)},q=false;addEventListener('pageshow',function(e){if(e.persisted)d.removeAttribute('data-leaving')});if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if((!n||n.type==='navigate')&&document.referrer.indexOf(${JSON.stringify(`${otherOrigin}/`)})===0){q=true;s('data-preloader-quick')}document.addEventListener('animationend',function(e){if(e.animationName==='preloader-out')fin()});setTimeout(fin,5000)})();`;
 
+// Theme before the first paint: the visitor's saved choice (ThemeToggle), else the device setting.
+// Runs first in <body>, while the stylesheet is already loaded, so a dark page never flashes white.
+const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();`;
+
 // Every entity x language combination is pre-rendered (static + ISR).
 export function generateStaticParams() {
   return entities.flatMap((entity) => locales.map((locale) => ({ entity, locale })));
@@ -65,6 +69,7 @@ export default async function SiteLayout({ children, params }: { children: React
   return (
     <html lang={locale} className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Loading screen like the old site (logo filling with colour), first page of the visit only.
             The inline script runs before the overlay is parsed, so later pages never flash it. */}
         <script dangerouslySetInnerHTML={{ __html: preloaderScript(entityOrigin(entity === "france" ? "africa" : "france")) }} />

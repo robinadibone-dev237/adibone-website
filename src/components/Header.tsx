@@ -8,6 +8,7 @@ import { getDictionary } from "@/i18n/dictionary";
 import type { Entity } from "@/lib/entity";
 import { buildMenu } from "@/lib/navigation";
 import { RegionPicker } from "./interactive/RegionPicker";
+import { ThemeToggle } from "./interactive/ThemeToggle";
 import { MegaMenu } from "./MegaMenu";
 
 // Five menu entries with mega-menu (spec §4), drawer on mobile.
@@ -18,6 +19,7 @@ export function Header({ locale, entity }: { locale: Locale; entity: Entity }) {
   const drawerFooter = (
     <>
       <RegionPicker locale={locale} entity={entity} labels={pickerLabels} variant="inline" />
+      <ThemeToggle label={t.theme} variant="inline" />
       <Link href={sectionPath(locale, "contact")} className="btn btn-primary drawer-cta">
         {t.cta.quote}
       </Link>
@@ -39,6 +41,7 @@ export function Header({ locale, entity }: { locale: Locale; entity: Entity }) {
         <MegaMenu entries={buildMenu(locale)} labels={{ open: t.menu.open, close: t.menu.close }} footer={drawerFooter} />
         <div className="header-end">
           {/* No quote button on desktop: the pages carry their own calls to action. Phones keep it in the drawer. */}
+          <ThemeToggle label={t.theme} />
           <RegionPicker locale={locale} entity={entity} labels={pickerLabels} />
         </div>
       </div>
