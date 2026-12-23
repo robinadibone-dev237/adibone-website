@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { isEntity } from "@/lib/entity";
-import { OG_LOGO } from "./og-logo";
+import { OG_LOGO, OG_LOGO_AFRICA } from "./og-logo";
 
 // Link preview image (Google Chat, WhatsApp, LinkedIn, Slack…), in the logo colours.
 // Generated at build time for every entity x language; inner pages inherit it.
@@ -15,7 +15,9 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ ent
   const locale: Locale = isLocale(raw) ? raw : "fr";
   const t = getDictionary(locale);
   const africa = isEntity(entity) && entity === "africa";
-  const logoSrc = OG_LOGO.src;
+  // Same height for both logos (the Africa one is wider: map after the "e").
+  const logo = africa ? OG_LOGO_AFRICA : OG_LOGO;
+  const logoWidth = Math.round((88 * logo.width) / logo.height);
 
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#1c75bc", overflow: "hidden" }}>
@@ -38,23 +40,8 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ ent
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ display: "flex", background: "#ffffff", borderRadius: 18, padding: "18px 26px" }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img */}
-            <img src={logoSrc} alt="" width={300} height={88} style={{ objectFit: "contain" }} />
+            <img src={logo.src} alt="" width={logoWidth} height={88} style={{ objectFit: "contain" }} />
           </div>
-          {africa && (
-            <div
-              style={{
-                display: "flex",
-                background: "#fbb040",
-                color: "#1f2933",
-                borderRadius: 999,
-                padding: "10px 22px",
-                fontSize: 28,
-                fontWeight: 700,
-              }}
-            >
-              AFRICA
-            </div>
-          )}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 780 }}>
           <div style={{ display: "flex", color: "#fbb040", fontSize: 26, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase" }}>
