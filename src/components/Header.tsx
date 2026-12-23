@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import logo from "@/assets/brand/logo-adibone.png";
+import logoFrance from "@/assets/brand/logo-adibone.png";
+import logoAfrica from "@/assets/brand/logo-adibone-africa.png";
 import type { Locale } from "@/i18n/config";
 import { sectionPath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -27,9 +28,13 @@ export function Header({ locale, entity }: { locale: Locale; entity: Entity }) {
     <header className="site-header">
       <div className="container bar">
         <Link href={`/${locale}`} className="logo">
-          {/* Official logo from the old site (wp-content/uploads/2022/08), resized to 1200 px. */}
-          <Image src={logo} alt="Adibone Technology Services" priority sizes="160px" className="logo-img" />
-          {entity === "africa" && <span className="badge">AFRICA</span>}
+          {/* Official logo from the old site (wp-content/uploads/2022/08), resized to 1200 px.
+              The Africa site uses its own variant (map of Africa tucked behind the "e"), same scale. */}
+          {entity === "africa" ? (
+            <Image src={logoAfrica} alt="Adibone Technology Services Africa" priority sizes="180px" className="logo-img" />
+          ) : (
+            <Image src={logoFrance} alt="Adibone Technology Services" priority sizes="160px" className="logo-img" />
+          )}
         </Link>
         <MegaMenu entries={buildMenu(locale)} labels={{ open: t.menu.open, close: t.menu.close }} footer={drawerFooter} />
         <div className="header-end">

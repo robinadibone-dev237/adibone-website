@@ -1,4 +1,5 @@
-import logo from "@/assets/brand/logo-adibone.png";
+import logoFrance from "@/assets/brand/logo-adibone.png";
+import logoAfrica from "@/assets/brand/logo-adibone-africa.png";
 import type { Entity } from "@/lib/entity";
 import { entityOrigin } from "@/lib/entity";
 import type { EntityInfo } from "@/lib/entity-info";
@@ -20,7 +21,7 @@ export function organizationLd(entity: Entity, info: EntityInfo): Record<string,
     name: info.legalName,
     url,
     slogan: "Think digitally",
-    logo: `${url}${logo.src}`,
+    logo: `${url}${(entity === "africa" ? logoAfrica : logoFrance).src}`,
     foundingDate: "2019",
     sameAs,
   };
