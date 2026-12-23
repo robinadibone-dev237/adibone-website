@@ -118,14 +118,13 @@ export function RegionPicker({
             </li>
           ))}
         </ul>
-        {/* Spec §5: the Africa subsidiary page is promoted from the entity selector. */}
-        <a
-          className="region-more"
-          href={`${entityOrigin("africa")}${sectionPath(locale, "africa")}`}
-          onClick={entity === "africa" ? undefined : onLeave}
-        >
-          {labels.entity.discover} →
-        </a>
+        {/* Spec §5: the Africa subsidiary page is promoted from the entity selector, on the France
+            site only (on the Africa site the visitor is already there). */}
+        {entity === "france" && (
+          <a className="region-more" href={`${entityOrigin("africa")}${sectionPath(locale, "africa")}`} onClick={onLeave}>
+            {labels.entity.discover} →
+          </a>
+        )}
       </div>
       <div>
         <p className="region-title">{labels.language}</p>
