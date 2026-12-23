@@ -3455,6 +3455,37 @@ main {
 html[data-preloader-gone] .preloader {
   display: none;
 }
+/* Switching France <-> Africa (another domain, so a full page load): the picker brings the screen
+   back at once with the destination's logo, full colour, and it covers the wait for the other site.
+   The new site then shows that same screen and lifts it quickly (data-preloader-quick, layout.tsx).
+   The counter and bar keep their place (hidden) so the logo stays put from one site to the other. */
+html[data-leaving] .preloader {
+  display: grid;
+  opacity: 0;
+  animation: preloader-in 0.25s var(--ease) forwards;
+}
+@keyframes preloader-in {
+  to {
+    opacity: 1;
+  }
+}
+html[data-preloader-quick] .preloader {
+  animation: preloader-out 0.3s 0.1s var(--ease) forwards;
+}
+html[data-leaving] .preloader-logo::after,
+html[data-preloader-quick] .preloader-logo::after {
+  animation: none;
+  clip-path: none;
+}
+html[data-leaving] .preloader-pct,
+html[data-leaving] .preloader-bar,
+html[data-preloader-quick] .preloader-pct,
+html[data-preloader-quick] .preloader-bar {
+  visibility: hidden;
+}
+html[data-preloader-quick] {
+  --intro: 0.3s;
+}
 /* The page behind the loading screen is painted normally: hiding it would delay the largest
    content paint (Core Web Vitals, LCP) by the length of the screen. */
 /* The hero entrance waits for the loading screen. */

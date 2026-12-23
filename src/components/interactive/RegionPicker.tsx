@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { preconnect } from "react-dom";
 import {
   isLocale,
   legalFromSlug,
@@ -76,6 +77,19 @@ export function RegionPicker({
     };
   }, [open]);
 
+  // Leaving for the other entity's site (another domain, full page load): the loading screen comes
+  // back at once with the destination's logo and covers the wait; that site then lifts it quickly
+  // (layout.tsx, globals.css). Not for new tabs or windows, nor with reduced motion.
+  const other: Entity = entity === "france" ? "africa" : "france";
+  const prepareOther = () => preconnect(entityOrigin(other));
+  const onLeave = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const logo = document.querySelector(".preloader-logo");
+    logo?.classList.toggle("is-africa", other === "africa");
+    document.documentElement.setAttribute("data-leaving", "");
+  };
+
   // Switching entity keeps the page, except on the Africa subsidiary page: France then opens its home page.
   const entityHref = (e: Entity) => {
     if (e === entity) return `${entityOrigin(e)}${pathname}`;
@@ -90,7 +104,13 @@ export function RegionPicker({
         <ul>
           {(["france", "africa"] as const).map((e) => (
             <li key={e}>
-              <a href={entityHref(e)} aria-current={e === entity} className="region-option">
+              <a
+                href={entityHref(e)}
+                aria-current={e === entity}
+                className="region-option"
+                onClick={e === entity ? undefined : onLeave}
+                onPointerEnter={e === entity ? undefined : prepareOther}
+              >
                 <span className="dot" aria-hidden="true" />
                 {labels.entity[e]}
                 {e === "africa" && <span className="badge-sm">AFRICA</span>}
@@ -99,7 +119,11 @@ export function RegionPicker({
           ))}
         </ul>
         {/* Spec §5: the Africa subsidiary page is promoted from the entity selector. */}
-        <a className="region-more" href={`${entityOrigin("africa")}${sectionPath(locale, "africa")}`}>
+        <a
+          className="region-more"
+          href={`${entityOrigin("africa")}${sectionPath(locale, "africa")}`}
+          onClick={entity === "africa" ? undefined : onLeave}
+        >
           {labels.entity.discover} →
         </a>
       </div>
@@ -131,6 +155,7 @@ export function RegionPicker({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
+        onPointerEnter={prepareOther}
       >
         <svg
           width="16"
