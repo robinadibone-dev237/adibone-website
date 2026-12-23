@@ -63,7 +63,7 @@ export default async function SiteLayout({ children, params }: { children: React
             The inline script runs before the overlay is parsed, so later pages never flash it. */}
         <script dangerouslySetInnerHTML={{ __html: PRELOADER_SCRIPT }} />
         <div className="preloader" aria-hidden="true">
-          <div className="preloader-logo" />
+          <div className={entity === "africa" ? "preloader-logo is-africa" : "preloader-logo"} />
           <span className="preloader-pct" />
           <span className="preloader-bar" />
         </div>
