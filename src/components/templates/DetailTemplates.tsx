@@ -5,6 +5,8 @@ import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
+import { mobileUseCases } from "@/lib/mobile-content";
+import { serviceLines } from "@/lib/navigation";
 import { urlFor } from "@/sanity/image";
 import { RichText } from "../RichText";
 import {
@@ -42,6 +44,9 @@ export type ServiceDoc = {
   stories?: StoryCard[];
 } & WithHero;
 
+// The mobile section belongs to the Custom development line ("code" icon in the menu reference).
+const isCustomDevelopment = (locale: Locale, slug: string) => serviceLines.find((s) => s.icon === "code")?.[locale].slug === slug;
+
 export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: ServiceDoc; slug: string }) {
   const t = getDictionary(locale);
   return (
@@ -56,6 +61,19 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
         {doc.offer && (
           <Block title={t.labels.offer}>
             <RichText value={doc.offer} />
+          </Block>
+        )}
+        {isCustomDevelopment(locale, slug) && (
+          <Block title={mobileUseCases[locale].title}>
+            <p className="use-cases-intro">{mobileUseCases[locale].intro}</p>
+            <ul className="grid use-cases">
+              {mobileUseCases[locale].items.map((item, i) => (
+                <li key={item.title} className="card card-static" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                  <h3>{item.title}</h3>
+                  <p className="muted">{item.text}</p>
+                </li>
+              ))}
+            </ul>
           </Block>
         )}
         {doc.method && (

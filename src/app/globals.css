@@ -231,7 +231,20 @@ a:hover > .link-arrow svg {
     transform 0.25s var(--ease),
     box-shadow 0.25s;
 }
-.card:hover {
+/* Information cards (not links): no hover lift. Mobile use cases on the Custom development page. */
+.use-cases {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.use-cases-intro {
+  max-width: 60ch;
+  color: var(--muted);
+}
+.card-static {
+  border-top: 3px solid var(--orange);
+}
+.card:not(.card-static):hover {
   border-color: var(--blue);
   transform: translateY(-4px);
   box-shadow: var(--shadow);
@@ -240,7 +253,7 @@ a:hover > .link-arrow svg {
   margin: 8px 0;
   color: var(--ink);
 }
-.card:hover h3 {
+.card:not(.card-static):hover h3 {
   color: var(--blue);
 }
 
