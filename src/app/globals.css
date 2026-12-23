@@ -1367,6 +1367,11 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   color: rgba(255, 255, 255, 0.7);
   font-size: 0.95rem;
 }
+.footer-more {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 700;
+}
 .footer-links {
   list-style: none;
   margin: 0;

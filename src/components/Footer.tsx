@@ -3,7 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { legalPath, sectionPath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
-import type { Entity } from "@/lib/entity";
+import { entityOrigin, type Entity } from "@/lib/entity";
 import { getEntityInfo, telHref, type EntityInfo } from "@/lib/entity-info";
 import { homeExtra } from "@/lib/home-content";
 import { buildMenu } from "@/lib/navigation";
@@ -81,6 +81,12 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
               </ul>
             </address>
             {e === "france" && <p className="muted-light">{t.hours}</p>}
+            {/* France site only: promotes the Africa subsidiary page, as in the region picker. */}
+            {e === "africa" && entity === "france" && (
+              <a className="footer-more" href={`${entityOrigin("africa")}${sectionPath(locale, "africa")}`}>
+                {t.entity.discover}&nbsp;→
+              </a>
+            )}
           </div>
         ))}
         {menu.slice(0, 2).map((entry) => (
