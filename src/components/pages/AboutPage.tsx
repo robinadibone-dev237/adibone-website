@@ -14,7 +14,7 @@ import { aboutContent, leaders } from "@/lib/about-content";
 import type { Entity } from "@/lib/entity";
 import { sanityFetch } from "@/sanity/client";
 import { urlFor } from "@/sanity/image";
-import { pageQuery } from "@/sanity/queries";
+import { keyFiguresQuery, pageQuery } from "@/sanity/queries";
 
 type Img = { asset?: { _ref: string } } | null | undefined;
 type About = {
@@ -32,7 +32,12 @@ const fallbackLeaders = leaders.map((l) => ({ ...l, localPhoto: ceoPhoto }));
 export async function AboutPage({ locale, entity }: { locale: Locale; entity: Entity }) {
   const t = getDictionary(locale);
   const s = getPageStrings(locale);
-  const page = await sanityFetch<About>(pageQuery, { key: "about", locale, entity }, null);
+  const [page, sanityFigures] = await Promise.all([
+    sanityFetch<About>(pageQuery, { key: "about", locale, entity }, null),
+    sanityFetch<{ value: string; label: string }[] | null>(keyFiguresQuery, { locale, entity }, null),
+  ]);
+  // "Chiffres clés" of the home page document, or the built-in figures while it is empty.
+  const figures = sanityFigures?.length ? sanityFigures : t.home.figures;
   const people = page?.leaders?.length ? page.leaders : fallbackLeaders;
   const others = people.filter((l) => !/pauwawe/i.test(l.name));
   const partners = page?.partners?.length ? page.partners : aboutContent[locale].partners;
@@ -61,7 +66,7 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
               {page?.history?.length ? <RichText value={page.history} /> : aboutContent[locale].history.map((p) => <p key={p}>{p}</p>)}
             </div>
             <dl className="facts" aria-label={t.home.figuresEyebrow}>
-              {t.home.figures.map((f, i) => (
+              {figures.map((f, i) => (
                 <div key={f.label} data-reveal style={{ "--i": i } as React.CSSProperties}>
                   <dt>{f.label}</dt>
                   <dd>{f.value}</dd>

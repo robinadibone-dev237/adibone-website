@@ -43,7 +43,8 @@ export const homePage = defineType({
       type: "array",
       group: "content",
       of: [{ type: "keyFigure" }],
-      description: "4 chiffres maximum, tous vérifiables (cahier des charges).",
+      description:
+        "Affichés sur la page À propos, à côté de « Notre histoire ». 4 chiffres maximum, tous vérifiables (cahier des charges). Laisser vide pour garder les chiffres d'origine.",
       validation: (r) => r.max(4).error("4 chiffres clés maximum."),
     }),
     seoField,
@@ -323,9 +324,11 @@ export const author = defineType({
   icon: UserIcon,
   fields: [
     defineField({ name: "name", title: "Nom", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "role", title: "Fonction", type: "string" }),
+    // Role and LinkedIn are kept in the data but hidden: articles only show the name and the photo.
+    // Show them again (remove `hidden`) if an author box is added to the article page.
+    defineField({ name: "role", title: "Fonction", type: "string", hidden: true }),
     defineField({ name: "photo", title: "Photo", type: "image", options: { hotspot: true } }),
-    defineField({ name: "linkedin", title: "Profil LinkedIn (lien)", type: "url" }),
+    defineField({ name: "linkedin", title: "Profil LinkedIn (lien)", type: "url", hidden: true }),
   ],
   preview: { select: { title: "name", subtitle: "role", media: "photo" } },
 });
