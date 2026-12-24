@@ -37,6 +37,9 @@ export const jobsListQuery = groq`*[_type == "job" && ${forSite} && open != fals
   title, "slug": slug.current, location, contract, entities
 }`;
 
+// Key figures are typed in the home page document and shown on the About page.
+export const keyFiguresQuery = groq`*[_type == "homePage" && ${forSite}][0].keyFigures[]{ value, label }`;
+
 // About, Contact, Careers intro and legal pages, by key.
 export const pageQuery = groq`*[_type == "page" && pageKey == $key && ${forSite}][0]{
   title, intro, body, history, leaders, partners, _updatedAt, seo, ${heroImage}
