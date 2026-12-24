@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { ArrowIcon } from "@/components/Icons";
-import heroImage from "@/assets/hero/careers-office.jpg";
+import heroImage from "@/assets/hero/careers-code.jpg";
 import { PageHero, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
 import { getPageStrings } from "@/i18n/pages";

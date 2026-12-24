@@ -36,8 +36,7 @@ function HeroPhoto({ image }: { image: StaticImageData | SanityHeroImage }) {
   if (!image) return null;
   if ("src" in image) return <Image className="hero-photo" src={image} alt="" fill priority placeholder="blur" sizes="100vw" />;
   if (!image.asset) return null;
-  // Built-in photos are stored in black and white; Sanity photos are converted by its image service.
-  const src = urlFor(image).width(2400).saturation(-100).quality(75).url();
+  const src = urlFor(image).width(2400).quality(75).url();
   const position = image.hotspot ? `${Math.round(image.hotspot.x * 100)}% ${Math.round(image.hotspot.y * 100)}%` : undefined;
   return (
     <Image
@@ -53,7 +52,7 @@ function HeroPhoto({ image }: { image: StaticImageData | SanityHeroImage }) {
   );
 }
 
-// `image`: optional photo background (shown in black and white under a brand-blue veil, white text).
+// `image`: optional photo background (shown in colour with a dark shade on the text side, white text).
 export function PageHero({
   eyebrow,
   title,

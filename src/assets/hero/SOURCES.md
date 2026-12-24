@@ -1,0 +1,18 @@
+# Hero images
+
+Free photos from Pexels (Pexels licence: free for commercial use, no attribution required,
+https://www.pexels.com/license/). Resized to 1920x809, colour, mozjpeg quality 72.
+
+| File | Used on | Pexels photo |
+| --- | --- | --- |
+| home-network.jpg | Home, slide 1 | https://www.pexels.com/photo/373543/ |
+| home-cloud.jpg | Home, slide 2 (cloud) | https://www.pexels.com/photo/4508751/ |
+| home-code.jpg | Home, slide 3 (custom development) | https://www.pexels.com/photo/16592498/ |
+| expertise-circuit.jpg | Expertise list | https://www.pexels.com/photo/6755059/ |
+| industries-markets.jpg | Industries list | https://www.pexels.com/photo/38412413/ |
+| about-circuitry.jpg | About | https://www.pexels.com/photo/30547568/ |
+| careers-code.jpg | Careers | https://www.pexels.com/photo/4383298/ |
+| contact-fiber.jpg | Contact | https://www.pexels.com/photo/12932191/ |
+| africa-earth.jpg | Africa page (globe moved to the right on a black canvas) | https://www.pexels.com/photo/30596266/ |
+
+A page's "Photo du haut de page" set in Sanity replaces its built-in image.
