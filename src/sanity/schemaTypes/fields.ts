@@ -47,7 +47,8 @@ export const slugField = defineField({
   validation: (rule) => rule.required().error("Cliquez sur « Générer » pour créer l'adresse de la page."),
 });
 
-// Background photo of the page header (PageHero). Empty = the page keeps its default header.
+// Background photo of the page header (PageHero). Empty = expertise and industry pages keep their
+// built-in photo; the other pages keep the plain light blue header.
 export const heroImageField = defineField({
   name: "heroImage",
   title: "Photo du haut de page",
@@ -55,7 +56,7 @@ export const heroImageField = defineField({
   group: "image",
   options: { hotspot: true },
   description:
-    "Facultatif. Image en fond du titre, affichée en couleur avec une ombre côté texte : choisir une image plutôt sombre, de style numérique, au format paysage (1920 px de large minimum). Le bouton crayon sur l'image choisit la partie gardée à l'écran. Laisser vide pour garder l'image par défaut.",
+    "Facultatif. Image en fond du titre, affichée en couleur avec une ombre côté texte : choisir une image plutôt sombre, de style numérique, au format paysage (1920 px de large minimum). Le bouton crayon sur l'image choisit la partie gardée à l'écran. Laisser vide : les expertises et les secteurs gardent leur photo par défaut, les autres pages gardent le fond bleu clair.",
 });
 
 export const seoField = defineField({
