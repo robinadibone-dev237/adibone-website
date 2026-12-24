@@ -111,7 +111,7 @@ export async function StoriesListing({ locale, entity }: Args) {
       <PageHero eyebrow={t.nav.insights} title={t.nav.stories} lead={s.listing.stories} />
       <div className="container section">
         {items.length ? (
-          <FilterList items={items} groups={groups} strings={s.filters} />
+          <FilterList items={items} groups={groups} strings={s.filters} variant="story" />
         ) : (
           <p className="empty-state">{s.listing.emptyStories}</p>
         )}

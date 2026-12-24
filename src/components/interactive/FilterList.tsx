@@ -16,11 +16,13 @@ export function FilterList({
   groups,
   strings,
   featureFirst = false,
+  variant = "article",
 }: {
   items: FilterItem[];
   groups: FilterGroup[];
   strings: Strings;
   featureFirst?: boolean;
+  variant?: "article" | "story";
 }) {
   const [selected, setSelected] = useState<Record<string, string>>({});
 
@@ -117,7 +119,7 @@ export function FilterList({
 
       {visible.length ? (
         // The key restarts the entrance animation each time the filter changes.
-        <PostGrid key={JSON.stringify(selected)} items={visible} featureFirst={featureFirst && !active} />
+        <PostGrid key={JSON.stringify(selected)} items={visible} featureFirst={featureFirst && !active} variant={variant} />
       ) : (
         <p className="empty-state">{strings.empty}</p>
       )}

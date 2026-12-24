@@ -99,7 +99,7 @@ export function Block({ title, id, children }: { title: string; id?: string; chi
 
 export function StoryCards({ locale, stories }: { locale: Locale; stories?: StoryCard[] }) {
   if (!stories?.length) return null;
-  return <PostGrid items={stories.map((s) => storyCardData(locale, s))} />;
+  return <PostGrid variant="story" items={stories.map((s) => storyCardData(locale, s))} />;
 }
 
 // The card of a client story, the same on the list, the home page and the related stories.
@@ -111,6 +111,7 @@ export function storyCardData(locale: Locale, s: StoryCard): PostCardData {
     kicker: [storyClient(s), s.country].filter(Boolean).join(" · "),
     meta: s.services?.map((x) => x.title).join(" · "),
     image: storyPhoto(s.image, locale, s.services?.[0]?.slug),
+    more: getDictionary(locale).cta.learnMore,
   };
 }
 
