@@ -111,7 +111,6 @@ export function storyCardData(locale: Locale, s: StoryCard): PostCardData {
     kicker: [storyClient(s), s.country].filter(Boolean).join(" · "),
     meta: s.services?.map((x) => x.title).join(" · "),
     image: storyPhoto(s.image, locale, s.services?.[0]?.slug),
-    more: getDictionary(locale).cta.learnMore,
   };
 }
 
