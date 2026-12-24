@@ -18,7 +18,25 @@ export const client = createClient({
 // Draft preview (Studio > Aperçu): a read-only "Viewer" token, server side only, never NEXT_PUBLIC.
 // Without it the preview is simply unavailable and the site works as before.
 export const previewToken = process.env.SANITY_API_READ_TOKEN;
-export const previewClient = client.withConfig({ token: previewToken, useCdn: false, perspective: "drafts" });
+// Stega: in the preview only, each text carries invisible markers saying which document and field it
+// comes from. That is how the Aperçu lists the documents of the page and lets the editor click a
+// text to open its field. Values the code compares or turns into links are left untouched.
+const notForStega = new Set(["language", "entity", "entities", "pageKey", "category", "contract", "country", "currency"]);
+export const previewClient = client.withConfig({
+  token: previewToken,
+  useCdn: false,
+  perspective: "drafts",
+  stega: {
+    enabled: true,
+    studioUrl: "/studio",
+    filter: (props) => {
+      if (props.sourceDocument?._type === "entitySettings") return false;
+      // Whole path, so the items of a list (entities[0]) are skipped too.
+      if (props.sourcePath.some((key) => typeof key === "string" && notForStega.has(key))) return false;
+      return props.filterDefault(props);
+    },
+  },
+});
 
 // Every Sanity read carries this tag; /api/revalidate clears it when an editor publishes.
 export const SANITY_TAG = "sanity";

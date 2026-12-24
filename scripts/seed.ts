@@ -93,11 +93,8 @@ async function build() {
   const image = (assetId: string) => ({ _type: "image", asset: ref(assetId) });
 
   // Entity settings (not translated).
-  const socials = {
-    linkedin: "https://www.linkedin.com/company/adibone-technology-services/",
-    facebook: "https://www.facebook.com/Adibone-Technology-Services-102301084569947",
-    twitter: "https://twitter.com/AdiboneTS",
-  };
+  // LinkedIn only: the settings form has no Facebook or X field (the site shows LinkedIn alone).
+  const socials = { linkedin: "https://www.linkedin.com/company/adibone-technology-services/" };
   for (const entity of ["france", "africa"] as const) {
     const f = entityFallbacks[entity];
     add({
