@@ -68,6 +68,20 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title("Contenu du site")
     .items([
+      // Most frequent tasks first (spec acceptance: the team publishes an article and a job offer alone).
+      S.listItem()
+        .title("Blog : articles")
+        .icon(BookIcon)
+        .child(byLanguage(S, "article", "Articles", [{ field: "publishedAt", direction: "desc" }])),
+      S.listItem()
+        .title("Offres d'emploi")
+        .icon(UsersIcon)
+        .child(byLanguage(S, "job", "Offres d'emploi")),
+      S.listItem()
+        .title("Références clients")
+        .icon(StarIcon)
+        .child(byLanguage(S, "story", "Références clients")),
+      S.divider(),
       S.listItem()
         .title("Page d'accueil")
         .icon(HomeIcon)
@@ -103,20 +117,8 @@ export const structure: StructureResolver = (S) =>
         .title("Secteurs")
         .icon(CaseIcon)
         .child(byLanguage(S, "industry", "Secteurs", [{ field: "order", direction: "asc" }])),
-      S.listItem()
-        .title("Références clients")
-        .icon(StarIcon)
-        .child(byLanguage(S, "story", "Références clients")),
-      S.listItem()
-        .title("Blog : articles")
-        .icon(BookIcon)
-        .child(byLanguage(S, "article", "Articles", [{ field: "publishedAt", direction: "desc" }])),
-      S.documentTypeListItem("author").title("Blog : auteurs").icon(UserIcon),
-      S.listItem()
-        .title("Offres d'emploi")
-        .icon(UsersIcon)
-        .child(byLanguage(S, "job", "Offres d'emploi")),
       S.divider(),
+      S.documentTypeListItem("author").title("Blog : auteurs").icon(UserIcon),
       S.listItem()
         .title("Réglages France")
         .icon(CogIcon)
