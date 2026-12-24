@@ -1,6 +1,7 @@
 "use client";
 
 import { documentInternationalization } from "@sanity/document-internationalization";
+import { frFRLocale } from "@sanity/locale-fr-fr";
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { presentationTool } from "sanity/presentation";
@@ -13,13 +14,15 @@ import { documentActions, newDocumentOptions, structure } from "./src/sanity/str
 // Sanity Studio, embedded in the Next.js app at /studio.
 export default defineConfig({
   name: "adibone",
-  title: "Adibone website",
+  title: "Site Adibone",
   basePath: "/studio",
   projectId,
   dataset,
   schema: { types: schemaTypes },
   document: { newDocumentOptions, actions: documentActions },
   plugins: [
+    // Whole Studio interface in French (buttons, menus, messages): the team works in French.
+    frFRLocale(),
     structureTool({ structure, title: "Contenu" }),
     // Draft preview of the site (needs SANITY_API_READ_TOKEN on the server).
     presentationTool(presentationOptions),

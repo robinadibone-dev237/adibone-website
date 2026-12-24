@@ -1,6 +1,20 @@
 import { defineField } from "sanity";
 
-// Shared fields used by every translated document.
+// Shared fields used by every translated document. Field names are stored in the data: never rename
+// them, only their French titles and help texts.
+
+// Tabs shown at the top of each document. "Contenu" opens first and holds what editors change most;
+// the rest (photo, Google, technical settings) is one click away.
+export const groups = {
+  content: { name: "content", title: "Contenu", default: true },
+  image: { name: "image", title: "Image" },
+  seo: { name: "seo", title: "Google et partage" },
+  settings: { name: "settings", title: "Réglages" },
+} as const;
+
+// Language of a document, shown as a word in lists ("Français") instead of its code.
+export const languageNames: Record<string, string> = { fr: "Français", en: "English", es: "Español" };
+export const languageName = (code?: string) => (code ? (languageNames[code] ?? code) : "Langue non définie");
 
 // Filled in by @sanity/document-internationalization; hidden from editors.
 export const languageField = defineField({ name: "language", type: "string", readOnly: true, hidden: true });
@@ -8,13 +22,14 @@ export const languageField = defineField({ name: "language", type: "string", rea
 // Which site(s) show the document. Empty = both entities.
 export const entitiesField = defineField({
   name: "entities",
-  title: "Displayed on",
+  title: "Afficher sur",
   type: "array",
+  group: "settings",
   of: [{ type: "string" }],
   options: {
     list: [
-      { title: "France (adibone-ts.com)", value: "france" },
-      { title: "Africa (africa.adibone-ts.com)", value: "africa" },
+      { title: "Site France (adibone-ts.com)", value: "france" },
+      { title: "Site Africa (africa.adibone-ts.com)", value: "africa" },
     ],
     layout: "grid",
   },
@@ -23,12 +38,13 @@ export const entitiesField = defineField({
 
 export const slugField = defineField({
   name: "slug",
-  title: "Slug (adresse de la page)",
+  title: "Adresse de la page",
   description:
-    "Fin de l'adresse, en minuscules et sans accents. Services et secteurs : garder exactement le slug du tableau du README, sinon le lien du menu mène à une erreur 404. Ne pas le modifier après publication : les liens déjà partagés ne fonctionneraient plus.",
+    "Cliquer sur « Générer » pour la créer à partir du titre. Expertises et secteurs : garder exactement l'adresse existante, sinon le lien du menu mène à une erreur. Ne plus la modifier après publication : les liens déjà partagés ne fonctionneraient plus.",
   type: "slug",
+  group: "content",
   options: { source: "title", maxLength: 96 },
-  validation: (rule) => rule.required(),
+  validation: (rule) => rule.required().error("Cliquez sur « Générer » pour créer l'adresse de la page."),
 });
 
 // Background photo of the page header (PageHero). Empty = the page keeps its default header.
@@ -36,9 +52,16 @@ export const heroImageField = defineField({
   name: "heroImage",
   title: "Photo du haut de page",
   type: "image",
+  group: "image",
   options: { hotspot: true },
   description:
-    "Photo en fond du titre, affichée en noir et blanc sous un voile bleu. Format paysage, 1920 px de large minimum. Le point clé (bouton crayon sur l'image) choisit la partie gardée à l'écran. Laisser vide pour garder le haut de page par défaut.",
+    "Facultatif. Image en fond du titre, affichée en couleur avec une ombre côté texte : choisir une image plutôt sombre, de style numérique, au format paysage (1920 px de large minimum). Le bouton crayon sur l'image choisit la partie gardée à l'écran. Laisser vide pour garder l'image par défaut.",
 });
 
-export const seoField = defineField({ name: "seo", title: "SEO", type: "seo" });
+export const seoField = defineField({
+  name: "seo",
+  title: "Google et partage",
+  type: "seo",
+  group: "seo",
+  description: "Facultatif : sans ces champs, le site utilise le titre et le résumé de la page.",
+});
