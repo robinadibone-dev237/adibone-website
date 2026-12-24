@@ -1,37 +1,28 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { PostGrid, type PostCardData } from "@/components/PostCard";
 
-export type FilterItem = {
-  key: string;
-  href: string;
-  title: string;
-  kicker?: string;
-  text?: string;
-  meta?: string;
-  // Card photo, already sized and cropped on the server. Decorative: the title says what the card is.
-  image?: { src: string; blur?: string };
-  facets: Record<string, string[]>;
-};
+export type FilterItem = PostCardData & { facets: Record<string, string[]> };
 export type FilterGroup = { id: string; label: string; options: { value: string; label: string }[] };
 type Strings = { label: string; all: string; resultOne: string; resultMany: string; reset: string; empty: string };
 
 // Filterable card list (client stories by service, industry and country; articles by category).
 // Server-rendered with every item visible, so it works without JavaScript and is fully indexed.
 // The selection is kept in the URL (?service=…&country=…) so a filtered view can be shared.
-// featureFirst: the first card is shown large, image beside the text (blog "à la une").
+// One filter (blog): tabs. Several filters (client stories): one drop-down list each.
 export function FilterList({
   items,
   groups,
   strings,
   featureFirst = false,
+  variant = "article",
 }: {
   items: FilterItem[];
   groups: FilterGroup[];
   strings: Strings;
   featureFirst?: boolean;
+  variant?: "article" | "story";
 }) {
   const [selected, setSelected] = useState<Record<string, string>>({});
 
@@ -69,81 +60,66 @@ export function FilterList({
   );
   const active = Object.keys(selected).length > 0;
   const count = (visible.length === 1 ? strings.resultOne : strings.resultMany).replace("{n}", String(visible.length));
+  const shown = groups.filter((g) => g.options.length > 1);
+
+  const summary = (
+    <div className="filter-summary">
+      <span role="status" aria-live="polite">
+        {count}
+      </span>
+      {active && (
+        <button type="button" className="btn-link" onClick={() => apply({})}>
+          {strings.reset}
+        </button>
+      )}
+    </div>
+  );
 
   return (
     <div className="filter-list">
-      {groups.some((g) => g.options.length > 1) && (
-        <div className="filters" role="group" aria-label={strings.label}>
-          {groups
-            .filter((g) => g.options.length > 1)
-            .map((g) => (
-              <div key={g.id} className="filter-group" role="group" aria-label={g.label}>
-                <span className="filter-label">{g.label}</span>
-                <div className="chips">
-                  <button type="button" className="chip" aria-pressed={!selected[g.id]} onClick={() => select(g.id, null)}>
-                    {strings.all}
-                  </button>
-                  {g.options.map((o) => (
-                    <button
-                      key={o.value}
-                      type="button"
-                      className="chip"
-                      aria-pressed={selected[g.id] === o.value}
-                      onClick={() => select(g.id, selected[g.id] === o.value ? null : o.value)}
-                    >
-                      {o.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          <div className="filter-summary">
-            <span role="status" aria-live="polite">
-              {count}
-            </span>
-            {active && (
-              <button type="button" className="btn-link" onClick={() => apply({})}>
-                {strings.reset}
+      {shown.length === 1 && (
+        <div className="filter-bar">
+          <div className="filter-tabs" role="group" aria-label={shown[0].label}>
+            {[{ value: "", label: strings.all }, ...shown[0].options].map((o) => (
+              <button
+                key={o.value || "all"}
+                type="button"
+                className="filter-tab"
+                aria-pressed={(selected[shown[0].id] ?? "") === o.value}
+                onClick={() => select(shown[0].id, o.value || null)}
+              >
+                {o.label}
               </button>
-            )}
+            ))}
           </div>
+          {summary}
+        </div>
+      )}
+
+      {shown.length > 1 && (
+        <div className="filter-bar" role="group" aria-label={strings.label}>
+          <div className="filter-selects">
+            {shown.map((g) => (
+              <label key={g.id} className={selected[g.id] ? "filter-select is-set" : "filter-select"}>
+                <span className="filter-select-label">{g.label}</span>
+                <select value={selected[g.id] ?? ""} onChange={(e) => select(g.id, e.target.value || null)}>
+                  <option value="">{strings.all}</option>
+                  {g.options.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+          {summary}
         </div>
       )}
 
       {visible.length ? (
-        <ul className="post-grid">
-          {visible.map((item, i) => {
-            const featured = featureFirst && i === 0 && visible.length > 2;
-            return (
-              <li
-                key={item.key}
-                className={featured ? "post-item is-featured" : "post-item"}
-                style={{ "--i": Math.min(i, 8) } as React.CSSProperties}
-              >
-                <Link className="post-card" href={item.href}>
-                  {item.image && (
-                    <span className="post-media">
-                      <Image
-                        src={item.image.src}
-                        alt=""
-                        fill
-                        sizes={featured ? "(min-width: 900px) 640px, 100vw" : "(min-width: 900px) 400px, 100vw"}
-                        placeholder={item.image.blur ? "blur" : "empty"}
-                        blurDataURL={item.image.blur}
-                      />
-                    </span>
-                  )}
-                  <span className="post-body">
-                    {item.kicker && <span className="post-kicker">{item.kicker}</span>}
-                    <h3 className="post-title">{item.title}</h3>
-                    {item.text && <span className="post-text">{item.text}</span>}
-                    {item.meta && <span className="post-meta">{item.meta}</span>}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        // The key restarts the entrance animation each time the filter changes.
+        <PostGrid key={JSON.stringify(selected)} items={visible} featureFirst={featureFirst && !active} variant={variant} />
       ) : (
         <p className="empty-state">{strings.empty}</p>
       )}

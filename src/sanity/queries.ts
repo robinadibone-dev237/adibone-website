@@ -3,7 +3,14 @@ import groq from "groq";
 // Every query filters by language (document-level i18n) and by entity.
 const forSite = `language == $locale && (!defined(entities) || $entity in entities)`;
 
-const storyCard = `title, "slug": slug.current, clientName, anonymised, anonymousLabel, country`;
+// Card photo: crop, hotspot and a tiny blurred preview, so the card image is framed like in the Studio.
+const cardImage = (field: string) => `"image": ${field}{ asset, crop, hotspot, alt, "lqip": asset->metadata.lqip }`;
+
+// Blog and client story cards (lists, home page, related stories): same fields everywhere.
+const storyCard = `title, "slug": slug.current, clientName, anonymised, anonymousLabel, country, ${cardImage("heroImage")},
+  "services": services[]->{ title, "slug": slug.current }`;
+const articleCard = `title, "slug": slug.current, excerpt, publishedAt, category, author->{ name },
+  ${cardImage("coalesce(mainImage, heroImage)")}`;
 const linkCard = `title, "slug": slug.current, summary`;
 // Header photo with its hotspot and a tiny blurred preview shown while it loads.
 const heroImage = `heroImage{ asset, hotspot, "lqip": asset->metadata.lqip }`;
@@ -15,7 +22,7 @@ export const homeQuery = groq`*[_type == "homePage" && ${forSite}][0]{
   heroTitle, heroText, keyFigures,
   "services": *[_type == "service" && ${forSite}] | order(order asc){ ${linkCard} },
   "stories": *[_type == "story" && ${forSite}] | order(_createdAt desc)[0...3]{ ${storyCard} },
-  "articles": *[_type == "article" && ${forSite}] | order(publishedAt desc)[0...3]{ title, "slug": slug.current, publishedAt, excerpt }
+  "articles": *[_type == "article" && ${forSite}] | order(publishedAt desc)[0...3]{ ${articleCard} }
 }`;
 
 export const listQuery = groq`*[_type == $type && ${forSite}] | order(coalesce(order, 999) asc, _createdAt desc){
@@ -23,19 +30,12 @@ export const listQuery = groq`*[_type == $type && ${forSite}] | order(coalesce(o
 }`;
 
 // Listing pages with filters (spec §5: stories by service, industry and country; blog by category).
-// Card photo: crop, hotspot and a tiny blurred preview, so the card image is framed like in the Studio.
-const cardImage = (field: string) => `"image": ${field}{ asset, crop, hotspot, alt, "lqip": asset->metadata.lqip }`;
-
 export const storiesListQuery = groq`*[_type == "story" && ${forSite}] | order(_createdAt desc){
-  ${storyCard}, ${cardImage("heroImage")},
-  "services": services[]->{ title, "slug": slug.current },
+  ${storyCard},
   "industries": industries[]->{ title, "slug": slug.current }
 }`;
 
-export const articlesListQuery = groq`*[_type == "article" && ${forSite}] | order(publishedAt desc){
-  title, "slug": slug.current, excerpt, publishedAt, category, author->{ name },
-  ${cardImage("coalesce(mainImage, heroImage)")}
-}`;
+export const articlesListQuery = groq`*[_type == "article" && ${forSite}] | order(publishedAt desc){ ${articleCard} }`;
 
 export const jobsListQuery = groq`*[_type == "job" && ${forSite} && open != false] | order(_createdAt desc){
   title, "slug": slug.current, location, contract, entities
@@ -64,7 +64,6 @@ export const detailQueries = {
   }`,
   story: groq`${bySlug("story")}{
     ${storyCard}, logo, context, solution, result, seo, ${heroImage}, ${translations},
-    "services": services[]->{ title, "slug": slug.current },
     "industries": industries[]->{ title, "slug": slug.current }
   }`,
   article: groq`${bySlug("article")}{

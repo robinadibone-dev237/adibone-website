@@ -2,6 +2,9 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
+import { PostGrid, type PostCardData } from "@/components/PostCard";
+import { getPageStrings } from "@/i18n/pages";
+import { articlePhoto, storyPhoto, type SanityCardImage } from "@/lib/card-images";
 import { serviceLines, type ServiceIcon } from "@/lib/navigation";
 import { urlFor } from "@/sanity/image";
 import { ArrowIcon, ServiceGlyph } from "../Icons";
@@ -14,6 +17,8 @@ export type StoryCard = {
   anonymised?: boolean;
   anonymousLabel?: string;
   country?: string;
+  image?: SanityCardImage;
+  services?: { title: string; slug: string }[] | null;
 };
 
 export type LinkCard = { title: string; slug: string; summary?: string; excerpt?: string };
@@ -94,16 +99,45 @@ export function Block({ title, id, children }: { title: string; id?: string; chi
 
 export function StoryCards({ locale, stories }: { locale: Locale; stories?: StoryCard[] }) {
   if (!stories?.length) return null;
-  return (
-    <div className="grid">
-      {stories.map((s) => (
-        <Link key={s.slug} className="card" href={sectionPath(locale, "stories", s.slug)}>
-          <p className="muted">{[storyClient(s), s.country].filter(Boolean).join(" · ")}</p>
-          <h3>{s.title}</h3>
-        </Link>
-      ))}
-    </div>
-  );
+  return <PostGrid variant="story" items={stories.map((s) => storyCardData(locale, s))} />;
+}
+
+// The card of a client story, the same on the list, the home page and the related stories.
+export function storyCardData(locale: Locale, s: StoryCard): PostCardData {
+  return {
+    key: s.slug,
+    href: sectionPath(locale, "stories", s.slug),
+    title: s.title,
+    kicker: [storyClient(s), s.country].filter(Boolean).join(" · "),
+    meta: s.services?.map((x) => x.title).join(" · "),
+    image: storyPhoto(s.image, locale, s.services?.[0]?.slug),
+    more: getDictionary(locale).cta.learnMore,
+  };
+}
+
+export type ArticleCard = {
+  title: string;
+  slug: string;
+  excerpt?: string;
+  publishedAt?: string;
+  category?: string;
+  author?: { name: string } | null;
+  image?: SanityCardImage;
+};
+
+// The card of a blog article, the same on the blog and on the home page.
+export function articleCardData(locale: Locale, a: ArticleCard): PostCardData {
+  const categories = getPageStrings(locale).categories;
+  const date = a.publishedAt && new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(a.publishedAt));
+  return {
+    key: a.slug,
+    href: sectionPath(locale, "insights", a.slug),
+    title: a.title,
+    kicker: a.category && a.category in categories ? categories[a.category as keyof typeof categories] : a.category,
+    text: a.excerpt,
+    meta: [date, a.author?.name].filter(Boolean).join(" · "),
+    image: articlePhoto(a.image, a.category),
+  };
 }
 
 export function LinkCards({

@@ -2062,67 +2062,151 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 }
 
 /* ---------- Filters ---------- */
-.filters {
-  display: grid;
-  gap: 14px;
-  margin-bottom: 32px;
-  padding: 20px;
-  border-radius: var(--radius);
-  background: var(--tint);
-}
-.filter-group {
+/* No box: a light bar above the cards. Blog = tabs with a sliding orange line; client stories =
+   one drop-down list per filter. The result count sits at the end of the bar. */
+.filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 14px;
-  align-items: center;
-}
-.filter-label {
-  min-width: 90px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chip {
-  font: inherit;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  padding: 7px 14px;
-  cursor: pointer;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    color 0.15s,
-    transform 0.15s var(--ease);
-}
-.chip:hover {
-  border-color: var(--blue-text);
-  color: var(--blue-text);
-}
-.chip:active {
-  transform: scale(0.96);
-}
-.chip[aria-pressed="true"] {
-  background: var(--blue);
-  border-color: var(--blue-text);
-  color: #fff;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 40px;
 }
 .filter-summary {
   display: flex;
   gap: 16px;
   align-items: center;
+  padding-bottom: 12px;
   font-weight: 600;
   color: var(--muted);
+}
+.filter-tabs {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+.filter-tabs::-webkit-scrollbar {
+  display: none;
+}
+.filter-tab {
+  position: relative;
+  flex: none;
+  padding: 12px 0 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s var(--ease);
+}
+.filter-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.filter-tab:hover {
+  color: var(--ink);
+}
+.filter-tab[aria-pressed="true"] {
+  color: var(--blue-text);
+}
+.filter-tab[aria-pressed="true"]::after,
+.filter-tab:hover::after {
+  transform: scaleX(1);
+}
+.filter-tab:hover:not([aria-pressed="true"])::after {
+  opacity: 0.35;
+}
+.filter-tab:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.filter-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.filter-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 42px 0 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.filter-select::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.filter-select-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.filter-select select {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+}
+.filter-select:hover {
+  border-color: var(--blue-text);
+}
+.filter-select:focus-within {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+.filter-select.is-set {
+  border-color: var(--blue-text);
+  background: var(--tint);
+}
+.filter-select.is-set .filter-select-label {
+  color: var(--blue-text);
+}
+@media (max-width: 599px) {
+  .filter-selects,
+  .filter-select {
+    width: 100%;
+  }
+  .filter-select select {
+    flex: 1;
+  }
 }
 /* Blog and client story cards: no frame, photo on top, cards rise in one after the other. */
 .post-grid {
@@ -2230,6 +2314,91 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   padding-top: 4px;
   font-size: 0.88rem;
   color: var(--muted);
+}
+.post-more {
+  display: none;
+}
+/* Client stories: "case study" tiles. The photo fills the card, white text sits on a dark shade
+   at the bottom; on hover the shade turns blue and "En savoir plus" slides in. */
+.post-grid.is-stories {
+  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+}
+.is-stories .post-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 440px;
+  color: #fff;
+}
+.is-stories .post-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.is-stories .post-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(6, 24, 40, 0.92) 0%, rgba(6, 24, 40, 0.6) 42%, rgba(6, 24, 40, 0.05) 78%);
+}
+.is-stories .post-media::after {
+  z-index: 2;
+  background: linear-gradient(to top, rgba(15, 117, 188, 0.92) 0%, rgba(15, 117, 188, 0.55) 45%, rgba(15, 117, 188, 0) 80%);
+}
+.is-stories .post-body {
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 28px;
+}
+.is-stories .post-kicker {
+  background: var(--orange);
+  color: #1a1a1a;
+}
+.is-stories .post-title,
+.is-stories .post-card:hover .post-title,
+.is-stories .post-card:focus-visible .post-title {
+  color: #fff;
+  font-size: 1.45rem;
+}
+.is-stories .post-meta {
+  margin-top: 0;
+  padding-top: 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+.is-stories .post-more {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  font-weight: 700;
+  color: var(--orange);
+  transition:
+    max-height 0.4s var(--ease),
+    opacity 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+.is-stories .post-card:hover .post-more,
+.is-stories .post-card:focus-visible .post-more {
+  max-height: 2em;
+  opacity: 1;
+  transform: none;
+}
+/* Phones and tablets have no hover: the link text is always shown. */
+@media (hover: none) {
+  .is-stories .post-more {
+    max-height: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 599px) {
+  .is-stories .post-card {
+    min-height: 380px;
+  }
 }
 /* Blog: the latest article "à la une", photo beside the text, on wide screens. */
 @media (min-width: 900px) {

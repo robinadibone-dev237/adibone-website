@@ -7,7 +7,8 @@ import { HeroSlider } from "@/components/interactive/HeroSlider";
 import { CeoSection, TeamSection } from "@/components/pages/People";
 import { JsonLd } from "@/components/StructuredData";
 import { homeExtra } from "@/lib/home-content";
-import { ServiceGrid, StoryCards, serviceIconFor, type StoryCard } from "@/components/templates/shared";
+import { PostGrid } from "@/components/PostCard";
+import { ServiceGrid, StoryCards, articleCardData, serviceIconFor, type ArticleCard, type StoryCard } from "@/components/templates/shared";
 import { isLocale, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { entityOrigin, isEntity, type Entity } from "@/lib/entity";
@@ -21,7 +22,7 @@ type Home = {
   keyFigures?: { value: string; label: string }[];
   services?: { title: string; slug: string; summary?: string }[];
   stories?: StoryCard[];
-  articles?: { title: string; slug: string; excerpt?: string; publishedAt?: string }[];
+  articles?: ArticleCard[];
 } | null;
 
 // Home page blocks (spec §5), in the editorial order of capgemini.com scaled to Adibone:
@@ -138,24 +139,8 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
             id="home-insights"
             link={{ href: sectionPath(locale, "insights"), label: t.cta.allArticles }}
           />
-          <div className="grid">
-            {home.articles.map((a, i) => (
-              <Link
-                key={a.slug}
-                className="card card-lift"
-                href={sectionPath(locale, "insights", a.slug)}
-                data-reveal
-                style={{ "--i": i } as React.CSSProperties}
-              >
-                {a.publishedAt && (
-                  <time className="muted" dateTime={a.publishedAt}>
-                    {new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(a.publishedAt))}
-                  </time>
-                )}
-                <h3>{a.title}</h3>
-                {a.excerpt && <p className="muted">{a.excerpt}</p>}
-              </Link>
-            ))}
+          <div data-reveal>
+            <PostGrid items={home.articles.map((a) => articleCardData(locale, a))} />
           </div>
         </section>
       ) : null}

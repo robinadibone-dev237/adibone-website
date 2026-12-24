@@ -1,40 +1,28 @@
 import Link from "next/link";
-import type { StaticImageData } from "next/image";
-import { serviceHeroes } from "@/assets/hero/services";
 import { ArrowIcon } from "@/components/Icons";
 import { FilterList, type FilterGroup, type FilterItem } from "@/components/interactive/FilterList";
 import expertiseImage from "@/assets/hero/expertise-circuit.jpg";
 import industriesImage from "@/assets/hero/industries-markets.jpg";
-import { ContactBand, PageHero, ServiceGrid, serviceIconFor, storyClient, type StoryCard } from "@/components/templates/shared";
+import {
+  ContactBand,
+  PageHero,
+  ServiceGrid,
+  articleCardData,
+  serviceIconFor,
+  storyCardData,
+  type ArticleCard,
+  type StoryCard,
+} from "@/components/templates/shared";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import type { Entity } from "@/lib/entity";
-import { industries as industryLines, serviceLines, type ServiceIcon } from "@/lib/navigation";
+import { industries as industryLines, serviceLines } from "@/lib/navigation";
 import { sanityFetch } from "@/sanity/client";
-import { urlFor } from "@/sanity/image";
 import { articlesListQuery, listQuery, storiesListQuery } from "@/sanity/queries";
 
 type Card = { title: string; slug: string; summary?: string };
 type Args = { locale: Locale; entity: Entity };
-
-// Card photo from Sanity (crop and hotspot kept), or a built-in photo on the same subject so that
-// no card is left without an image.
-type SanityCardImage = { asset?: { _ref: string } | null; lqip?: string | null } | null | undefined;
-function cardImage(image: SanityCardImage, fallback: StaticImageData): FilterItem["image"] {
-  if (image?.asset) {
-    return { src: urlFor(image).width(960).height(600).fit("crop").url(), blur: image.lqip ?? undefined };
-  }
-  return { src: fallback.src, blur: fallback.blurDataURL };
-}
-
-// Built-in photo of each blog category: the expertise photo closest to the subject.
-const categoryPhoto: Record<string, ServiceIcon> = {
-  "ai-banking": "ai",
-  compliance: "compass",
-  "digital-africa": "payments",
-  "company-news": "cloud",
-};
 
 /* Expertise: the six service lines (Sanity, or the menu reference while it is empty). */
 export async function ExpertiseListing({ locale, entity }: Args) {
@@ -92,11 +80,7 @@ export async function IndustriesListing({ locale, entity }: Args) {
   );
 }
 
-type StoryListItem = StoryCard & {
-  image?: SanityCardImage;
-  services?: { title: string; slug: string }[] | null;
-  industries?: { title: string; slug: string }[] | null;
-};
+type StoryListItem = StoryCard & { industries?: { title: string; slug: string }[] | null };
 
 /* Client stories with filters by service, industry and country. */
 export async function StoriesListing({ locale, entity }: Args) {
@@ -105,13 +89,7 @@ export async function StoriesListing({ locale, entity }: Args) {
   const stories = await sanityFetch<StoryListItem[]>(storiesListQuery, { locale, entity }, []);
 
   const items: FilterItem[] = stories.map((st) => ({
-    key: st.slug,
-    href: sectionPath(locale, "stories", st.slug),
-    title: st.title,
-    kicker: [storyClient(st), st.country].filter(Boolean).join(" · "),
-    meta: st.services?.map((x) => x.title).join(" · "),
-    // Without its own photo, a story takes the photo of its first expertise.
-    image: cardImage(st.image, serviceHeroes[st.services?.[0] ? serviceIconFor(locale, st.services[0].slug) : "code"]),
+    ...storyCardData(locale, st),
     facets: {
       service: st.services?.map((x) => x.slug) ?? [],
       industry: st.industries?.map((x) => x.slug) ?? [],
@@ -133,7 +111,7 @@ export async function StoriesListing({ locale, entity }: Args) {
       <PageHero eyebrow={t.nav.insights} title={t.nav.stories} lead={s.listing.stories} />
       <div className="container section">
         {items.length ? (
-          <FilterList items={items} groups={groups} strings={s.filters} />
+          <FilterList items={items} groups={groups} strings={s.filters} variant="story" />
         ) : (
           <p className="empty-state">{s.listing.emptyStories}</p>
         )}
@@ -143,32 +121,14 @@ export async function StoriesListing({ locale, entity }: Args) {
   );
 }
 
-type ArticleItem = {
-  title: string;
-  slug: string;
-  excerpt?: string;
-  publishedAt?: string;
-  category?: string;
-  author?: { name: string } | null;
-  image?: SanityCardImage;
-};
-
 /* Expert blog with category filter. */
 export async function InsightsListing({ locale, entity }: Args) {
   const t = getDictionary(locale);
   const s = getPageStrings(locale);
-  const articles = await sanityFetch<ArticleItem[]>(articlesListQuery, { locale, entity }, []);
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
-  const categoryLabel = (c?: string) => (c && c in s.categories ? s.categories[c as keyof typeof s.categories] : c);
+  const articles = await sanityFetch<ArticleCard[]>(articlesListQuery, { locale, entity }, []);
 
   const items: FilterItem[] = articles.map((a) => ({
-    key: a.slug,
-    href: sectionPath(locale, "insights", a.slug),
-    title: a.title,
-    kicker: categoryLabel(a.category),
-    text: a.excerpt,
-    meta: [a.publishedAt && date.format(new Date(a.publishedAt)), a.author?.name].filter(Boolean).join(" · "),
-    image: cardImage(a.image, serviceHeroes[categoryPhoto[a.category ?? ""] ?? "cloud"]),
+    ...articleCardData(locale, a),
     facets: { category: a.category ? [a.category] : [] },
   }));
   const used = new Set(articles.map((a) => a.category).filter(Boolean));
