@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PortableTextBlock } from "@portabletext/react";
+import { industryHeroes } from "@/assets/hero/industries";
 import { serviceHeroes } from "@/assets/hero/services";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { mobileUseCases } from "@/lib/mobile-content";
-import { serviceLines } from "@/lib/navigation";
+import { industries, serviceLines } from "@/lib/navigation";
 import { urlFor } from "@/sanity/image";
 import { RichText } from "../RichText";
 import {
@@ -121,11 +122,19 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
 /* Industry page (x3): challenges, offers, stories. */
 export type IndustryDoc = { title: string; summary?: string; challenges?: Rich; services?: LinkCard[]; stories?: StoryCard[] } & WithHero;
 
-export function IndustryTemplate({ locale, doc }: { locale: Locale; doc: IndustryDoc }) {
+// Same for industries: the built-in photo follows the order of the menu reference.
+const industryHero = (locale: Locale, slug: string) => industryHeroes[industries.findIndex((i) => i[locale].slug === slug)];
+
+export function IndustryTemplate({ locale, doc, slug }: { locale: Locale; doc: IndustryDoc; slug: string }) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageHero eyebrow={t.nav.industries} title={doc.title} lead={doc.summary} image={doc.heroImage} />
+      <PageHero
+        eyebrow={t.nav.industries}
+        title={doc.title}
+        lead={doc.summary}
+        image={heroImageOr(doc.heroImage, industryHero(locale, slug))}
+      />
       <div className="container">
         {doc.challenges && (
           <Block title={t.labels.challenges}>

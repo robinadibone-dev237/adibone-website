@@ -166,7 +166,7 @@ export default async function DetailPage({ params }: { params: Params }) {
       case "service":
         return <ServiceTemplate locale={locale} doc={doc as unknown as ServiceDoc} slug={slug} />;
       case "industry":
-        return <IndustryTemplate locale={locale} doc={doc as unknown as IndustryDoc} />;
+        return <IndustryTemplate locale={locale} doc={doc as unknown as IndustryDoc} slug={slug} />;
       case "story":
         return <StoryTemplate locale={locale} doc={{ ...(doc as unknown as StoryDoc), slug }} />;
       case "article": {

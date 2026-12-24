@@ -20,5 +20,8 @@ https://www.pexels.com/license/). Resized to 1920x809, colour, mozjpeg quality 7
 | service-architecture.jpg | Expertise: Consulting and architecture | https://www.pexels.com/photo/17323801/ |
 | service-cloud.jpg | Expertise: Workspace and cloud (mirrored) | https://www.pexels.com/photo/37730211/ |
 | service-hardware.jpg | Expertise: Hardware and IT outsourcing | https://www.pexels.com/photo/9242928/ |
+| industry-banking.jpg | Industry: Banking and finance (mirrored) | https://www.pexels.com/photo/19949818/ |
+| industry-smes.jpg | Industry: Businesses and SMEs | https://www.pexels.com/photo/7109291/ |
+| industry-public.jpg | Industry: Public sector, embassies and NGOs | https://www.pexels.com/photo/30594303/ |
 
 A page's "Photo du haut de page" set in Sanity replaces its built-in image.
