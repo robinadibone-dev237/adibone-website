@@ -12,13 +12,11 @@ export type PostCardData = {
   meta?: string;
   // Already sized and cropped on the server. Decorative: the title says what the card is.
   image?: { src: string; blur?: string };
-  // Client stories only: the words that slide in on hover ("En savoir plus").
-  more?: string;
 };
 
 // Two looks, so a client story never looks like a blog post:
-// - "article": photo on top, text below (magazine);
-// - "story": the photo fills the card, white text over a dark shade (case study).
+// - "article": rounded photo, category tag, title underlined in orange on hover;
+// - "story": square photo shown in full, client in blue text, orange line under the photo on hover.
 // featureFirst: the first card is shown large, photo beside the text (blog "à la une").
 export function PostGrid({
   items,
@@ -57,11 +55,6 @@ export function PostGrid({
                 <h3 className="post-title">{item.title}</h3>
                 {item.text && <span className="post-text">{item.text}</span>}
                 {item.meta && <span className="post-meta">{item.meta}</span>}
-                {item.more && (
-                  <span className="post-more" aria-hidden="true">
-                    {item.more} →
-                  </span>
-                )}
               </span>
             </Link>
           </li>
