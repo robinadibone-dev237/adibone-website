@@ -14,5 +14,11 @@ https://www.pexels.com/license/). Resized to 1920x809, colour, mozjpeg quality 7
 | careers-code.jpg | Careers | https://www.pexels.com/photo/4383298/ |
 | contact-fiber.jpg | Contact | https://www.pexels.com/photo/12932191/ |
 | africa-earth.jpg | Africa page (globe moved to the right on a black canvas) | https://www.pexels.com/photo/30596266/ |
+| service-ai.jpg | Expertise: AI and compliance | https://www.pexels.com/photo/30547566/ |
+| service-payments.jpg | Expertise: Payments and data security | https://www.pexels.com/photo/11391947/ |
+| service-code.jpg | Expertise: Custom development (mirrored) | https://www.pexels.com/photo/5926389/ |
+| service-architecture.jpg | Expertise: Consulting and architecture | https://www.pexels.com/photo/17323801/ |
+| service-cloud.jpg | Expertise: Workspace and cloud (mirrored) | https://www.pexels.com/photo/37730211/ |
+| service-hardware.jpg | Expertise: Hardware and IT outsourcing | https://www.pexels.com/photo/9242928/ |
 
 A page's "Photo du haut de page" set in Sanity replaces its built-in image.

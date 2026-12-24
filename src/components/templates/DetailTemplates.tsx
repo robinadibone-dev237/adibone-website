@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PortableTextBlock } from "@portabletext/react";
+import { serviceHeroes } from "@/assets/hero/services";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -16,6 +17,7 @@ import {
   PageHero,
   ServiceGrid,
   StoryCards,
+  heroImageOr,
   referenceServices,
   storyClient,
   type LinkCard,
@@ -47,11 +49,22 @@ export type ServiceDoc = {
 // The mobile section belongs to the Custom development line ("code" icon in the menu reference).
 const isCustomDevelopment = (locale: Locale, slug: string) => serviceLines.find((s) => s.icon === "code")?.[locale].slug === slug;
 
+// Each expertise has its own built-in hero photo, found through the menu reference slug.
+const serviceHero = (locale: Locale, slug: string) => {
+  const icon = serviceLines.find((s) => s[locale].slug === slug)?.icon;
+  return icon ? serviceHeroes[icon] : undefined;
+};
+
 export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: ServiceDoc; slug: string }) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageHero eyebrow={t.nav.expertise} title={doc.title} lead={doc.summary} image={doc.heroImage} />
+      <PageHero
+        eyebrow={t.nav.expertise}
+        title={doc.title}
+        lead={doc.summary}
+        image={heroImageOr(doc.heroImage, serviceHero(locale, slug))}
+      />
       <div className="container">
         {doc.challenges && (
           <Block title={t.labels.challenges}>
