@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
@@ -10,6 +11,8 @@ export type FilterItem = {
   kicker?: string;
   text?: string;
   meta?: string;
+  // Card photo, already sized and cropped on the server. Decorative: the title says what the card is.
+  image?: { src: string; blur?: string };
   facets: Record<string, string[]>;
 };
 export type FilterGroup = { id: string; label: string; options: { value: string; label: string }[] };
@@ -18,7 +21,18 @@ type Strings = { label: string; all: string; resultOne: string; resultMany: stri
 // Filterable card list (client stories by service, industry and country; articles by category).
 // Server-rendered with every item visible, so it works without JavaScript and is fully indexed.
 // The selection is kept in the URL (?service=…&country=…) so a filtered view can be shared.
-export function FilterList({ items, groups, strings }: { items: FilterItem[]; groups: FilterGroup[]; strings: Strings }) {
+// featureFirst: the first card is shown large, image beside the text (blog "à la une").
+export function FilterList({
+  items,
+  groups,
+  strings,
+  featureFirst = false,
+}: {
+  items: FilterItem[];
+  groups: FilterGroup[];
+  strings: Strings;
+  featureFirst?: boolean;
+}) {
   const [selected, setSelected] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -97,17 +111,38 @@ export function FilterList({ items, groups, strings }: { items: FilterItem[]; gr
       )}
 
       {visible.length ? (
-        <ul className="grid filter-grid">
-          {visible.map((item) => (
-            <li key={item.key} className="filter-item">
-              <Link className="card card-rich" href={item.href}>
-                {item.kicker && <span className="card-kicker">{item.kicker}</span>}
-                <h3>{item.title}</h3>
-                {item.text && <p className="muted">{item.text}</p>}
-                {item.meta && <span className="card-meta">{item.meta}</span>}
-              </Link>
-            </li>
-          ))}
+        <ul className="post-grid">
+          {visible.map((item, i) => {
+            const featured = featureFirst && i === 0 && visible.length > 2;
+            return (
+              <li
+                key={item.key}
+                className={featured ? "post-item is-featured" : "post-item"}
+                style={{ "--i": Math.min(i, 8) } as React.CSSProperties}
+              >
+                <Link className="post-card" href={item.href}>
+                  {item.image && (
+                    <span className="post-media">
+                      <Image
+                        src={item.image.src}
+                        alt=""
+                        fill
+                        sizes={featured ? "(min-width: 900px) 640px, 100vw" : "(min-width: 900px) 400px, 100vw"}
+                        placeholder={item.image.blur ? "blur" : "empty"}
+                        blurDataURL={item.image.blur}
+                      />
+                    </span>
+                  )}
+                  <span className="post-body">
+                    {item.kicker && <span className="post-kicker">{item.kicker}</span>}
+                    <h3 className="post-title">{item.title}</h3>
+                    {item.text && <span className="post-text">{item.text}</span>}
+                    {item.meta && <span className="post-meta">{item.meta}</span>}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="empty-state">{strings.empty}</p>

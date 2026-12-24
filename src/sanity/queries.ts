@@ -23,14 +23,18 @@ export const listQuery = groq`*[_type == $type && ${forSite}] | order(coalesce(o
 }`;
 
 // Listing pages with filters (spec §5: stories by service, industry and country; blog by category).
+// Card photo: crop, hotspot and a tiny blurred preview, so the card image is framed like in the Studio.
+const cardImage = (field: string) => `"image": ${field}{ asset, crop, hotspot, alt, "lqip": asset->metadata.lqip }`;
+
 export const storiesListQuery = groq`*[_type == "story" && ${forSite}] | order(_createdAt desc){
-  ${storyCard},
+  ${storyCard}, ${cardImage("heroImage")},
   "services": services[]->{ title, "slug": slug.current },
   "industries": industries[]->{ title, "slug": slug.current }
 }`;
 
 export const articlesListQuery = groq`*[_type == "article" && ${forSite}] | order(publishedAt desc){
-  title, "slug": slug.current, excerpt, publishedAt, category, author->{ name }
+  title, "slug": slug.current, excerpt, publishedAt, category, author->{ name },
+  ${cardImage("coalesce(mainImage, heroImage)")}
 }`;
 
 export const jobsListQuery = groq`*[_type == "job" && ${forSite} && open != false] | order(_createdAt desc){
