@@ -58,6 +58,8 @@ const dictionary = {
       country: "Country",
       closed: "This position is no longer open.",
     },
+    // Labels for the contract values stored in Sanity (job schema).
+    contracts: { CDI: "Permanent", CDD: "Fixed-term", Freelance: "Freelance", Internship: "Internship" },
     home: {
       eyebrow: "IT consulting · AI · Digital services",
       title: "IT consulting, AI and compliance, from banks in Europe to businesses in Africa.",
@@ -148,6 +150,7 @@ const dictionary = {
       country: "Pays",
       closed: "Ce poste n'est plus ouvert.",
     },
+    contracts: { CDI: "CDI", CDD: "CDD", Freelance: "Freelance", Internship: "Stage" },
     home: {
       eyebrow: "Conseil IT · IA · Services numériques",
       title: "Conseil IT, IA et conformité, des banques en Europe aux entreprises en Afrique.",
@@ -238,6 +241,7 @@ const dictionary = {
       country: "País",
       closed: "Este puesto ya no está abierto.",
     },
+    contracts: { CDI: "Indefinido", CDD: "Temporal", Freelance: "Autónomo", Internship: "Prácticas" },
     home: {
       eyebrow: "Consultoría TI · IA · Servicios digitales",
       title: "Consultoría TI, IA y cumplimiento, de los bancos en Europa a las empresas en África.",
@@ -280,4 +284,10 @@ export type Dictionary = (typeof dictionary)[Locale];
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionary[locale];
+}
+
+// A value unknown to the dictionary is shown as stored.
+export function contractLabel(locale: Locale, contract: string): string {
+  const labels: Record<string, string> = dictionary[locale].contracts;
+  return labels[contract] ?? contract;
 }

@@ -5,7 +5,7 @@ import { industryHeroes } from "@/assets/hero/industries";
 import { serviceHeroes } from "@/assets/hero/services";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionary";
+import { contractLabel, getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { mobileUseCases } from "@/lib/mobile-content";
 import { industries, serviceLines } from "@/lib/navigation";
@@ -319,7 +319,7 @@ export function JobTemplate({ locale, doc }: { locale: Locale; doc: JobDoc }) {
           )}
           {doc.contract && (
             <span>
-              {t.labels.contract} : {doc.contract}
+              {t.labels.contract} : {contractLabel(locale, doc.contract)}
             </span>
           )}
         </div>

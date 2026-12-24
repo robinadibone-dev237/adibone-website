@@ -4,6 +4,7 @@ import { ArrowIcon } from "@/components/Icons";
 import heroImage from "@/assets/hero/careers-code.jpg";
 import { PageHero, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
+import { contractLabel } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import type { Entity } from "@/lib/entity";
 import { sanityFetch } from "@/sanity/client";
@@ -53,7 +54,9 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
                   <li key={j.slug}>
                     <Link className="job-row" href={sectionPath(locale, "careers", j.slug)}>
                       <span className="job-title">{j.title}</span>
-                      <span className="job-meta">{[j.location, j.contract].filter(Boolean).join(" · ")}</span>
+                      <span className="job-meta">
+                        {[j.location, j.contract && contractLabel(locale, j.contract)].filter(Boolean).join(" · ")}
+                      </span>
                       <span className="link-arrow">
                         {s.careers.view} <ArrowIcon size={14} />
                       </span>
