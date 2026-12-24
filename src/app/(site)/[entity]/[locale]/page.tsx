@@ -1,7 +1,7 @@
 import Link from "next/link";
-import careersOffice from "@/assets/hero/careers-office.jpg";
-import contactCall from "@/assets/hero/contact-call.jpg";
-import homeTeam from "@/assets/hero/home-team.jpg";
+import homeCloud from "@/assets/hero/home-cloud.jpg";
+import homeCode from "@/assets/hero/home-code.jpg";
+import homeNetwork from "@/assets/hero/home-network.jpg";
 import { ArrowIcon, UiIcon } from "@/components/Icons";
 import { HeroSlider } from "@/components/interactive/HeroSlider";
 import { CeoSection, TeamSection } from "@/components/pages/People";
@@ -45,17 +45,17 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         labels={x.carousel}
         slides={[
           {
-            image: homeTeam,
+            image: homeNetwork,
             eyebrow: t.home.eyebrow,
             title: home?.heroTitle ?? t.home.title,
             text: home?.heroText ?? t.home.text,
           },
           {
-            image: contactCall,
+            image: homeCloud,
             ...x.slides[0],
           },
           {
-            image: careersOffice,
+            image: homeCode,
             ...x.slides[1],
           },
         ]}

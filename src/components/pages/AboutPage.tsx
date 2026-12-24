@@ -3,7 +3,7 @@ import zohoLogo from "@/assets/partners/zoho.svg";
 import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
 import type { PortableTextBlock } from "@portabletext/react";
 import { RichText } from "@/components/RichText";
-import heroImage from "@/assets/hero/texture-data.jpg";
+import heroImage from "@/assets/hero/about-circuitry.jpg";
 import { ContactBand, PageHero, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { peopleContent } from "@/lib/people-content";
 import { CeoSection, TeamSection } from "./People";

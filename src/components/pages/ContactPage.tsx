@@ -1,6 +1,6 @@
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { OfficeMap } from "@/components/interactive/OfficeMap";
-import heroImage from "@/assets/hero/contact-call.jpg";
+import heroImage from "@/assets/hero/contact-fiber.jpg";
 import { PageHero, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { legalPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";

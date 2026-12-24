@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/Icons";
 import { FilterList, type FilterGroup, type FilterItem } from "@/components/interactive/FilterList";
-import textureImage from "@/assets/hero/texture-data.jpg";
+import expertiseImage from "@/assets/hero/expertise-circuit.jpg";
+import industriesImage from "@/assets/hero/industries-markets.jpg";
 import { ContactBand, PageHero, ServiceGrid, serviceIconFor, storyClient, type StoryCard } from "@/components/templates/shared";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -24,7 +25,7 @@ export async function ExpertiseListing({ locale, entity }: Args) {
     : serviceLines.map((l) => ({ ...l[locale], icon: l.icon }));
   return (
     <>
-      <PageHero eyebrow={t.home.expertiseEyebrow} title={t.nav.expertise} lead={s.listing.expertise} image={textureImage} />
+      <PageHero eyebrow={t.home.expertiseEyebrow} title={t.nav.expertise} lead={s.listing.expertise} image={expertiseImage} />
       <div className="container section">
         <ServiceGrid locale={locale} services={services} />
         <ContactBand locale={locale} />
@@ -46,7 +47,7 @@ export async function IndustriesListing({ locale, entity }: Args) {
   ).map((i) => ({ ...i, summary: i.summary || refSummary(i.slug) }));
   return (
     <>
-      <PageHero eyebrow={t.nav.industries} title={t.nav.industries} lead={s.listing.industries} image={textureImage} />
+      <PageHero eyebrow={t.nav.industries} title={t.nav.industries} lead={s.listing.industries} image={industriesImage} />
       <div className="container section">
         <ul className="industry-list">
           {list.map((i, n) => (
