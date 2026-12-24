@@ -1024,7 +1024,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--blue);
+  background: #0c141d;
   color: #fff;
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
@@ -2557,9 +2557,8 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 }
 
 /* ---------- Photo heroes ----------
-   Photos are shown in black and white under a brand-blue veil, so any picture (and the coloured
-   shapes printed on the old site's images) takes the brand colours and the white text stays readable. */
-/* The photo files are already black and white (src/assets/hero): no CSS filter to recompute on every frame. */
+   Digital imagery shown in its own colours (CEO request, Dec 2026), as on equatorial-os.com: no tint,
+   only a dark shade on the text side (and under the header) so the white text keeps its contrast. */
 .hero-photo {
   object-fit: cover;
   object-position: 60% 40%;
@@ -2572,7 +2571,9 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(100deg, rgba(21, 90, 145, 0.9) 0%, rgba(28, 117, 188, 0.82) 45%, rgba(28, 117, 188, 0.5) 100%);
+  background:
+    linear-gradient(180deg, rgba(6, 12, 20, 0.5) 0, rgba(6, 12, 20, 0) 160px),
+    linear-gradient(90deg, rgba(6, 12, 20, 0.82) 0%, rgba(6, 12, 20, 0.62) 38%, rgba(6, 12, 20, 0.18) 72%, rgba(6, 12, 20, 0) 100%);
 }
 .hero .hero-bands {
   position: absolute;
@@ -2583,8 +2584,9 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 .hero-inner {
   z-index: 2;
 }
+/* Dark under the photo while it loads (it has a blurred placeholder too). */
 .page-hero-photo {
-  background: var(--blue);
+  background: #0c141d;
   color: #fff;
 }
 .page-hero-photo > .container {
@@ -2609,10 +2611,10 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   color: var(--ink);
 }
 @media (max-width: 640px) {
-  /* Narrow screens: the text covers the whole photo, so the veil is even. */
+  /* Narrow screens: the text covers the whole photo, so the shade is even. */
   .hero::after,
   .page-hero-photo::after {
-    background: rgba(21, 90, 145, 0.84);
+    background: rgba(6, 12, 20, 0.66);
   }
   /* Phones: title and buttons only (the paragraph is for larger screens), compact buttons side by side. */
   .hero .hero-text {

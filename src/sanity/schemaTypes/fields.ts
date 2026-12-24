@@ -38,7 +38,7 @@ export const heroImageField = defineField({
   type: "image",
   options: { hotspot: true },
   description:
-    "Photo en fond du titre, affichée en noir et blanc sous un voile bleu. Format paysage, 1920 px de large minimum. Le point clé (bouton crayon sur l'image) choisit la partie gardée à l'écran. Laisser vide pour garder le haut de page par défaut.",
+    "Photo en fond du titre, affichée en couleur avec une ombre côté texte. Choisir une image plutôt sombre, de style numérique. Format paysage, 1920 px de large minimum. Le point clé (bouton crayon sur l'image) choisit la partie gardée à l'écran. Laisser vide pour garder le haut de page par défaut.",
 });
 
 export const seoField = defineField({ name: "seo", title: "SEO", type: "seo" });

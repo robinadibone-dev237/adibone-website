@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { UiIcon } from "@/components/Icons";
+import heroImage from "@/assets/hero/africa-earth.jpg";
 import { ContactBand, PageHero, ServiceGrid, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getPageStrings } from "@/i18n/pages";
@@ -28,7 +29,12 @@ export async function AfricaPage({ locale, entity }: { locale: Locale; entity: E
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={page?.title ?? c.title} lead={page?.intro ?? c.lead} image={heroImageOr(page?.heroImage)} />
+      <PageHero
+        eyebrow={c.eyebrow}
+        title={page?.title ?? c.title}
+        lead={page?.intro ?? c.lead}
+        image={heroImageOr(page?.heroImage, heroImage)}
+      />
 
       <div className="container section africa-overview">
         <div className="prose" data-reveal="left">
