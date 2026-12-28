@@ -2356,6 +2356,54 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   margin-top: 0;
   padding-top: 0;
 }
+.post-dots {
+  display: none;
+}
+/* Phones: client stories (and the home page articles) become a swipe carousel. The next card
+   peeks in on the right, the dots below show which one is in view. */
+@media (max-width: 599px) {
+  .post-grid.is-carousel {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 16px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .post-grid.is-carousel::-webkit-scrollbar {
+    display: none;
+  }
+  .post-grid.is-carousel:has(> :only-child) {
+    grid-auto-columns: 100%;
+  }
+  .is-carousel .post-item {
+    scroll-snap-align: start;
+  }
+  .post-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .post-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--line);
+    transition:
+      width 0.3s var(--ease),
+      background 0.3s var(--ease);
+  }
+  .post-dots .is-active {
+    width: 24px;
+    background: var(--blue);
+  }
+}
 /* Blog: the latest article "à la une", photo beside the text, on wide screens. */
 @media (min-width: 900px) {
   .post-item.is-featured {

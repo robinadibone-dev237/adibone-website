@@ -140,7 +140,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
             link={{ href: sectionPath(locale, "insights"), label: t.cta.allArticles }}
           />
           <div data-reveal>
-            <PostGrid items={home.articles.map((a) => articleCardData(locale, a))} />
+            <PostGrid carousel items={home.articles.map((a) => articleCardData(locale, a))} />
           </div>
         </section>
       ) : null}
