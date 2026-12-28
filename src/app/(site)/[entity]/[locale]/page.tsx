@@ -184,7 +184,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         }}
       />
 
-      {/* Final call to action, full width, brand name as an outlined watermark */}
+      {/* Final call to action, full width, brand name as a faint watermark */}
       <section className="final-cta" aria-labelledby="home-final">
         <span className="final-watermark" aria-hidden="true">
           ADIBONE

@@ -3672,11 +3672,15 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
   font-size: clamp(6rem, 19vw, 16rem);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(251, 176, 64, 0.28);
+  /* Filled, not outlined: an outline also draws the lines where the font's letter parts overlap. */
+  color: rgba(251, 176, 64, 0.1);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
+}
+/* Leave room for the watermark below the text and the button, so it never runs behind them. */
+.final-cta {
+  padding-bottom: calc(clamp(6rem, 19vw, 16rem) * 0.8 + 16px);
 }
 .final-inner {
   position: relative;
@@ -3757,8 +3761,7 @@ body:has(.final-cta) .footer-top .btn {
   font-weight: 800;
   font-size: clamp(4rem, 13vw, 11rem);
   line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.04);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
