@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { UiIcon } from "@/components/Icons";
 import heroImage from "@/assets/hero/africa-earth.jpg";
+import ctaImage from "@/assets/hero/home-network.jpg";
 import { ContactBand, PageHero, ServiceGrid, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getPageStrings } from "@/i18n/pages";
@@ -152,9 +153,7 @@ export async function AfricaPage({ locale, entity }: { locale: Locale; entity: E
         </section>
       </div>
 
-      <div className="container">
-        <ContactBand locale={locale} title={c.ctaTitle} />
-      </div>
+      <ContactBand locale={locale} title={c.ctaTitle} image={ctaImage} />
     </>
   );
 }

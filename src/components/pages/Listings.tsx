@@ -37,8 +37,8 @@ export async function ExpertiseListing({ locale, entity }: Args) {
       <PageHero eyebrow={t.home.expertiseEyebrow} title={t.nav.expertise} lead={s.listing.expertise} image={expertiseImage} />
       <div className="container section">
         <ServiceGrid locale={locale} services={services} />
-        <ContactBand locale={locale} />
       </div>
+      <ContactBand locale={locale} />
     </>
   );
 }
@@ -74,8 +74,8 @@ export async function IndustriesListing({ locale, entity }: Args) {
             </li>
           ))}
         </ul>
-        <ContactBand locale={locale} />
       </div>
+      <ContactBand locale={locale} />
     </>
   );
 }
@@ -115,8 +115,8 @@ export async function StoriesListing({ locale, entity }: Args) {
         ) : (
           <p className="empty-state">{s.listing.emptyStories}</p>
         )}
-        <ContactBand locale={locale} />
       </div>
+      <ContactBand locale={locale} />
     </>
   );
 }

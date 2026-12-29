@@ -144,9 +144,8 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
             ))}
           </ul>
         </section>
-
-        <ContactBand locale={locale} />
       </div>
+      <ContactBand locale={locale} />
     </>
   );
 }

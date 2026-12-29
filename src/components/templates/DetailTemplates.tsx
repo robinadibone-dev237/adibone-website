@@ -113,8 +113,8 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
         <Block title={otherServicesTitle[locale]}>
           <ServiceGrid locale={locale} services={referenceServices(locale, slug)} numbered={false} />
         </Block>
-        <ContactBand locale={locale} service={slug} />
       </div>
+      <ContactBand locale={locale} service={slug} />
     </>
   );
 }
@@ -155,8 +155,8 @@ export function IndustryTemplate({ locale, doc, slug }: { locale: Locale; doc: I
             <StoryCards locale={locale} stories={doc.stories} />
           </Block>
         ) : null}
-        <ContactBand locale={locale} />
       </div>
+      <ContactBand locale={locale} />
     </>
   );
 }
@@ -228,8 +228,8 @@ export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }
             ))}
           </ul>
         ) : null}
-        <ContactBand locale={locale} />
       </div>
+      <ContactBand locale={locale} />
     </>
   );
 }

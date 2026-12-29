@@ -9,8 +9,9 @@
   --line: #d6e2ee;
   --tint: #eef5fb;
   --bg: #ffffff;
-  --radius: 12px;
-  --radius-lg: 20px;
+  /* Square corners everywhere (Robin, Dec 2026). Header widgets, toggles and the WhatsApp button keep their own round shape. */
+  --radius: 0px;
+  --radius-lg: 0px;
   --section-gap: clamp(48px, 8vw, 96px);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --shadow: 0 10px 30px rgba(15, 63, 102, 0.1);
@@ -365,7 +366,7 @@ html[data-scrolled] .logo-img {
   letter-spacing: 0.06em;
   background: var(--blue);
   color: #fff;
-  border-radius: 999px;
+  border-radius: 0;
   padding: 3px 9px;
   margin-left: 6px;
   vertical-align: middle;
@@ -556,7 +557,7 @@ body.no-scroll {
   font-weight: 700;
   background: var(--blue);
   color: #fff;
-  border-radius: 999px;
+  border-radius: 0;
   padding: 2px 6px;
 }
 @keyframes pop {
@@ -1303,21 +1304,6 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   flex: 1;
 }
 
-/* Corner ribbon (brand stripe): always -35deg, solid orange, entering by the right edge and
-   leaving by the bottom edge of a container with overflow hidden, so both ends are cut clean.
-   It covers about 170 x 120 px of the bottom-right corner: content must leave that corner free. */
-.cta-band::after {
-  content: "";
-  position: absolute;
-  right: -110px;
-  bottom: 60px;
-  width: 360px;
-  height: 18px;
-  background: var(--orange);
-  transform: rotate(-35deg);
-  transition: transform 0.45s var(--ease);
-  pointer-events: none;
-}
 /* ---------- Home: France / Africa map (EntityLocator) ----------
    Full width: the map runs to the left edge of the screen, the card's content lines up with the
    page container on the right. Square corners. The land is an SVG mask (public/maps) painted with
@@ -1589,54 +1575,28 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   color: rgba(255, 255, 255, 0.8);
 }
 
-.cta-band {
-  position: relative;
-  overflow: hidden;
-  background: var(--blue);
-  color: #fff;
-  border-radius: var(--radius-lg);
-  padding: clamp(28px, 5vw, 56px);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  align-items: center;
-  justify-content: space-between;
-}
-/* The button stops before the ribbon's corner (wide screens); below that the ribbon is hidden. */
-@media (min-width: 900px) {
-  .cta-band {
-    padding-right: calc(clamp(28px, 5vw, 56px) + 160px);
-  }
-}
-@media (max-width: 899px) {
-  .cta-band::after {
-    display: none;
-  }
-}
-/* Closing call to action: tighter than a full section, and no double gap after one. */
-.section-cta {
-  padding-block: clamp(32px, 5vw, 56px) clamp(48px, 7vw, 80px);
-}
-.section + .section-cta {
-  padding-top: 0;
-}
-.cta-band h2 {
-  color: #fff;
-  margin: 0 0 6px;
-}
-.cta-band p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.9);
-}
-.cta-band > * {
-  position: relative;
-  z-index: 1;
-}
-
 /* ---------- Detail templates ---------- */
+/* Square, no diagonal ribbon (Robin's design G1): a short orange gradient line under the title. */
 .page-hero {
   background: var(--tint);
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.page-hero h1::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  margin-top: 18px;
+  background: linear-gradient(90deg, #fbb040, #f7941d);
+  transform-origin: left;
+  animation: draw-line 0.9s calc(var(--intro, 0s) + 0.35s) cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 /* On the light blue tint, the logo blue is just under the 4.5:1 contrast minimum (4.41): one shade darker. */
 .page-hero .eyebrow,
@@ -1692,7 +1652,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 }
 .tags li {
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 4px 12px;
   font-size: 0.9rem;
 }
@@ -1892,28 +1852,6 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   position: relative;
   z-index: 1;
 }
-/* Same corner ribbon, larger, with a pale blue band running parallel above it.
-   Kept to the bottom-right corner: it never touches the header and stays clear of the text column. */
-.page-hero-band {
-  position: absolute;
-  right: -160px;
-  bottom: 90px;
-  width: 520px;
-  height: 22px;
-  background: var(--orange);
-  transform: rotate(-35deg);
-  animation: stretch-band 0.9s calc(var(--intro, 0s) + 0.2s) cubic-bezier(0.65, 0, 0.25, 1) both;
-  pointer-events: none;
-}
-.page-hero-band::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 46px;
-  height: 56px;
-  background: rgba(28, 117, 188, 0.09);
-}
 
 /* ---------- Forms ---------- */
 .form-card {
@@ -1963,7 +1901,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   color: var(--ink);
   background: var(--surface);
   border: 1.5px solid var(--field-line);
-  border-radius: 10px;
+  border-radius: 0;
   padding: 12px 14px;
   transition:
     border-color 0.15s,
@@ -2062,7 +2000,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 .form-alert {
   margin: 20px 0 0;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--alert-bg);
   color: var(--danger);
   font-weight: 600;
@@ -2224,7 +2162,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   width: 100%;
   height: 220px;
   border: 1px solid var(--line);
-  border-radius: calc(var(--radius) - 4px);
+  border-radius: max(0px, var(--radius) - 4px);
   background: var(--tint);
 }
 .office-map figcaption {
@@ -2241,7 +2179,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   padding: 16px;
   text-align: center;
   border: 1px solid var(--line);
-  border-radius: calc(var(--radius) - 4px);
+  border-radius: max(0px, var(--radius) - 4px);
   background: var(--tint);
   color: var(--blue-strong-text);
 }
@@ -2464,7 +2402,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   height: 48px;
   padding: 0 42px 0 20px;
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--surface);
   cursor: pointer;
   transition:
@@ -2594,7 +2532,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 }
 .post-kicker {
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 0;
   background: color-mix(in srgb, var(--orange) 22%, transparent);
   color: var(--ink);
   font-size: 0.74rem;
@@ -3025,7 +2963,7 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 .anchor-nav a {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 8px 18px;
   font-weight: 600;
   text-decoration: none;
@@ -3337,12 +3275,6 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 }
 .page-hero-photo > .container {
   z-index: 2;
-}
-.page-hero-photo .page-hero-band {
-  z-index: 1;
-}
-.page-hero-photo .page-hero-band::before {
-  background: rgba(255, 255, 255, 0.1);
 }
 .page-hero-photo h1,
 .page-hero-photo .eyebrow {
@@ -4859,23 +4791,6 @@ html[data-intro-done] .split:not(.split-replay) .wi {
     width: 70%;
     height: 20px;
     right: -30%;
-  }
-}
-
-/* Tablets and phones: the text column is full width, so the hero ribbon shrinks to a small
-   corner and the hero gets extra bottom padding to keep it below the last line of text. */
-@media (max-width: 1023px) {
-  .page-hero {
-    padding-bottom: 96px;
-  }
-  .page-hero-band {
-    right: -80px;
-    bottom: 40px;
-    width: 260px;
-    height: 14px;
-  }
-  .page-hero-band::before {
-    display: none;
   }
 }
 
