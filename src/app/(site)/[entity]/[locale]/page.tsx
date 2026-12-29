@@ -30,7 +30,7 @@ type Home = {
 } | null;
 
 // Home page blocks (spec §5), in the editorial order of capgemini.com scaled to Adibone:
-// hero, team, service lines, method, CEO, call to action, France / Africa, client stories, articles, FAQ.
+// hero, service lines, client stories, method, team, CEO, call to action, France / Africa, articles, FAQ.
 // Sanity content wins; the dictionary and spec-based fallbacks fill the page until it is loaded.
 export default async function HomePage({ params }: { params: Promise<{ entity: string; locale: string }> }) {
   const { entity, locale } = await params;
@@ -66,9 +66,6 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         ]}
       />
 
-      {/* Our team (old site's group photo and team text) */}
-      <TeamSection locale={locale} />
-
       {/* Service lines */}
       <section className="section container" aria-labelledby="home-expertise">
         <SectionHead eyebrow={t.home.expertiseEyebrow} title={t.home.expertiseTitle} id="home-expertise" />
@@ -88,22 +85,42 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         </div>
       </div>
 
-      {/* How we work: four steps along a line that draws itself in */}
-      <section className="section container method" aria-labelledby="home-method">
-        <SectionHead eyebrow={x.method.eyebrow} title={x.method.title} id="home-method" />
-        <ol className="method-steps" data-reveal>
-          {x.method.steps.map((step, i) => (
-            <li key={step.title} className="method-step" style={{ "--i": i } as React.CSSProperties}>
-              <span className="method-num" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="method-dot" aria-hidden="true" />
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
+      {/* Client stories, right after the services: proof of what we just promised (only once approved stories exist in Sanity) */}
+      {home?.stories?.length ? (
+        <section className="section container" aria-labelledby="home-stories">
+          <SectionHead
+            eyebrow={t.home.storiesEyebrow}
+            title={t.home.storiesTitle}
+            id="home-stories"
+            link={{ href: sectionPath(locale, "stories"), label: t.cta.allStories }}
+          />
+          <div data-reveal>
+            <StoryCards locale={locale} stories={home.stories} />
+          </div>
+        </section>
+      ) : null}
+
+      {/* How we work: four steps along a line that draws itself in, on the light tint to separate it from the white blocks */}
+      <section className="section-tint" aria-labelledby="home-method">
+        <div className="section container method">
+          <SectionHead eyebrow={x.method.eyebrow} title={x.method.title} id="home-method" />
+          <ol className="method-steps" data-reveal>
+            {x.method.steps.map((step, i) => (
+              <li key={step.title} className="method-step" style={{ "--i": i } as React.CSSProperties}>
+                <span className="method-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="method-dot" aria-hidden="true" />
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
+
+      {/* Our team (old site's group photo and team text) */}
+      <TeamSection locale={locale} />
 
       {/* Who is Eric Pauwawe? */}
       <CeoSection locale={locale} />
@@ -139,21 +156,6 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
           />
         </div>
       </section>
-
-      {/* Client stories (only once approved stories exist in Sanity) */}
-      {home?.stories?.length ? (
-        <section className="section container" aria-labelledby="home-stories">
-          <SectionHead
-            eyebrow={t.home.storiesEyebrow}
-            title={t.home.storiesTitle}
-            id="home-stories"
-            link={{ href: sectionPath(locale, "stories"), label: t.cta.allStories }}
-          />
-          <div data-reveal>
-            <StoryCards locale={locale} stories={home.stories} />
-          </div>
-        </section>
-      ) : null}
 
       {/* Latest articles */}
       {home?.articles?.length ? (
