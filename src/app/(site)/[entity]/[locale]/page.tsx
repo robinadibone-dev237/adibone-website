@@ -7,7 +7,7 @@ import { HeroSlider } from "@/components/interactive/HeroSlider";
 import { CeoSection, TeamSection } from "@/components/pages/People";
 import { JsonLd } from "@/components/StructuredData";
 import { homeExtra } from "@/lib/home-content";
-import { PostGrid } from "@/components/PostCard";
+import { FeaturedPosts } from "@/components/FeaturedPosts";
 import { ServiceGrid, StoryCards, articleCardData, serviceIconFor, type ArticleCard, type StoryCard } from "@/components/templates/shared";
 import { isLocale, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -140,7 +140,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
             link={{ href: sectionPath(locale, "insights"), label: t.cta.allArticles }}
           />
           <div data-reveal>
-            <PostGrid carousel items={home.articles.map((a) => articleCardData(locale, a))} />
+            <FeaturedPosts items={home.articles.map((a) => articleCardData(locale, a))} featuredLabel={x.featured} />
           </div>
         </section>
       ) : null}

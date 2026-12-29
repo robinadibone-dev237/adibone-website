@@ -2432,6 +2432,156 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   }
 }
 
+/* Home page latest articles (FeaturedPosts): the newest one large, the next ones as a numbered
+   list with a small photo. Square corners; the numbers carry the orange gradient. */
+.feat {
+  display: grid;
+  gap: 28px;
+}
+@media (min-width: 900px) {
+  .feat {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .feat.is-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.feat-main,
+.feat-row {
+  color: inherit;
+  text-decoration: none;
+}
+.feat-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.feat-main:focus-visible,
+.feat-row:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 6px;
+}
+.feat-media,
+.feat-thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--tint);
+}
+.feat-media {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 6px;
+}
+.feat-media img,
+.feat-thumb img {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.feat-main:hover .feat-media img,
+.feat-main:focus-visible .feat-media img,
+.feat-row:hover .feat-thumb img,
+.feat-row:focus-visible .feat-thumb img {
+  transform: scale(1.06);
+}
+.feat-tag {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  padding: 6px 12px;
+  background: var(--orange);
+  color: #1f2933;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.feat-label {
+  color: var(--blue-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.feat-title,
+.feat-row-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  transition: color 0.3s var(--ease);
+}
+.feat-title {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  line-height: 1.15;
+}
+.feat-main:hover .feat-title,
+.feat-main:focus-visible .feat-title,
+.feat-row:hover .feat-row-title,
+.feat-row:focus-visible .feat-row-title {
+  color: var(--blue-text);
+}
+.feat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.feat-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 120px;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.3s var(--ease);
+}
+.feat-row:hover,
+.feat-row:focus-visible {
+  padding-left: 10px;
+}
+.feat-num {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(180deg, var(--orange), #f7941d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.feat-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.feat-row-title {
+  font-size: 1.08rem;
+  line-height: 1.25;
+}
+.feat-thumb {
+  height: 84px;
+}
+@media (max-width: 599px) {
+  .feat-row {
+    grid-template-columns: 40px minmax(0, 1fr) 84px;
+    gap: 14px;
+    padding: 16px 0;
+  }
+  .feat-num {
+    font-size: 2rem;
+  }
+  .feat-thumb {
+    height: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feat-row,
+  .feat-media img,
+  .feat-thumb img {
+    transition: none;
+  }
+}
+
 /* ---------- Industries ---------- */
 .industry-list {
   list-style: none;

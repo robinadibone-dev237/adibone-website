@@ -22,7 +22,7 @@ export const homeQuery = groq`*[_type == "homePage" && ${forSite}][0]{
   heroTitle, heroText, keyFigures,
   "services": *[_type == "service" && ${forSite}] | order(order asc){ ${linkCard} },
   "stories": *[_type == "story" && ${forSite}] | order(_createdAt desc)[0...3]{ ${storyCard} },
-  "articles": *[_type == "article" && ${forSite}] | order(publishedAt desc)[0...3]{ ${articleCard} }
+  "articles": *[_type == "article" && ${forSite}] | order(publishedAt desc)[0...4]{ ${articleCard} }
 }`;
 
 export const listQuery = groq`*[_type == $type && ${forSite}] | order(coalesce(order, 999) asc, _createdAt desc){

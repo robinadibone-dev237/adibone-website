@@ -26,6 +26,8 @@ type HomeExtra = {
   // Hero slides 2 and 3, adapted from the old site's slider (slide 1 is the main positioning, from the dictionary/Sanity).
   slides: { eyebrow: string; title: string; text: string; cta: string }[];
   carousel: { label: string; prev: string; next: string; pause: string };
+  // Tag on the newest article of the "latest articles" block.
+  featured: string;
 };
 
 export const homeExtra: Record<Locale, HomeExtra> = {
@@ -105,6 +107,7 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       },
     ],
     carousel: { label: "À la une", prev: "Diapositive précédente", next: "Diapositive suivante", pause: "Mettre en pause" },
+    featured: "À la une",
     marquee: [
       "IA et conformité",
       "AI Act",
@@ -196,6 +199,7 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       },
     ],
     carousel: { label: "Highlights", prev: "Previous slide", next: "Next slide", pause: "Pause" },
+    featured: "Featured",
     marquee: [
       "AI and compliance",
       "AI Act",
@@ -287,6 +291,7 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       },
     ],
     carousel: { label: "Destacados", prev: "Diapositiva anterior", next: "Diapositiva siguiente", pause: "Pausar" },
+    featured: "Destacado",
     marquee: [
       "IA y cumplimiento",
       "AI Act",
