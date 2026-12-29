@@ -24,7 +24,12 @@ const categoryPhoto: Record<string, ServiceIcon> = {
   "company-news": "cloud",
 };
 export function articlePhoto(image: SanityCardImage, category?: string) {
-  return photo(image, serviceHeroes[categoryPhoto[category ?? ""] ?? "cloud"]);
+  return photo(image, articleCategoryPhoto(category));
+}
+
+// The same built-in photo, used at the top of the article page when Sanity has none.
+export function articleCategoryPhoto(category?: string): StaticImageData {
+  return serviceHeroes[categoryPhoto[category ?? ""] ?? "cloud"];
 }
 
 // Client story: without its own photo, it takes the photo of its first expertise.

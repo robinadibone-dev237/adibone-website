@@ -7,6 +7,8 @@ import { serviceHeroes } from "@/assets/hero/services";
 import { industryHeroes } from "@/assets/hero/industries";
 import expertiseImage from "@/assets/hero/expertise-circuit.jpg";
 import industriesImage from "@/assets/hero/industries-markets.jpg";
+import insightsImage from "@/assets/hero/insights-blog.jpg";
+import storiesImage from "@/assets/hero/stories-meeting.jpg";
 import {
   ContactBand,
   PageHero,
@@ -132,7 +134,7 @@ export async function StoriesListing({ locale, entity }: Args) {
 
   return (
     <>
-      <PageHero eyebrow={t.nav.insights} title={t.nav.stories} lead={s.listing.stories} />
+      <PageHero eyebrow={t.nav.insights} title={t.nav.stories} lead={s.listing.stories} image={storiesImage} />
       <div className="container section">
         {items.length ? (
           <FilterList items={items} groups={groups} strings={s.filters} variant="story" />
@@ -168,7 +170,7 @@ export async function InsightsListing({ locale, entity }: Args) {
 
   return (
     <>
-      <PageHero eyebrow={t.nav.insights} title={t.menu.blog} lead={s.listing.insights}>
+      <PageHero eyebrow={t.nav.insights} title={t.menu.blog} lead={s.listing.insights} image={insightsImage}>
         <p>
           <Link className="link-arrow" href={sectionPath(locale, "stories")}>
             {t.nav.stories} <ArrowIcon size={14} />

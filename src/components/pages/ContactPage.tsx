@@ -13,27 +13,17 @@ import { pageQuery } from "@/sanity/queries";
 
 type Page = { title?: string; intro?: string; heroImage?: SanityHeroImage } | null;
 
-// Contact and quote request (spec §5). The visitor's own entity is shown first.
+// Contact and quote request (spec §5), with the details of the site's entity.
 export async function ContactPage({ locale, entity }: { locale: Locale; entity: Entity }) {
   const t = getDictionary(locale);
   const s = getPageStrings(locale);
-  const [page, france, africa] = await Promise.all([
+  const [page, current] = await Promise.all([
     sanityFetch<Page>(pageQuery, { key: "contact", locale, entity }, null),
-    getEntityInfo("france"),
-    getEntityInfo("africa"),
+    getEntityInfo(entity),
   ]);
-  const current = entity === "africa" ? africa : france;
   const countryLabel = (e: Entity) => (e === "africa" ? t.home.africaWhere : t.entity.france);
-  const offices: [Entity, EntityInfo][] =
-    entity === "africa"
-      ? [
-          ["africa", africa],
-          ["france", france],
-        ]
-      : [
-          ["france", france],
-          ["africa", africa],
-        ];
+  // Only the details of the site's own entity: France on the France site, Africa on the Africa site (Robin, 2026-12-29).
+  const offices: [Entity, EntityInfo][] = [[entity, current]];
 
   return (
     <>
