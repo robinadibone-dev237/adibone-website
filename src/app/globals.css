@@ -5587,19 +5587,6 @@ html[data-intro-done] .split:not(.split-replay) .wi {
   }
 }
 
-/* Staging demo mode notice under the form success message (FORMS_DEMO=1). */
-.demo-note {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--note-bg);
-  border: 1px solid var(--orange);
-  color: var(--ink);
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
 /* ---------- Draft preview bar (DraftBar, editors only) ---------- */
 .draft-bar {
   position: fixed;
