@@ -1642,6 +1642,120 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   font-size: 1.6rem;
   color: var(--blue-text);
 }
+/* Expertise page (design D1): content + a column with the "On this page" links and a quote card,
+   which stays in view on wide screens. */
+.detail-layout {
+  display: grid;
+  gap: 0 64px;
+  padding-top: 24px;
+}
+@media (min-width: 1000px) {
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+  }
+  .detail-aside {
+    position: sticky;
+    top: 112px;
+    padding-top: 40px;
+  }
+}
+.detail-main {
+  min-width: 0;
+}
+.detail-main .block {
+  scroll-margin-top: 96px;
+}
+.detail-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.toc-label {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-strong-text);
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc a {
+  display: block;
+  padding: 10px 0 10px 16px;
+  border-left: 3px solid var(--line);
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    color 0.25s,
+    border-color 0.25s,
+    padding 0.25s var(--ease);
+}
+.toc a:hover,
+.toc a[aria-current] {
+  color: var(--blue-strong-text);
+  border-color: #f7941d;
+}
+.toc a[aria-current] {
+  padding-left: 22px;
+}
+.ask-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: var(--blue);
+  color: #fff;
+}
+.ask-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+/* Narrow screens: no side column (the closing banner right below already asks for a quote). */
+@media (max-width: 999px) {
+  .detail-aside {
+    display: none;
+  }
+}
+/* Offer bullets as orange check boxes, on two columns when there is room. */
+.block-checks ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px 32px;
+}
+@media (min-width: 700px) {
+  .block-checks ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.block-checks li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.block-checks li::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #fbb040, #f7941d);
+}
 .tags {
   list-style: none;
   display: flex;

@@ -90,9 +90,9 @@ export function PageHero({
   );
 }
 
-export function Block({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
+export function Block({ title, id, className, children }: { title: string; id?: string; className?: string; children: React.ReactNode }) {
   return (
-    <section className="block" id={id}>
+    <section className={className ? `block ${className}` : "block"} id={id}>
       <h2>{title}</h2>
       {children}
     </section>

@@ -10,6 +10,8 @@ import { getPageStrings } from "@/i18n/pages";
 import { mobileUseCases } from "@/lib/mobile-content";
 import { industries, serviceLines } from "@/lib/navigation";
 import { urlFor } from "@/sanity/image";
+import { ArrowIcon } from "../Icons";
+import { TocNav } from "../interactive/TocNav";
 import { RichText } from "../RichText";
 import {
   Block,
@@ -56,8 +58,29 @@ const serviceHero = (locale: Locale, slug: string) => {
   return icon ? serviceHeroes[icon] : undefined;
 };
 
+const detailStrings: Record<Locale, { onThisPage: string; askTitle: string }> = {
+  fr: { onThisPage: "Sur cette page", askTitle: "Un projet en tête ?" },
+  en: { onThisPage: "On this page", askTitle: "Have a project in mind?" },
+  es: { onThisPage: "En esta página", askTitle: "¿Tiene un proyecto en mente?" },
+};
+
+// Expertise page (Robin's design D1): the content on the left, and on wide screens a column that
+// stays in view with the "On this page" links and a short quote card. The other expertise lines
+// follow in full width.
 export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: ServiceDoc; slug: string }) {
   const t = getDictionary(locale);
+  const d = detailStrings[locale];
+  const quoteHref = `${sectionPath(locale, "contact")}?service=${encodeURIComponent(slug)}`;
+  const mobile = isCustomDevelopment(locale, slug) ? mobileUseCases[locale] : null;
+  const sections = [
+    doc.challenges && { id: "enjeux", title: t.labels.challenges },
+    doc.offer && { id: "offre", title: t.labels.offer },
+    mobile && { id: "mobile", title: mobile.title },
+    doc.method && { id: "methode", title: t.labels.method },
+    doc.technologies?.length && { id: "technologies", title: t.labels.technologies },
+    doc.stories?.length && { id: "references", title: t.labels.relatedStories },
+  ].filter((s): s is { id: string; title: string } => !!s);
+
   return (
     <>
       <PageHero
@@ -67,48 +90,61 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
         image={heroImageOr(doc.heroImage, serviceHero(locale, slug))}
       />
       <div className="container">
-        {doc.challenges && (
-          <Block title={t.labels.challenges}>
-            <RichText value={doc.challenges} />
-          </Block>
-        )}
-        {doc.offer && (
-          <Block title={t.labels.offer}>
-            <RichText value={doc.offer} />
-          </Block>
-        )}
-        {isCustomDevelopment(locale, slug) && (
-          <Block title={mobileUseCases[locale].title}>
-            <p className="use-cases-intro">{mobileUseCases[locale].intro}</p>
-            <ul className="grid use-cases">
-              {mobileUseCases[locale].items.map((item, i) => (
-                <li key={item.title} className="card card-static" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                  <h3>{item.title}</h3>
-                  <p className="muted">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          </Block>
-        )}
-        {doc.method && (
-          <Block title={t.labels.method}>
-            <RichText value={doc.method} />
-          </Block>
-        )}
-        {doc.technologies?.length ? (
-          <Block title={t.labels.technologies}>
-            <ul className="tags">
-              {doc.technologies.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
-          </Block>
-        ) : null}
-        {doc.stories?.length ? (
-          <Block title={t.labels.relatedStories}>
-            <StoryCards locale={locale} stories={doc.stories} />
-          </Block>
-        ) : null}
+        <div className={sections.length ? "detail-layout" : "detail-layout is-empty"}>
+          <div className="detail-main">
+            {doc.challenges && (
+              <Block id="enjeux" title={t.labels.challenges}>
+                <RichText value={doc.challenges} />
+              </Block>
+            )}
+            {doc.offer && (
+              <Block id="offre" title={t.labels.offer} className="block-checks">
+                <RichText value={doc.offer} />
+              </Block>
+            )}
+            {mobile && (
+              <Block id="mobile" title={mobile.title}>
+                <p className="use-cases-intro">{mobile.intro}</p>
+                <ul className="grid use-cases">
+                  {mobile.items.map((item, i) => (
+                    <li key={item.title} className="card card-static" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                      <h3>{item.title}</h3>
+                      <p className="muted">{item.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </Block>
+            )}
+            {doc.method && (
+              <Block id="methode" title={t.labels.method}>
+                <RichText value={doc.method} />
+              </Block>
+            )}
+            {doc.technologies?.length ? (
+              <Block id="technologies" title={t.labels.technologies}>
+                <ul className="tags">
+                  {doc.technologies.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </Block>
+            ) : null}
+            {doc.stories?.length ? (
+              <Block id="references" title={t.labels.relatedStories}>
+                <StoryCards locale={locale} stories={doc.stories} />
+              </Block>
+            ) : null}
+          </div>
+          <aside className="detail-aside">
+            {sections.length > 1 && <TocNav label={d.onThisPage} items={sections} />}
+            <div className="ask-card">
+              <p className="ask-title">{d.askTitle}</p>
+              <Link className="btn btn-accent" href={quoteHref}>
+                {t.cta.quote} <ArrowIcon />
+              </Link>
+            </div>
+          </aside>
+        </div>
         {/* Always a way forward, even before the detailed content is written in Sanity. */}
         <Block title={otherServicesTitle[locale]}>
           <ServiceGrid locale={locale} services={referenceServices(locale, slug)} numbered={false} />
