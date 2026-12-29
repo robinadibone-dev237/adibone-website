@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/Icons";
 import { FilterList, type FilterGroup, type FilterItem } from "@/components/interactive/FilterList";
+import { ServiceList } from "@/components/interactive/ServiceList";
+import { serviceHeroes } from "@/assets/hero/services";
 import expertiseImage from "@/assets/hero/expertise-circuit.jpg";
 import industriesImage from "@/assets/hero/industries-markets.jpg";
 import {
   ContactBand,
   PageHero,
-  ServiceGrid,
   articleCardData,
   serviceIconFor,
   storyCardData,
@@ -36,7 +37,15 @@ export async function ExpertiseListing({ locale, entity }: Args) {
     <>
       <PageHero eyebrow={t.home.expertiseEyebrow} title={t.nav.expertise} lead={s.listing.expertise} image={expertiseImage} />
       <div className="container section">
-        <ServiceGrid locale={locale} services={services} />
+        <ServiceList
+          items={services.map((x) => ({
+            title: x.title,
+            slug: x.slug,
+            summary: x.summary,
+            href: sectionPath(locale, "expertise", x.slug),
+            photo: serviceHeroes[x.icon],
+          }))}
+        />
       </div>
       <ContactBand locale={locale} />
     </>
