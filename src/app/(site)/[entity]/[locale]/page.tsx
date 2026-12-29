@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import ctaEarth from "@/assets/hero/africa-earth.jpg";
 import homeCloud from "@/assets/hero/home-cloud.jpg";
 import homeCode from "@/assets/hero/home-code.jpg";
 import homeNetwork from "@/assets/hero/home-network.jpg";
@@ -26,7 +28,7 @@ type Home = {
 } | null;
 
 // Home page blocks (spec §5), in the editorial order of capgemini.com scaled to Adibone:
-// hero, service lines, France / Africa, client stories, key figures, articles, final call to action.
+// hero, team, service lines, method, CEO, call to action, France / Africa, client stories, articles, FAQ.
 // Sanity content wins; the dictionary and spec-based fallbacks fill the page until it is loaded.
 export default async function HomePage({ params }: { params: Promise<{ entity: string; locale: string }> }) {
   const { entity, locale } = await params;
@@ -103,6 +105,24 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
 
       {/* Who is Eric Pauwawe? */}
       <CeoSection locale={locale} />
+
+      {/* Call to action, full width, over a photo of the Earth that moves slower than the page */}
+      <section className="final-cta" aria-labelledby="home-final">
+        <span className="final-media" aria-hidden="true">
+          <Image className="final-photo" src={ctaEarth} alt="" fill placeholder="blur" sizes="100vw" />
+        </span>
+        <div className="container final-inner" data-reveal="zoom">
+          <div>
+            <h2 id="home-final">
+              {x.final.title} <span>{x.final.highlight}</span>
+            </h2>
+            <p>{x.final.text}</p>
+          </div>
+          <Link className="btn btn-accent" href={sectionPath(locale, "contact")}>
+            {t.cta.quote} <ArrowIcon />
+          </Link>
+        </div>
+      </section>
 
       {/* France / Africa */}
       <section className="section-tint" aria-labelledby="home-group">
@@ -183,24 +203,6 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
           })),
         }}
       />
-
-      {/* Final call to action, full width, brand name as a faint watermark */}
-      <section className="final-cta" aria-labelledby="home-final">
-        <span className="final-watermark" aria-hidden="true">
-          ADIBONE
-        </span>
-        <div className="container final-inner" data-reveal="zoom">
-          <div>
-            <h2 id="home-final">
-              {x.final.title} <span>{x.final.highlight}</span>
-            </h2>
-            <p>{x.final.text}</p>
-          </div>
-          <Link className="btn btn-accent" href={sectionPath(locale, "contact")}>
-            {t.cta.quote} <ArrowIcon />
-          </Link>
-        </div>
-      </section>
     </>
   );
 }
