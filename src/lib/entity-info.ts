@@ -36,11 +36,12 @@ export const entityFallbacks: Record<Entity, EntityInfo> = {
   },
   africa: {
     legalName: "Adibone Technology Services Africa",
-    // Given by Robin on 2026-12-29 (Google Maps plus code 3QH8+X2P), same values as in Sanity.
-    addressLines: ["Logpom, Makepe", "Douala"],
+    // Robin, 2026-12-29: the office is in Bonamoussadi, Douala. Same values as in Sanity.
+    addressLines: ["Bonamoussadi", "Douala"],
     country: "Cameroun",
     phones: ["+237 6 96 83 08 89", "+237 6 96 81 77 65"],
-    geo: { lat: 4.07996, lng: 9.76508 },
+    // Bonamoussadi (OpenStreetMap). Can be refined in Sanity (Entity settings > location).
+    geo: { lat: 4.09435, lng: 9.73937 },
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_AFRICA || undefined,
     currency: "XAF",
     paymentMethods: ["Orange Money"],
