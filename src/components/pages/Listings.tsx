@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/Icons";
 import { FilterList, type FilterGroup, type FilterItem } from "@/components/interactive/FilterList";
 import { ServiceList } from "@/components/interactive/ServiceList";
 import { serviceHeroes } from "@/assets/hero/services";
+import { industryHeroes } from "@/assets/hero/industries";
 import expertiseImage from "@/assets/hero/expertise-circuit.jpg";
 import industriesImage from "@/assets/hero/industries-markets.jpg";
 import {
@@ -58,6 +60,11 @@ export async function IndustriesListing({ locale, entity }: Args) {
   const s = getPageStrings(locale);
   const items = await sanityFetch<Card[]>(listQuery, { type: "industry", locale, entity }, []);
   const refSummary = (slug: string) => industryLines.find((i) => i[locale].slug === slug)?.[locale].summary;
+  // The built-in photo of the sector (same as its page top), by its place in the menu reference.
+  const industryPhoto = (slug: string, n: number) => {
+    const k = industryLines.findIndex((i) => i[locale].slug === slug);
+    return industryHeroes[k >= 0 ? k : n % industryHeroes.length];
+  };
   const list = (
     items.length
       ? items
@@ -67,18 +74,26 @@ export async function IndustriesListing({ locale, entity }: Args) {
     <>
       <PageHero eyebrow={t.nav.industries} title={t.nav.industries} lead={s.listing.industries} image={industriesImage} />
       <div className="container section">
-        <ul className="industry-list">
+        {/* Reveal on the whole row: on a column it would delay the widening on hover. */}
+        <ul className="industry-cols" data-reveal>
           {list.map((i, n) => (
-            <li key={i.slug} data-reveal style={{ "--i": n } as React.CSSProperties}>
-              <Link className="industry-row" href={sectionPath(locale, "industries", i.slug)}>
-                <span className="industry-num" aria-hidden="true">
-                  {String(n + 1).padStart(2, "0")}
+            <li key={i.slug} className="industry-col">
+              <Link className="industry-card" href={sectionPath(locale, "industries", i.slug)}>
+                <Image
+                  className="industry-photo"
+                  src={industryPhoto(i.slug, n)}
+                  alt=""
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 900px) 50vw, 100vw"
+                />
+                <span className="industry-body">
+                  <span className="industry-num" aria-hidden="true">
+                    {String(n + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="industry-title">{i.title}</h2>
+                  {i.summary && <span className="industry-summary">{i.summary}</span>}
                 </span>
-                <span className="industry-text">
-                  <span className="industry-title">{i.title}</span>
-                  {i.summary && <span className="muted">{i.summary}</span>}
-                </span>
-                <ArrowIcon size={22} />
               </Link>
             </li>
           ))}
