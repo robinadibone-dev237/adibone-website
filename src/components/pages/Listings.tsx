@@ -137,7 +137,7 @@ export async function StoriesListing({ locale, entity }: Args) {
       <PageHero eyebrow={t.nav.insights} title={t.nav.stories} lead={s.listing.stories} image={storiesImage} />
       <div className="container section">
         {items.length ? (
-          <FilterList items={items} groups={groups} strings={s.filters} variant="story" />
+          <FilterList items={items} groups={groups} strings={s.filters} variant="story" tiles />
         ) : (
           <p className="empty-state">{s.listing.emptyStories}</p>
         )}
@@ -179,7 +179,7 @@ export async function InsightsListing({ locale, entity }: Args) {
       </PageHero>
       <div className="container section">
         {items.length ? (
-          <FilterList items={items} groups={groups} strings={s.filters} featureFirst />
+          <FilterList items={items} groups={groups} strings={s.filters} featureFirst tiles />
         ) : (
           <p className="empty-state">{s.listing.emptyInsights}</p>
         )}

@@ -68,6 +68,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 88px;
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;
@@ -2861,6 +2862,88 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
     font-size: 1.05rem;
   }
 }
+/* Listing pages (blog, client stories): photo tiles, text on the photo under a dark shade, an
+   orange line that grows along the bottom on hover. The blog's latest article spans the row. */
+.post-grid.is-tiles {
+  gap: 16px;
+}
+.is-tiles .post-card {
+  position: relative;
+  display: block;
+  min-height: 380px;
+  overflow: hidden;
+  background: #0d1b2a;
+  color: #fff;
+}
+.is-tiles .post-media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+.is-tiles .post-media::after,
+.is-stories.is-tiles .post-media::after {
+  top: 0;
+  height: auto;
+  opacity: 1;
+  transform: none;
+  background: linear-gradient(180deg, rgba(8, 20, 35, 0.05) 25%, rgba(8, 20, 35, 0.9) 80%);
+}
+.is-tiles .post-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #fbb040, #f7941d);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.is-tiles .post-card:hover::after,
+.is-tiles .post-card:focus-visible::after {
+  transform: none;
+}
+.post-grid.is-tiles .post-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px;
+  gap: 8px;
+}
+.is-tiles .post-title,
+.is-tiles .post-card:hover .post-title,
+.is-tiles .post-card:focus-visible .post-title {
+  color: #fff;
+}
+.is-tiles .post-text,
+.is-tiles .post-meta {
+  color: rgba(255, 255, 255, 0.85);
+}
+.is-tiles .post-kicker {
+  background: linear-gradient(90deg, #fbb040, #f7941d);
+  color: #1f2933;
+}
+.is-stories.is-tiles .post-kicker {
+  padding: 0;
+  background: none;
+  color: #ffd58a;
+}
+/* Only the featured tile keeps the excerpt; the others show kicker, title and date. */
+.is-tiles .post-item:not(.is-featured) .post-text {
+  display: none;
+}
+@media (min-width: 900px) {
+  .post-grid.is-tiles .is-featured .post-card {
+    display: block;
+    min-height: 460px;
+  }
+  .post-grid.is-tiles .is-featured .post-body {
+    max-width: 720px;
+    padding: 40px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .post-item {
     animation: none;
@@ -3138,21 +3221,40 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 }
 
 /* ---------- Careers ---------- */
-.job-list {
+/* Offers of each entity as square cards: title, place and contract chips, link. An orange line
+   grows along the top on hover. Then the spontaneous application on a tinted band. */
+.job-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+}
+.job-group-head h2 {
+  margin: 0;
+}
+.job-count {
+  font-weight: 700;
+  color: var(--muted);
+}
+.job-cards {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
 }
-.job-row {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 8px 24px;
-  align-items: center;
-  padding: 20px 24px;
+.job-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 28px 24px 24px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--surface);
   color: var(--ink);
   text-decoration: none;
   transition:
@@ -3160,40 +3262,176 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
     box-shadow 0.25s,
     transform 0.25s var(--ease);
 }
-.job-row:hover {
+.job-card::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -1px;
+  height: 4px;
+  background: linear-gradient(90deg, #fbb040, #f7941d);
+  transform: scaleX(0.18);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.job-card:hover {
   border-color: var(--blue-text);
   box-shadow: var(--shadow);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+.job-card:hover::before,
+.job-card:focus-visible::before {
+  transform: none;
 }
 .job-title {
-  font-weight: 700;
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
 }
-.job-meta {
+.job-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+  align-content: flex-start;
+}
+.job-chips span {
+  padding: 4px 10px;
+  background: var(--tint);
+  color: var(--blue-strong-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.apply-layout {
+  display: grid;
+  gap: 32px 64px;
+  align-items: start;
+}
+@media (min-width: 1000px) {
+  .apply-layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  .apply-intro {
+    position: sticky;
+    top: 112px;
+  }
+}
+.apply-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+.apply-heading::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin-top: 16px;
+  background: linear-gradient(90deg, #fbb040, #f7941d);
+}
+.apply-intro .lead {
   color: var(--muted);
 }
-@media (max-width: 640px) {
-  .job-row {
-    grid-template-columns: 1fr;
-  }
+.apply-band .form-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .job-layout {
   display: grid;
-  gap: 40px;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  gap: 40px 64px;
   align-items: start;
 }
-.job-layout .form-card {
-  position: sticky;
-  top: 96px;
+@media (min-width: 1000px) {
+  .job-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .job-sheet {
+    position: sticky;
+    top: 112px;
+  }
+}
+.job-sheet .btn {
+  align-self: flex-start;
+}
+/* Article: reading column + a column that stays in view (sections, author, share). */
+.article-layout {
+  display: grid;
+  gap: 40px 64px;
+  align-items: start;
+}
+@media (min-width: 1000px) {
+  .article-layout {
+    grid-template-columns: minmax(0, 760px) 280px;
+    justify-content: space-between;
+  }
+  .article-aside {
+    position: sticky;
+    top: 112px;
+  }
+}
+.article-body {
+  min-width: 0;
+  font-size: 1.08rem;
+}
+.article-body img {
+  width: 100%;
+  height: auto;
+}
+.article-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.author-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px;
+  background: var(--tint);
+}
+.author-card img {
+  object-fit: cover;
+}
+.author-card p {
+  margin: 0;
+}
+.author-name {
+  font-weight: 700;
 }
 @media (max-width: 999px) {
-  .job-layout {
-    grid-template-columns: 1fr;
+  .article-aside .toc {
+    display: none;
   }
-  .job-layout .form-card {
-    position: static;
-  }
+}
+/* Job description and article body: section titles with a short orange line above them. */
+.job-description h2,
+.article-body h2 {
+  position: relative;
+  padding-top: 18px;
+  color: var(--blue-text);
+}
+.job-description h2::before,
+.article-body h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #fbb040, #f7941d);
+}
+.job-description ul li::marker,
+.article-body ul li::marker {
+  color: #f7941d;
 }
 
 /* ---------- About ---------- */

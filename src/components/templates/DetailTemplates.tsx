@@ -14,7 +14,7 @@ import { industries, serviceLines } from "@/lib/navigation";
 import { urlFor } from "@/sanity/image";
 import { ArrowIcon } from "../Icons";
 import { TocNav } from "../interactive/TocNav";
-import { RichText } from "../RichText";
+import { RichText, richTextHeadings } from "../RichText";
 import {
   Block,
   ContactBand,
@@ -369,6 +369,7 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
   // Top photo: the Sanity top photo, else the article's main image (then not repeated below), else the category photo.
   const mainInHero = !doc.heroImage?.asset && !!doc.mainImage?.asset;
   const heroPhoto = doc.heroImage?.asset ? doc.heroImage : mainInHero ? doc.mainImage : articleCategoryPhoto(doc.category);
+  const headings = richTextHeadings(doc.body);
 
   return (
     <>
@@ -386,30 +387,49 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
           </span>
         </div>
       </PageHero>
-      <article className="container section">
-        {doc.mainImage?.asset && !mainInHero && (
-          <Image
-            src={urlFor(doc.mainImage).width(1600).url()}
-            alt={doc.mainImage.alt ?? ""}
-            width={1600}
-            height={900}
-            priority
-            sizes="(max-width: 1200px) 100vw, 1200px"
-            style={{ borderRadius: "var(--radius-lg)", marginBottom: 32 }}
-          />
-        )}
-        <RichText value={doc.body} />
-        <p>
+      {/* Reading column on the left; on wide screens a column that stays in view with the article's
+          sections, the author and the LinkedIn share button. */}
+      <div className="container section article-layout">
+        <article className="article-body">
+          {doc.mainImage?.asset && !mainInHero && (
+            <Image
+              src={urlFor(doc.mainImage).width(1600).url()}
+              alt={doc.mainImage.alt ?? ""}
+              width={1600}
+              height={900}
+              priority
+              sizes="(max-width: 1000px) 100vw, 760px"
+              style={{ marginBottom: 32 }}
+            />
+          )}
+          <RichText value={doc.body} />
+        </article>
+        <aside className="article-aside">
+          {headings.length > 1 && <TocNav label={detailStrings[locale].onThisPage} items={headings} />}
+          {doc.author && (
+            <div className="author-card">
+              {doc.author.photo?.asset && (
+                <Image src={urlFor(doc.author.photo).width(112).height(112).url()} alt="" width={56} height={56} />
+              )}
+              <div>
+                <p className="author-name">{doc.author.name}</p>
+                {doc.author.role && <p className="muted">{doc.author.role}</p>}
+              </div>
+            </div>
+          )}
           <a className="btn btn-secondary" href={share} target="_blank" rel="noopener noreferrer">
             {t.labels.share}
           </a>
-        </p>
-        {doc.related?.length ? (
+        </aside>
+      </div>
+      {doc.related?.length ? (
+        <div className="container">
           <Block title={t.labels.relatedArticles}>
             <LinkCards locale={locale} section="insights" items={doc.related} />
           </Block>
-        ) : null}
-      </article>
+        </div>
+      ) : null}
+      <ContactBand locale={locale} />
     </>
   );
 }
@@ -444,20 +464,60 @@ export function JobTemplate({ locale, doc }: { locale: Locale; doc: JobDoc }) {
           </p>
         )}
       </PageHero>
+      {/* Description on the left, a job sheet that stays in view on the right, the form below. */}
       <div className="container section job-layout">
-        <div className="prose">
+        <div className="prose job-description">
           <RichText value={doc.description} />
         </div>
-        {open ? (
-          <div id="apply" className="form-card">
-            <ApplicationForm strings={s.form} job={doc.title} privacyHref={legalPath(locale, "privacy")} title={s.form.applyTitle} />
-          </div>
-        ) : (
-          <p className="empty-state">
-            {t.labels.closed} <Link href={sectionPath(locale, "careers")}>{t.nav.careers}</Link>
-          </p>
-        )}
+        <aside className="story-sheet job-sheet" data-reveal="right">
+          <p className="toc-label">{jobStrings[locale].sheet}</p>
+          <dl>
+            {doc.location && (
+              <div>
+                <dt>{t.labels.location}</dt>
+                <dd>{doc.location}</dd>
+              </div>
+            )}
+            {doc.contract && (
+              <div>
+                <dt>{t.labels.contract}</dt>
+                <dd>{contractLabel(locale, doc.contract)}</dd>
+              </div>
+            )}
+          </dl>
+          {open ? (
+            <a className="btn btn-accent" href="#apply">
+              {t.cta.apply} <ArrowIcon />
+            </a>
+          ) : (
+            <p className="empty-state">
+              {t.labels.closed} <Link href={sectionPath(locale, "careers")}>{t.nav.careers}</Link>
+            </p>
+          )}
+        </aside>
       </div>
+      {open && (
+        <section id="apply" className="section section-tint apply-band">
+          <div className="container apply-layout">
+            <div className="apply-intro" data-reveal="left">
+              <p className="eyebrow">{t.nav.careers}</p>
+              <p className="apply-heading" aria-hidden="true">
+                {s.form.applyTitle}
+              </p>
+              <p className="lead">{doc.title}</p>
+            </div>
+            <div className="form-card">
+              <ApplicationForm strings={s.form} job={doc.title} privacyHref={legalPath(locale, "privacy")} title={s.form.applyTitle} />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }
+
+const jobStrings: Record<Locale, { sheet: string }> = {
+  fr: { sheet: "Le poste" },
+  en: { sheet: "The job" },
+  es: { sheet: "El puesto" },
+};
