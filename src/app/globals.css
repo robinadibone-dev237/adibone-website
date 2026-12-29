@@ -2394,30 +2394,41 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   font-style: normal;
 }
 
-/* ---------- Adibone Technology Services Africa page ---------- */
-.africa-overview {
+/* ---------- Adibone Technology Services Africa page (AF2 top, AF1 offers, AF4 chapters) ---------- */
+/* Tall photo top, text at the bottom, with room under it for the key facts bar that overlaps the photo. */
+.africa-hero {
+  min-height: clamp(440px, 64vh, 620px);
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: clamp(32px, 5vw, 64px);
-  align-items: start;
+  align-content: end;
+  padding-bottom: clamp(96px, 12vw, 132px);
 }
-.africa-overview h2 {
-  margin-top: 0;
+.africa-hero::after {
+  background:
+    linear-gradient(180deg, rgba(6, 12, 20, 0.5) 0, rgba(6, 12, 20, 0) 160px),
+    linear-gradient(0deg, rgba(6, 12, 20, 0.9) 8%, rgba(6, 12, 20, 0.45) 55%, rgba(6, 12, 20, 0.1) 100%);
+}
+.africa-hero .hero-photo {
+  object-position: 50% 60%;
+}
+.africa-facts-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: -56px;
 }
 .africa-facts {
   margin: 0;
   display: grid;
-  gap: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--tint);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(15, 40, 70, 0.14);
+  animation: africa-rise 0.9s calc(var(--intro, 0s) + 0.3s) var(--ease) both;
 }
 .africa-facts div {
-  padding: 16px 20px;
-  border-top: 1px solid var(--line);
+  padding: 20px 24px;
+  border-left: 1px solid var(--line);
 }
 .africa-facts div:first-child {
-  border-top: 0;
+  border-left: 0;
 }
 .africa-facts dt {
   font-size: 0.8rem;
@@ -2427,37 +2438,164 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   color: var(--muted);
 }
 .africa-facts dd {
-  margin: 4px 0 0;
-  font-weight: 600;
+  margin: 6px 0 0;
+  font-weight: 700;
+  color: var(--blue-strong-text);
 }
-/* Four tailored offers: two by two rather than three plus an orphan. */
-@media (min-width: 800px) {
-  .africa-offers .service-grid {
+@keyframes africa-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tailored offers: four photo tiles, the photo zooms in on hover. */
+.africa-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.africa-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 340px;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: #0c141d;
+}
+.africa-tile img {
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.africa-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgba(8, 20, 35, 0.92) 25%, rgba(8, 20, 35, 0.1) 80%);
+}
+.africa-tile:hover img,
+.africa-tile:focus-visible img {
+  transform: scale(1.07);
+}
+.africa-tile-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+}
+.africa-tile-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.africa-tile-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+.africa-tile svg {
+  color: var(--orange);
+  transition: transform 0.3s var(--ease);
+}
+.africa-tile:hover svg,
+.africa-tile:focus-visible svg {
+  transform: translateX(4px);
+}
+@media (max-width: 999px) {
+  .africa-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* Local team, payment and local contact side by side. */
-.africa-duo {
+/* Phones: the tiles become a swipe carousel, the next one peeks in, dots below (as the client stories). */
+@media (max-width: 599px) {
+  .africa-tiles {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .africa-tiles::-webkit-scrollbar {
+    display: none;
+  }
+  .africa-tiles li {
+    scroll-snap-align: start;
+  }
+  .africa-tile {
+    min-height: 380px;
+  }
+}
+
+/* Subsidiary, local team, payment and contact: numbered chapters, number, text, photo. */
+.africa-chapter {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: 110px minmax(0, 1fr) minmax(0, 420px);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding-block: 40px;
+  border-top: 1px solid var(--line);
 }
-.africa-duo .card {
-  color: var(--ink);
+.africa-chapter:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
-.africa-duo .card svg {
-  color: var(--blue-text);
+.africa-chapter:last-child {
+  padding-bottom: 0;
 }
-.africa-duo h2 {
-  font-size: 1.3rem;
-  margin: 12px 0 8px;
+.africa-chapter-num {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--blue);
+  transition: color 0.4s var(--ease);
 }
-.africa-duo p {
-  margin: 0;
+.africa-chapter:hover .africa-chapter-num {
+  color: var(--blue);
+}
+.africa-chapter-text h2 {
+  margin: 0 0 10px;
+}
+.africa-chapter-text p {
+  margin: 0 0 10px;
   color: var(--muted);
+  line-height: 1.6;
 }
-.africa-contact h2 {
-  font-size: 1.3rem;
+.africa-chapter-text .office-entity {
+  color: var(--blue-strong-text);
+  font-weight: 700;
+}
+.africa-chapter-photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.africa-chapter-photo img {
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.africa-chapter:hover .africa-chapter-photo img {
+  transform: scale(1.06);
 }
 .africa-contact-actions {
   display: flex;
@@ -2465,14 +2603,36 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   gap: 12px;
   margin: 16px 0 0;
 }
-@media (max-width: 999px) {
-  .africa-duo {
-    grid-template-columns: 1fr;
+@media (max-width: 899px) {
+  /* Narrow screens: photo, then the number above the title, one column. */
+  .africa-chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .africa-chapter-num {
+    font-size: 2.6rem;
+  }
+  .africa-chapter-photo {
+    order: -1;
   }
 }
-@media (max-width: 799px) {
-  .africa-overview {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .africa-facts-wrap {
+    margin-top: -40px;
+  }
+  .africa-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .africa-facts div {
+    padding: 14px 16px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .africa-facts div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .africa-facts div:nth-child(even) {
+    border-left: 1px solid var(--line);
   }
 }
 /* "Discover Adibone Africa" link under the entity choices of the region selector. */

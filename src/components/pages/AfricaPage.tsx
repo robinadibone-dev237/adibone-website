@@ -1,8 +1,15 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { UiIcon } from "@/components/Icons";
-import heroImage from "@/assets/hero/africa-earth.jpg";
+import { ArrowIcon } from "@/components/Icons";
+import { ScrollDots } from "@/components/interactive/ScrollDots";
+import heroImage from "@/assets/hero/africa-city.jpg";
+import contactPhoto from "@/assets/hero/africa-contact.jpg";
+import paymentPhoto from "@/assets/hero/africa-payment.jpg";
+import subsidiaryPhoto from "@/assets/hero/africa-subsidiary.jpg";
+import teamPhoto from "@/assets/hero/africa-team.jpg";
 import ctaImage from "@/assets/hero/home-network.jpg";
-import { ContactBand, PageHero, ServiceGrid, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
+import { serviceHeroes } from "@/assets/hero/services";
+import { ContactBand, PageHero, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getPageStrings } from "@/i18n/pages";
 import { AFRICA_SHARE_CAPITAL, africaContent } from "@/lib/africa-content";
@@ -14,8 +21,39 @@ import { pageQuery } from "@/sanity/queries";
 
 type Page = { title?: string; intro?: string; heroImage?: SanityHeroImage } | null;
 
-// Adibone Technology Services Africa (spec §5): overview, tailored offers, local team, Orange Money, local contact.
-// Promoted from the home page France / Africa banner and the entity selector, with no menu entry of its own.
+// One numbered chapter: number, text, photo (the photo zooms in slightly on hover).
+function Chapter({
+  n,
+  id,
+  title,
+  photo,
+  children,
+}: {
+  n: number;
+  id: string;
+  title: string;
+  photo: StaticImageData;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="africa-chapter" aria-labelledby={id} data-reveal>
+      <span className="africa-chapter-num" aria-hidden="true">
+        {String(n).padStart(2, "0")}
+      </span>
+      <div className="africa-chapter-text">
+        <h2 id={id}>{title}</h2>
+        {children}
+      </div>
+      <div className="africa-chapter-photo">
+        <Image src={photo} alt="" fill placeholder="blur" sizes="(max-width: 899px) 100vw, 420px" />
+      </div>
+    </section>
+  );
+}
+
+// Adibone Technology Services Africa (spec §5): photo top with a key facts bar, tailored offers as photo
+// tiles (a swipe carousel on phones), then the subsidiary, the local team, payment and the local contact
+// as numbered chapters. Promoted from the home page France / Africa banner and the entity selector.
 export async function AfricaPage({ locale, entity }: { locale: Locale; entity: Entity }) {
   const c = africaContent[locale];
   const s = getPageStrings(locale);
@@ -24,27 +62,23 @@ export async function AfricaPage({ locale, entity }: { locale: Locale; entity: E
   // Each tailored offer leads to the matching expertise page.
   const offers = c.offers.map((o) => {
     const line = serviceLines.find((l) => l.icon === o.icon)!;
-    return { icon: o.icon, title: o.title, summary: o.summary, slug: line[locale].slug };
+    return { ...o, href: sectionPath(locale, "expertise", line[locale].slug) };
   });
+  const office = info.addressLines.length > 0 ? [...info.addressLines, c.facts.country[1]].join(", ") : c.facts.country[1];
   const hasDetails = info.addressLines.length > 0 || info.phones.length > 0 || !!info.email;
 
   return (
     <>
       <PageHero
+        className="africa-hero"
         eyebrow={c.eyebrow}
         title={page?.title ?? c.title}
         lead={page?.intro ?? c.lead}
         image={heroImageOr(page?.heroImage, heroImage)}
       />
 
-      <div className="container section africa-overview">
-        <div className="prose" data-reveal="left">
-          <h2>{c.overviewTitle}</h2>
-          {c.overview.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-        <dl className="africa-facts" data-reveal="right">
+      <div className="container africa-facts-wrap">
+        <dl className="africa-facts">
           <div>
             <dt>{c.facts.status[0]}</dt>
             <dd>{c.facts.status[1]}</dd>
@@ -54,8 +88,8 @@ export async function AfricaPage({ locale, entity }: { locale: Locale; entity: E
             <dd>{info.shareCapital ?? AFRICA_SHARE_CAPITAL}</dd>
           </div>
           <div>
-            <dt>{c.facts.country[0]}</dt>
-            <dd>{c.facts.country[1]}</dd>
+            <dt>{info.addressLines.length > 0 ? c.facts.office : c.facts.country[0]}</dt>
+            <dd>{office}</dd>
           </div>
           {payment && (
             <div>
@@ -74,38 +108,51 @@ export async function AfricaPage({ locale, entity }: { locale: Locale; entity: E
               <p className="muted">{c.offersText}</p>
             </div>
           </div>
-          <div className="africa-offers">
-            <ServiceGrid locale={locale} services={offers} numbered={false} />
-          </div>
+          <ul className="africa-tiles" data-reveal>
+            {offers.map((o) => (
+              <li key={o.icon}>
+                <Link className="africa-tile" href={o.href}>
+                  <Image
+                    src={serviceHeroes[o.icon]}
+                    alt=""
+                    fill
+                    placeholder="blur"
+                    sizes="(max-width: 599px) 84vw, (max-width: 999px) 50vw, 25vw"
+                  />
+                  <span className="africa-tile-body">
+                    <span className="africa-tile-title">{o.title}</span>
+                    <span className="africa-tile-text">{o.summary}</span>
+                    <ArrowIcon size={18} direction="right" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ScrollDots count={offers.length} />
         </div>
       </section>
 
-      <div className="container section africa-duo">
-        <section className="card" data-reveal>
-          <UiIcon name="users" size={28} />
-          <h2>{c.teamTitle}</h2>
+      <div className="container section africa-chapters">
+        <Chapter n={1} id="africa-subsidiary" title={c.overviewTitle} photo={subsidiaryPhoto}>
+          {c.overview.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </Chapter>
+        <Chapter n={2} id="africa-team" title={c.teamTitle} photo={teamPhoto}>
           <p>{c.teamText}</p>
-        </section>
-        <section className="card" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-          <UiIcon name="wallet" size={28} />
-          <h2>{c.paymentTitle}</h2>
+        </Chapter>
+        <Chapter n={3} id="africa-payment" title={c.paymentTitle} photo={paymentPhoto}>
           <p>{c.paymentText}</p>
-        </section>
-        <section
-          className="office is-current africa-contact"
-          aria-labelledby="africa-contact"
-          data-reveal
-          style={{ "--i": 2 } as React.CSSProperties}
-        >
+        </Chapter>
+        <Chapter n={4} id="africa-contact" title={c.contactTitle} photo={contactPhoto}>
           <p className="office-entity">{info.legalName}</p>
-          <h2 id="africa-contact">{c.contactTitle}</h2>
           {hasDetails ? (
             <dl className="office-details">
               {info.addressLines.length > 0 && (
                 <div>
                   <dt className="sr-only">{s.contact.coordinates}</dt>
                   <dd>
-                    <address>{[...info.addressLines, c.facts.country[1]].join(", ")}</address>
+                    <address>{office}</address>
                   </dd>
                 </div>
               )}
@@ -150,7 +197,7 @@ export async function AfricaPage({ locale, entity }: { locale: Locale; entity: E
               </a>
             )}
           </p>
-        </section>
+        </Chapter>
       </div>
 
       <ContactBand locale={locale} title={c.ctaTitle} image={ctaImage} />
