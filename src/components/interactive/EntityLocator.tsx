@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { mapPoint, mapShapes as M } from "@/lib/map-shapes";
+import { mapShapes as M } from "@/lib/map-shapes";
 
 // Home page "one group, two companies" block: a map of Europe and Africa with France and Cameroon
-// in colour and a route between the two offices, next to tabs that switch the contact card.
-// The map stays still (no zoom, no automatic tour); only the route and the pins move.
+// in colour, next to tabs that switch the contact card. The map stays still (no zoom, no pins,
+// no route, no automatic tour); only the selected country blinks softly.
 // The land is an SVG mask from a cached file (public/maps/world-land.svg) painted with a theme
 // colour; it covers a wide area so the map never shows a cut edge, whatever the box's shape.
 
@@ -19,8 +19,6 @@ export type Office = {
   text: string;
   rows: { label: string; value: string }[];
   timeZone: string;
-  // Office position ("Position sur la carte" in the entity settings): where the pin goes.
-  geo: { lat: number; lng: number };
   // Office hours (local, Monday to Friday) when known: shows "open now" or "closed".
   hours?: [number, number];
   href: string;
@@ -42,7 +40,6 @@ export function EntityLocator({ offices, labels, initial }: { offices: Office[];
   const [selected, setSelected] = useState<Office["key"]>(initial);
   const [now, setNow] = useState<ReturnType<typeof localNow> | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; text: string } | null>(null);
-  const [still, setStill] = useState(false);
   const uid = useId().replace(/:/g, "");
   const office = offices.find((o) => o.key === selected) ?? offices[0];
 
@@ -54,16 +51,7 @@ export function EntityLocator({ offices, labels, initial }: { offices: Office[];
     return () => clearInterval(timer);
   }, [office.timeZone]);
 
-  useEffect(() => setStill(matchMedia("(prefers-reduced-motion: reduce)").matches), []);
-
   const open = now && office.hours ? !now.weekend && now.hour >= office.hours[0] && now.hour < office.hours[1] : null;
-  const at = (key: Office["key"]) => {
-    const g = offices.find((o) => o.key === key)?.geo ?? { lat: 0, lng: 0 };
-    return mapPoint(g.lat, g.lng);
-  };
-  const [fx, fy] = at("france");
-  const [cx, cy] = at("africa");
-  const route = `M${fx} ${fy}Q${Math.min(fx, cx) - 170} ${(fy + cy) / 2} ${cx} ${cy}`;
 
   const country = (key: Office["key"], d: string) => {
     const o = offices.find((x) => x.key === key);
@@ -102,25 +90,6 @@ export function EntityLocator({ offices, labels, initial }: { offices: Office[];
           <rect className="locator-land" x="0" y="0" width={M.width} height={M.height} mask={`url(#${uid}-land)`} />
           {country("france", M.france)}
           {country("africa", M.cameroon)}
-          <path id={`${uid}-route`} className="locator-route" d={route} />
-          {!still && (
-            <circle className="locator-runner" r="5">
-              <animateMotion dur="4s" repeatCount="indefinite">
-                <mpath href={`#${uid}-route`} />
-              </animateMotion>
-            </circle>
-          )}
-          {(
-            [
-              ["france", fx, fy],
-              ["africa", cx, cy],
-            ] as const
-          ).map(([key, x, y]) => (
-            <g key={key} className={`locator-pin is-${key}${selected === key ? " is-selected" : ""}`}>
-              <circle className="locator-ring" cx={x} cy={y} r="7" />
-              <circle className="locator-dot" cx={x} cy={y} r="7" />
-            </g>
-          ))}
         </svg>
         {tip && (
           <span className="locator-tip" style={{ left: tip.x, top: tip.y }}>

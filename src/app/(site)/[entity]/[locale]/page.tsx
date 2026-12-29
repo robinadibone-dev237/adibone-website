@@ -15,7 +15,7 @@ import { ServiceGrid, StoryCards, articleCardData, serviceIconFor, type ArticleC
 import { isLocale, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { entityOrigin, isEntity, type Entity } from "@/lib/entity";
-import { entityFallbacks, getEntityInfo, type EntityInfo } from "@/lib/entity-info";
+import { getEntityInfo, type EntityInfo } from "@/lib/entity-info";
 import { serviceLines } from "@/lib/navigation";
 import { sanityFetch } from "@/sanity/client";
 import { homeQuery } from "@/sanity/queries";
@@ -229,7 +229,7 @@ function SectionHead({ eyebrow, title, id, link }: { eyebrow: string; title: str
 }
 
 // Contact card of each company for the map block. The Africa card leads to the subsidiary page
-// on the Africa site (spec §5: promoted from this block). Pins follow each office's `geo`.
+// on the Africa site (spec §5: promoted from this block).
 async function locatorOffices(locale: Locale, current: Entity): Promise<Office[]> {
   const t = getDictionary(locale);
   const l = homeExtra[locale].locator;
@@ -250,7 +250,6 @@ async function locatorOffices(locale: Locale, current: Entity): Promise<Office[]
       text: t.home.franceText,
       rows: rows(fr, t.hours),
       timeZone: "Europe/Paris",
-      geo: fr.geo ?? entityFallbacks.france.geo!,
       hours: [8, 18],
       href: current === "france" ? sectionPath(locale, "about") : `${entityOrigin("france")}/${locale}`,
       cta: current === "france" ? t.cta.learnMore : t.home.visit,
@@ -267,7 +266,6 @@ async function locatorOffices(locale: Locale, current: Entity): Promise<Office[]
       // Same opening hours as France (Robin, 2026-12-29), in Douala local time.
       rows: rows(af, t.hours),
       timeZone: "Africa/Douala",
-      geo: af.geo ?? entityFallbacks.africa.geo!,
       hours: [8, 18],
       href: `${entityOrigin("africa")}${sectionPath(locale, "africa")}`,
       cta: t.cta.learnMore,

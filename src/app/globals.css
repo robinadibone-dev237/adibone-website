@@ -1220,54 +1220,13 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   opacity: 1;
   filter: brightness(1.08);
 }
-.locator-route {
-  fill: none;
-  stroke: var(--orange);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-dasharray: 5 7;
-  animation: locator-dash 1.2s linear infinite;
+/* The selected country blinks softly. */
+.locator-country.is-selected {
+  animation: locator-blink 1.8s ease-in-out infinite;
 }
-@keyframes locator-dash {
-  to {
-    stroke-dashoffset: -12;
-  }
-}
-.locator-runner {
-  fill: #fff;
-  stroke: var(--orange);
-  stroke-width: 2;
-}
-.locator-dot {
-  fill: var(--blue);
-  stroke: #fff;
-  stroke-width: 2.4;
-}
-.locator-pin.is-africa .locator-dot {
-  fill: #e48a1d;
-}
-.locator-ring {
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 1.6;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.locator-pin.is-africa .locator-ring {
-  stroke: #e48a1d;
-}
-.locator-pin.is-selected .locator-ring {
-  animation: locator-ring 2.2s ease-out infinite;
-}
-@keyframes locator-ring {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(3.4);
-    opacity: 0;
+@keyframes locator-blink {
+  50% {
+    opacity: 0.55;
   }
 }
 .locator-tip {
@@ -4566,8 +4525,7 @@ html[data-intro-done] .split:not(.split-replay) .wi {
     transform: none !important;
   }
   .marquee-track,
-  .locator-route,
-  .locator-ring,
+  .locator-country,
   .locator-panel,
   .final-media,
   .footer-watermark,
