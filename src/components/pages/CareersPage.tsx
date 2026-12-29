@@ -17,6 +17,7 @@ type Page = { title?: string; intro?: string; heroImage?: SanityHeroImage } | nu
 // then a spontaneous application with CV.
 export async function CareersPage({ locale, entity }: { locale: Locale; entity: Entity }) {
   const s = getPageStrings(locale);
+  const c = careersExtra[locale];
   // Both sites list the jobs of both entities, each list filtered on its own entity.
   const [page, france, africa] = await Promise.all([
     sanityFetch<Page>(pageQuery, { key: "careers", locale, entity }, null),
@@ -51,16 +52,20 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
       </PageHero>
       <div className="container">
         {groups.map((g) => (
-          <section key={g.id} id={g.id} className="block" aria-labelledby={`h-${g.id}`}>
-            <h2 id={`h-${g.id}`}>{g.title}</h2>
+          <section key={g.id} id={g.id} className="block job-group" aria-labelledby={`h-${g.id}`}>
+            <div className="job-group-head">
+              <h2 id={`h-${g.id}`}>{g.title}</h2>
+              <span className="job-count">{c.count(g.jobs.length)}</span>
+            </div>
             {g.jobs.length ? (
-              <ul className="job-list">
-                {g.jobs.map((j) => (
-                  <li key={j.slug}>
-                    <Link className="job-row" href={jobHref(j, g.id)}>
-                      <span className="job-title">{j.title}</span>
-                      <span className="job-meta">
-                        {[j.location, j.contract && contractLabel(locale, j.contract)].filter(Boolean).join(" · ")}
+              <ul className="job-cards">
+                {g.jobs.map((j, i) => (
+                  <li key={j.slug} data-reveal style={{ "--i": i } as React.CSSProperties}>
+                    <Link className="job-card" href={jobHref(j, g.id)}>
+                      <h3 className="job-title">{j.title}</h3>
+                      <span className="job-chips">
+                        {j.location && <span>{j.location}</span>}
+                        {j.contract && <span>{contractLabel(locale, j.contract)}</span>}
                       </span>
                       <span className="link-arrow">
                         {s.careers.view} <ArrowIcon size={14} />
@@ -74,13 +79,39 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
             )}
           </section>
         ))}
+      </div>
 
-        <section id="apply" className="section">
+      {/* Spontaneous application: a short invitation beside the form, on a tinted band. */}
+      {/* The form keeps its own heading (read by screen readers); the big title here is visual only. */}
+      <section id="apply" className="section section-tint apply-band">
+        <div className="container apply-layout">
+          <div className="apply-intro" data-reveal="left">
+            <p className="eyebrow">{s.careers.eyebrow}</p>
+            <p className="apply-heading" aria-hidden="true">
+              {s.form.spontaneousTitle}
+            </p>
+            <p className="lead">{c.spontaneous}</p>
+          </div>
           <div className="form-card">
             <ApplicationForm strings={s.form} privacyHref={legalPath(locale, "privacy")} title={s.form.spontaneousTitle} />
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }
+
+const careersExtra: Record<Locale, { count: (n: number) => string; spontaneous: string }> = {
+  fr: {
+    count: (n) => (n > 1 ? `${n} offres` : `${n} offre`),
+    spontaneous: "Votre profil ne correspond à aucune offre ? Envoyez-nous votre CV et quelques lignes sur vous.",
+  },
+  en: {
+    count: (n) => (n === 1 ? "1 job" : `${n} jobs`),
+    spontaneous: "Your profile does not match any job? Send us your CV and a few lines about yourself.",
+  },
+  es: {
+    count: (n) => (n === 1 ? "1 oferta" : `${n} ofertas`),
+    spontaneous: "¿Su perfil no corresponde a ninguna oferta? Envíenos su CV y unas líneas sobre usted.",
+  },
+};

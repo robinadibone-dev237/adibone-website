@@ -2,7 +2,12 @@ import Link from "next/link";
 import type { PortableTextBlock } from "@portabletext/react";
 import { AnalyticsOptOut } from "@/components/interactive/Analytics";
 import { RichText } from "@/components/RichText";
-import { PageHero, type SanityHeroImage } from "@/components/templates/shared";
+import type { StaticImageData } from "next/image";
+import accessibilityImage from "@/assets/hero/legal-accessibility.jpg";
+import cookiesImage from "@/assets/hero/legal-cookies.jpg";
+import noticeImage from "@/assets/hero/legal-notice.jpg";
+import privacyImage from "@/assets/hero/legal-privacy.jpg";
+import { PageHero, heroImageOr, type SanityHeroImage } from "@/components/templates/shared";
 import { legalPath, type LegalKey, type Locale } from "@/i18n/config";
 import { getPageStrings } from "@/i18n/pages";
 import type { Entity } from "@/lib/entity";
@@ -13,6 +18,13 @@ import { pageQuery } from "@/sanity/queries";
 
 type Page = { title?: string; intro?: string; body?: PortableTextBlock[]; _updatedAt?: string; heroImage?: SanityHeroImage } | null;
 const keys: LegalKey[] = ["notice", "privacy", "cookies", "accessibility"];
+// Built-in top photo of each legal page ("Photo du haut de page" in Sanity replaces it).
+const legalHeroes: Record<LegalKey, StaticImageData> = {
+  notice: noticeImage,
+  privacy: privacyImage,
+  cookies: cookiesImage,
+  accessibility: accessibilityImage,
+};
 
 // The four legal pages (note de cadrage §2) share one layout with a side menu.
 // Sanity content wins; otherwise the legal notice is generated from Entity settings
@@ -31,7 +43,7 @@ export async function LegalPage({ locale, entity, page: key }: { locale: Locale;
 
   return (
     <>
-      <PageHero eyebrow={s.legal.eyebrow} title={title} lead={intro} image={doc?.heroImage} />
+      <PageHero eyebrow={s.legal.eyebrow} title={title} lead={intro} image={heroImageOr(doc?.heroImage, legalHeroes[key])} />
       <div className="container section legal-layout">
         <nav className="legal-nav" aria-label={s.legal.nav}>
           <ul>

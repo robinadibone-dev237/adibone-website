@@ -18,6 +18,10 @@ const components: PortableTextComponents = {
         />
       ) : null,
   },
+  // Section titles get an id from their block key, so a page can link to them ("On this page").
+  block: {
+    h2: ({ children, value }) => <h2 id={`s-${value._key}`}>{children}</h2>,
+  },
   marks: {
     link: ({ children, value }) => {
       const href: string = value?.href ?? "#";
@@ -30,6 +34,17 @@ const components: PortableTextComponents = {
     },
   },
 };
+
+// The h2 section titles of a rich text, with the ids RichText gives them.
+export function richTextHeadings(value?: PortableTextBlock[] | null): { id: string; title: string }[] {
+  return (value ?? [])
+    .filter((b) => b._type === "block" && b.style === "h2" && b._key)
+    .map((b) => ({
+      id: `s-${b._key}`,
+      title: (b.children as { text?: string }[] | undefined)?.map((c) => c.text ?? "").join("") ?? "",
+    }))
+    .filter((h) => h.title.trim());
+}
 
 export function RichText({ value }: { value?: PortableTextBlock[] | null }) {
   if (!value?.length) return null;

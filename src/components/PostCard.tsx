@@ -21,18 +21,23 @@ export type PostCardData = {
 //   on phones the stories become a swipe carousel with dots.
 // carousel: swipe carousel on phones (default for stories; the home page uses it for articles too).
 // featureFirst: the first card is shown large, photo beside the text (blog "à la une").
+// tiles: listing pages only (blog, client stories): the text sits on the photo, under a dark shade.
 export function PostGrid({
   items,
   featureFirst = false,
   variant = "article",
   carousel = variant === "story",
+  tiles = false,
 }: {
   items: PostCardData[];
   featureFirst?: boolean;
   variant?: "article" | "story";
   carousel?: boolean;
+  tiles?: boolean;
 }) {
-  const className = ["post-grid", variant === "story" && "is-stories", carousel && "is-carousel"].filter(Boolean).join(" ");
+  const className = ["post-grid", variant === "story" && "is-stories", carousel && !tiles && "is-carousel", tiles && "is-tiles"]
+    .filter(Boolean)
+    .join(" ");
   return (
     <>
       <ul className={className}>
@@ -68,7 +73,7 @@ export function PostGrid({
           );
         })}
       </ul>
-      {carousel && items.length > 1 && <ScrollDots count={items.length} />}
+      {carousel && !tiles && items.length > 1 && <ScrollDots count={items.length} />}
     </>
   );
 }

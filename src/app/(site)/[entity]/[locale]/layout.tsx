@@ -67,7 +67,9 @@ export default async function SiteLayout({ children, params }: { children: React
   const info = await getEntityInfo(entity);
 
   return (
-    <html lang={locale} className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
+    // data-scroll-behavior: Next turns the smooth scrolling off while it changes pages, so only
+    // in-page links (About menu, "On this page") glide to their section.
+    <html lang={locale} className={`${heading.variable} ${body.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Loading screen like the old site (logo filling with colour), first page of the visit only.
