@@ -80,7 +80,8 @@ export async function Footer({ locale, entity }: { locale: Locale; entity: Entit
                 )}
               </ul>
             </address>
-            {e === "france" && <p className="muted-light">{t.hours}</p>}
+            {/* Same opening hours in France and in Africa. */}
+            <p className="muted-light">{t.hours}</p>
             {/* France site only: promotes the Africa subsidiary page, as in the region picker. */}
             {e === "africa" && entity === "france" && (
               <a className="footer-more" href={`${entityOrigin("africa")}${sectionPath(locale, "africa")}`}>

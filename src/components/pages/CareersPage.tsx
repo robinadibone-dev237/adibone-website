@@ -6,7 +6,7 @@ import { PageHero, heroImageOr, type SanityHeroImage } from "@/components/templa
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
 import { contractLabel } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
-import type { Entity } from "@/lib/entity";
+import { entityOrigin, type Entity } from "@/lib/entity";
 import { sanityFetch } from "@/sanity/client";
 import { jobsListQuery, pageQuery } from "@/sanity/queries";
 
@@ -29,6 +29,11 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
     { id: "africa", title: s.careers.africa, jobs: africa },
   ];
   if (entity === "africa") groups.reverse();
+  // A job page only answers on the site of its own entity: a job of the other entity links to that site.
+  const jobHref = (j: Job, group: Entity) => {
+    const path = sectionPath(locale, "careers", j.slug);
+    return !j.entities?.length || j.entities.includes(entity) ? path : `${entityOrigin(group)}${path}`;
+  };
 
   return (
     <>
@@ -52,7 +57,7 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
               <ul className="job-list">
                 {g.jobs.map((j) => (
                   <li key={j.slug}>
-                    <Link className="job-row" href={sectionPath(locale, "careers", j.slug)}>
+                    <Link className="job-row" href={jobHref(j, g.id)}>
                       <span className="job-title">{j.title}</span>
                       <span className="job-meta">
                         {[j.location, j.contract && contractLabel(locale, j.contract)].filter(Boolean).join(" · ")}
