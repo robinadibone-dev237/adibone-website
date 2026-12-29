@@ -3,6 +3,7 @@ import Link from "next/link";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { PostGrid, type PostCardData } from "@/components/PostCard";
+import { serviceHeroes } from "@/assets/hero/services";
 import { getPageStrings } from "@/i18n/pages";
 import { articlePhoto, storyPhoto, type SanityCardImage } from "@/lib/card-images";
 import { serviceLines, type ServiceIcon } from "@/lib/navigation";
@@ -200,6 +201,33 @@ export function ServiceGrid({ locale, services, numbered = true }: { locale: Loc
             <span className="link-arrow">
               {t.cta.learnMore} <ArrowIcon size={14} />
             </span>
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// Home page service lines (Robin's design E4): photo tiles of mixed sizes. With exactly six
+// services the first is wide and the third tall; any other count falls back to an even grid.
+export function ServiceBento({ locale, services }: { locale: Locale; services: ServiceCardData[] }) {
+  return (
+    <ol className={services.length === 6 ? "service-bento is-six" : "service-bento"}>
+      {services.map((s, i) => (
+        <li key={s.slug} data-reveal style={{ "--i": i } as React.CSSProperties}>
+          <Link className="bento-tile" href={sectionPath(locale, "expertise", s.slug)}>
+            <Image
+              src={serviceHeroes[s.icon]}
+              alt=""
+              fill
+              placeholder="blur"
+              sizes={i === 0 || i === 2 ? "(min-width: 900px) 600px, 100vw" : "(min-width: 900px) 300px, (min-width: 600px) 50vw, 100vw"}
+            />
+            <span className="bento-num" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3>{s.title}</h3>
+            {s.summary && <p>{s.summary}</p>}
           </Link>
         </li>
       ))}
