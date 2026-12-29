@@ -4,7 +4,6 @@ import { settingsQuery } from "@/sanity/queries";
 
 // Contact and legal details of each entity. Sanity "Entity settings" wins field by field;
 // these fallbacks come from the old site (adibone-ts.com, 16 Dec 2026).
-// Africa details are pending the CEO's answer (questionnaire, question 2).
 export type EntityInfo = {
   legalName: string;
   addressLines: string[];
@@ -37,9 +36,11 @@ export const entityFallbacks: Record<Entity, EntityInfo> = {
   },
   africa: {
     legalName: "Adibone Technology Services Africa",
-    addressLines: [],
+    // Given by Robin on 2026-12-29 (Google Maps plus code 3QH8+X2P), same values as in Sanity.
+    addressLines: ["Logpom, Makepe", "Douala"],
     country: "Cameroun",
-    phones: [],
+    phones: ["+237 6 96 83 08 89", "+237 6 96 81 77 65"],
+    geo: { lat: 4.07996, lng: 9.76508 },
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_AFRICA || undefined,
     currency: "XAF",
     paymentMethods: ["Orange Money"],
