@@ -1,5 +1,6 @@
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
+import type { Entity } from "@/lib/entity";
 
 // Mega-menu structure (spec §4 and §5). Service and industry slugs here are the reference:
 // editors must use the same slugs in Sanity so menu links resolve.
@@ -169,7 +170,8 @@ export const industries: Localized[] = [
 export type MenuLink = { label: string; href: string };
 export type MenuEntry = { id: string; label: string; href: string; links: MenuLink[]; overview?: MenuLink };
 
-export function buildMenu(locale: Locale): MenuEntry[] {
+// `entity`: the Careers menu only links to the offers of the site's own entity (Robin, 2026-12-29).
+export function buildMenu(locale: Locale, entity: Entity): MenuEntry[] {
   const t = getDictionary(locale);
   return [
     {
@@ -200,8 +202,9 @@ export function buildMenu(locale: Locale): MenuEntry[] {
       label: t.nav.careers,
       href: sectionPath(locale, "careers"),
       links: [
-        { label: t.menu.jobsFrance, href: `${sectionPath(locale, "careers")}#france` },
-        { label: t.menu.jobsAfrica, href: `${sectionPath(locale, "careers")}#africa` },
+        entity === "africa"
+          ? { label: t.menu.jobsAfrica, href: `${sectionPath(locale, "careers")}#africa` }
+          : { label: t.menu.jobsFrance, href: `${sectionPath(locale, "careers")}#france` },
       ],
     },
     {

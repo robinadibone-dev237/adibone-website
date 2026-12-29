@@ -38,7 +38,7 @@ export function Header({ locale, entity }: { locale: Locale; entity: Entity }) {
             <Image src={logoFrance} alt="Adibone Technology Services" priority sizes="160px" className="logo-img" />
           )}
         </Link>
-        <MegaMenu entries={buildMenu(locale)} labels={{ open: t.menu.open, close: t.menu.close }} footer={drawerFooter} />
+        <MegaMenu entries={buildMenu(locale, entity)} labels={{ open: t.menu.open, close: t.menu.close }} footer={drawerFooter} />
         <div className="header-end">
           {/* No quote button on desktop: the pages carry their own calls to action. Phones keep it in the drawer. */}
           <ThemeToggle label={t.theme} />
