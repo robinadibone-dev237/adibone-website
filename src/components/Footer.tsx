@@ -16,7 +16,7 @@ const socials = [{ name: "linkedin" as const, label: "LinkedIn", href: "https://
 export async function Footer({ locale, entity }: { locale: Locale; entity: Entity }) {
   const t = getDictionary(locale);
   const s = getPageStrings(locale);
-  const menu = buildMenu(locale);
+  const menu = buildMenu(locale, entity);
   const year = new Date().getFullYear();
   const [france, africa] = await Promise.all([getEntityInfo("france"), getEntityInfo("africa")]);
   const offices: [Entity, EntityInfo][] =
