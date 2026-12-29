@@ -66,12 +66,42 @@ const detailStrings: Record<Locale, { onThisPage: string; askTitle: string }> = 
   es: { onThisPage: "En esta página", askTitle: "¿Tiene un proyecto en mente?" },
 };
 
-// Expertise page (Robin's design D1): the content on the left, and on wide screens a column that
-// stays in view with the "On this page" links and a short quote card. The other expertise lines
-// follow in full width.
-export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: ServiceDoc; slug: string }) {
+type TocSection = { id: string; title: string };
+
+// Robin's design D1, shared by the expertise and sector pages: the content on the left, and on wide
+// screens a column that stays in view with the "On this page" links and a short quote card.
+function DetailColumns({
+  locale,
+  sections,
+  quoteHref,
+  children,
+}: {
+  locale: Locale;
+  sections: TocSection[];
+  quoteHref: string;
+  children: React.ReactNode;
+}) {
   const t = getDictionary(locale);
   const d = detailStrings[locale];
+  return (
+    <div className="detail-layout">
+      <div className="detail-main">{children}</div>
+      <aside className="detail-aside">
+        {sections.length > 1 && <TocNav label={d.onThisPage} items={sections} />}
+        <div className="ask-card">
+          <p className="ask-title">{d.askTitle}</p>
+          <Link className="btn btn-accent" href={quoteHref}>
+            {t.cta.quote} <ArrowIcon />
+          </Link>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+// Expertise page: D1 columns, then the other expertise lines in full width.
+export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: ServiceDoc; slug: string }) {
+  const t = getDictionary(locale);
   const quoteHref = `${sectionPath(locale, "contact")}?service=${encodeURIComponent(slug)}`;
   const mobile = isCustomDevelopment(locale, slug) ? mobileUseCases[locale] : null;
   const sections = [
@@ -81,7 +111,7 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
     doc.method && { id: "methode", title: t.labels.method },
     doc.technologies?.length && { id: "technologies", title: t.labels.technologies },
     doc.stories?.length && { id: "references", title: t.labels.relatedStories },
-  ].filter((s): s is { id: string; title: string } => !!s);
+  ].filter((s): s is TocSection => !!s);
 
   return (
     <>
@@ -92,61 +122,50 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
         image={heroImageOr(doc.heroImage, serviceHero(locale, slug))}
       />
       <div className="container">
-        <div className={sections.length ? "detail-layout" : "detail-layout is-empty"}>
-          <div className="detail-main">
-            {doc.challenges && (
-              <Block id="enjeux" title={t.labels.challenges}>
-                <RichText value={doc.challenges} />
-              </Block>
-            )}
-            {doc.offer && (
-              <Block id="offre" title={t.labels.offer} className="block-checks">
-                <RichText value={doc.offer} />
-              </Block>
-            )}
-            {mobile && (
-              <Block id="mobile" title={mobile.title}>
-                <p className="use-cases-intro">{mobile.intro}</p>
-                <ul className="grid use-cases">
-                  {mobile.items.map((item, i) => (
-                    <li key={item.title} className="card card-static" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                      <h3>{item.title}</h3>
-                      <p className="muted">{item.text}</p>
-                    </li>
-                  ))}
-                </ul>
-              </Block>
-            )}
-            {doc.method && (
-              <Block id="methode" title={t.labels.method}>
-                <RichText value={doc.method} />
-              </Block>
-            )}
-            {doc.technologies?.length ? (
-              <Block id="technologies" title={t.labels.technologies}>
-                <ul className="tags">
-                  {doc.technologies.map((tech) => (
-                    <li key={tech}>{tech}</li>
-                  ))}
-                </ul>
-              </Block>
-            ) : null}
-            {doc.stories?.length ? (
-              <Block id="references" title={t.labels.relatedStories}>
-                <StoryCards locale={locale} stories={doc.stories} />
-              </Block>
-            ) : null}
-          </div>
-          <aside className="detail-aside">
-            {sections.length > 1 && <TocNav label={d.onThisPage} items={sections} />}
-            <div className="ask-card">
-              <p className="ask-title">{d.askTitle}</p>
-              <Link className="btn btn-accent" href={quoteHref}>
-                {t.cta.quote} <ArrowIcon />
-              </Link>
-            </div>
-          </aside>
-        </div>
+        <DetailColumns locale={locale} sections={sections} quoteHref={quoteHref}>
+          {doc.challenges && (
+            <Block id="enjeux" title={t.labels.challenges}>
+              <RichText value={doc.challenges} />
+            </Block>
+          )}
+          {doc.offer && (
+            <Block id="offre" title={t.labels.offer} className="block-checks">
+              <RichText value={doc.offer} />
+            </Block>
+          )}
+          {mobile && (
+            <Block id="mobile" title={mobile.title}>
+              <p className="use-cases-intro">{mobile.intro}</p>
+              <ul className="grid use-cases">
+                {mobile.items.map((item, i) => (
+                  <li key={item.title} className="card card-static" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                    <h3>{item.title}</h3>
+                    <p className="muted">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
+          {doc.method && (
+            <Block id="methode" title={t.labels.method}>
+              <RichText value={doc.method} />
+            </Block>
+          )}
+          {doc.technologies?.length ? (
+            <Block id="technologies" title={t.labels.technologies}>
+              <ul className="tags">
+                {doc.technologies.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            </Block>
+          ) : null}
+          {doc.stories?.length ? (
+            <Block id="references" title={t.labels.relatedStories}>
+              <StoryCards locale={locale} stories={doc.stories} />
+            </Block>
+          ) : null}
+        </DetailColumns>
         {/* Always a way forward, even before the detailed content is written in Sanity. */}
         <Block title={otherServicesTitle[locale]}>
           <ServiceGrid locale={locale} services={referenceServices(locale, slug)} numbered={false} />
@@ -163,8 +182,16 @@ export type IndustryDoc = { title: string; summary?: string; challenges?: Rich; 
 // Same for industries: the built-in photo follows the order of the menu reference.
 const industryHero = (locale: Locale, slug: string) => industryHeroes[industries.findIndex((i) => i[locale].slug === slug)];
 
+// Sector page: the same D1 columns as an expertise page. Its expertise lines are an editorial list
+// (as on the Expertises listing); without a choice in Sanity, all six are listed.
 export function IndustryTemplate({ locale, doc, slug }: { locale: Locale; doc: IndustryDoc; slug: string }) {
   const t = getDictionary(locale);
+  const services: LinkCard[] = doc.services?.length ? doc.services : referenceServices(locale);
+  const sections = [
+    doc.challenges && { id: "enjeux", title: t.labels.challenges },
+    { id: "expertises", title: t.labels.relatedServices as string },
+    doc.stories?.length && { id: "references", title: t.labels.relatedStories },
+  ].filter((s): s is TocSection => !!s);
   return (
     <>
       <PageHero
@@ -174,25 +201,36 @@ export function IndustryTemplate({ locale, doc, slug }: { locale: Locale; doc: I
         image={heroImageOr(doc.heroImage, industryHero(locale, slug))}
       />
       <div className="container">
-        {doc.challenges && (
-          <Block title={t.labels.challenges}>
-            <RichText value={doc.challenges} />
+        <DetailColumns locale={locale} sections={sections} quoteHref={sectionPath(locale, "contact")}>
+          {doc.challenges && (
+            <Block id="enjeux" title={t.labels.challenges}>
+              <RichText value={doc.challenges} />
+            </Block>
+          )}
+          <Block id="expertises" title={t.labels.relatedServices}>
+            <ol className="svc-rows">
+              {services.map((s, i) => (
+                <li key={s.slug} data-reveal style={{ "--i": i } as React.CSSProperties}>
+                  <Link className="svc-row" href={sectionPath(locale, "expertise", s.slug)}>
+                    <span className="svc-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="svc-text">
+                      <h3 className="svc-title">{s.title}</h3>
+                      {(s.summary ?? s.excerpt) && <span className="svc-summary">{s.summary ?? s.excerpt}</span>}
+                    </span>
+                    <ArrowIcon size={22} />
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </Block>
-        )}
-        {doc.services?.length ? (
-          <Block title={t.labels.relatedServices}>
-            <LinkCards locale={locale} section="expertise" items={doc.services} />
-          </Block>
-        ) : (
-          <Block title={t.labels.relatedServices}>
-            <ServiceGrid locale={locale} services={referenceServices(locale)} numbered={false} />
-          </Block>
-        )}
-        {doc.stories?.length ? (
-          <Block title={t.labels.relatedStories}>
-            <StoryCards locale={locale} stories={doc.stories} />
-          </Block>
-        ) : null}
+          {doc.stories?.length ? (
+            <Block id="references" title={t.labels.relatedStories}>
+              <StoryCards locale={locale} stories={doc.stories} />
+            </Block>
+          ) : null}
+        </DetailColumns>
       </div>
       <ContactBand locale={locale} />
     </>
