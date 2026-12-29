@@ -92,12 +92,11 @@ export async function ContactPage({ locale, entity }: { locale: Locale; entity: 
                       </dd>
                     </div>
                   )}
-                  {e === "france" && (
-                    <div>
-                      <dt>{s.contact.hours}</dt>
-                      <dd>{t.hours}</dd>
-                    </div>
-                  )}
+                  {/* Same opening hours in France and in Africa (Robin, 2026-12-29). */}
+                  <div>
+                    <dt>{s.contact.hours}</dt>
+                    <dd>{t.hours}</dd>
+                  </div>
                   {info.paymentMethods?.length ? (
                     <div>
                       <dt>{s.contact.payment}</dt>
