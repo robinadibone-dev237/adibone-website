@@ -20,6 +20,8 @@ type People = {
     role: string;
     paragraphs: string[];
     facts: { label: string; value: string }[];
+    // Titles of the first three items of the CEO list: the two paragraphs, then the facts.
+    topics: [string, string, string];
     promiseLabel: string;
     promise: string;
     cta: string;
@@ -53,6 +55,7 @@ export const peopleContent: Record<Locale, People> = {
         { label: "Fonction", value: "CEO" },
         { label: "Profession", value: "Ingénieur logiciel / développeur" },
       ],
+      topics: ["Son parcours", "Sa mission", "Fonction et profession"],
       promiseLabel: "Notre promesse",
       promise: "Vous accompagner à chaque étape de votre projet, pas à pas, en vous garantissant la qualité des prestations.",
       cta: "Échanger avec nous",
@@ -84,6 +87,7 @@ export const peopleContent: Record<Locale, People> = {
         { label: "Role", value: "CEO" },
         { label: "Profession", value: "Software engineer / developer" },
       ],
+      topics: ["Background", "Mission", "Role and profession"],
       promiseLabel: "Our promise",
       promise: "Supporting you at every step of your project, one step at a time, with guaranteed quality of service.",
       cta: "Talk to us",
@@ -115,6 +119,7 @@ export const peopleContent: Record<Locale, People> = {
         { label: "Cargo", value: "CEO" },
         { label: "Profesión", value: "Ingeniero de software / desarrollador" },
       ],
+      topics: ["Trayectoria", "Misión", "Cargo y profesión"],
       promiseLabel: "Nuestro compromiso",
       promise: "Acompañarle en cada etapa de su proyecto, paso a paso, garantizando la calidad de nuestros servicios.",
       cta: "Hablar con nosotros",

@@ -6,7 +6,7 @@ import ceoPhoto from "@/assets/team/eric-pauwawe.jpg";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { homeExtra } from "@/lib/home-content";
 import { peopleContent } from "@/lib/people-content";
-import { ArrowIcon } from "../Icons";
+import { ArrowIcon, UiIcon } from "../Icons";
 
 const flags = [
   "linear-gradient(90deg, #002395 33.3%, #fff 33.3% 66.6%, #ed2939 66.6%)",
@@ -63,44 +63,61 @@ export function TeamSection({ locale, id, link = true }: { locale: Locale; id?: 
   );
 }
 
-// "Who is Eric Pauwawe?": portrait, short bio, key facts and the company's promise.
+// "Who is Eric Pauwawe?" (Robin's design C5): full-height portrait with his name on it, and his
+// information in an accordion (background, mission, role, promise). Native <details> sharing one
+// `name`: opening an item closes the others, without JavaScript.
 export function CeoSection({ locale, id }: { locale: Locale; id?: string }) {
   const c = peopleContent[locale].ceo;
+  const items: { label: string; body: React.ReactNode }[] = [
+    { label: c.topics[0], body: <p>{c.paragraphs[0]}</p> },
+    { label: c.topics[1], body: <p>{c.paragraphs[1]}</p> },
+    {
+      label: c.topics[2],
+      body: (
+        <dl className="ceo-facts">
+          {c.facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ),
+    },
+    { label: c.promiseLabel, body: <blockquote className="ceo-promise">« {c.promise} »</blockquote> },
+  ];
   return (
     <section id={id} className="ceo-section" aria-labelledby="ceo-title">
       <div className="container ceo-grid">
+        <div className="ceo-visual" data-reveal="left">
+          <Image src={ceoPhoto} alt={c.photoAlt} placeholder="blur" sizes="(max-width: 899px) 90vw, 440px" className="ceo-photo" />
+          <span className="ceo-name">
+            <strong>Eric Pauwawe</strong>
+            <span>{c.role}</span>
+          </span>
+        </div>
         <div className="ceo-copy" data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>
           <p className="eyebrow">{c.eyebrow}</p>
           <h2 id="ceo-title">{c.title}</h2>
-          <p className="ceo-role">{c.role}</p>
-          {c.paragraphs.map((p) => (
-            <p key={p} className="ceo-text">
-              {p}
-            </p>
-          ))}
-          <dl className="ceo-facts">
-            {c.facts.map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
+          <div className="ceo-list">
+            {items.map((it, i) => (
+              <details key={it.label} className="ceo-item" name={id ? `ceo-info-${id}` : "ceo-info"} open={i === 0}>
+                <summary>
+                  <span className="ceo-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {it.label}
+                  <span className="faq-toggle">
+                    <UiIcon name="plus" size={16} />
+                  </span>
+                </summary>
+                <div className="ceo-body">{it.body}</div>
+              </details>
             ))}
-          </dl>
-          <figure className="ceo-promise">
-            <figcaption>{c.promiseLabel}</figcaption>
-            <blockquote>« {c.promise} »</blockquote>
-          </figure>
+          </div>
           <Link className="btn btn-primary" href={sectionPath(locale, "contact")}>
             {c.cta} <ArrowIcon />
           </Link>
-        </div>
-        <div className="ceo-visual" data-reveal="left">
-          <span className="ceo-square" aria-hidden="true" />
-          <Image src={ceoPhoto} alt={c.photoAlt} placeholder="blur" sizes="(max-width: 899px) 80vw, 420px" className="ceo-photo" />
-          <span className="ceo-name">
-            <strong>Eric Pauwawe</strong>
-            <span>CEO</span>
-          </span>
         </div>
       </div>
     </section>
