@@ -328,15 +328,13 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
   const t = getDictionary(locale);
   const date = doc.publishedAt ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(doc.publishedAt)) : null;
   const share = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  // Top photo: the Sanity top photo, else the article's main image (then not repeated below), else the category photo.
+  const mainInHero = !doc.heroImage?.asset && !!doc.mainImage?.asset;
+  const heroPhoto = doc.heroImage?.asset ? doc.heroImage : mainInHero ? doc.mainImage : articleCategoryPhoto(doc.category);
 
   return (
     <>
-      <PageHero
-        eyebrow={t.nav.insights}
-        title={doc.title}
-        lead={doc.excerpt}
-        image={heroImageOr(doc.heroImage, articleCategoryPhoto(doc.category))}
-      >
+      <PageHero eyebrow={t.nav.insights} title={doc.title} lead={doc.excerpt} image={heroPhoto}>
         <div className="meta">
           {doc.author && (
             <span className="author">
@@ -351,7 +349,7 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
         </div>
       </PageHero>
       <article className="container section">
-        {doc.mainImage?.asset && (
+        {doc.mainImage?.asset && !mainInHero && (
           <Image
             src={urlFor(doc.mainImage).width(1600).url()}
             alt={doc.mainImage.alt ?? ""}
