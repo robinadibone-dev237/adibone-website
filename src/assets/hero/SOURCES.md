@@ -23,5 +23,12 @@ https://www.pexels.com/license/). Resized to 1920x809, colour, mozjpeg quality 7
 | industry-banking.jpg | Industry: Banking and finance (mirrored) | https://www.pexels.com/photo/19949818/ |
 | industry-smes.jpg | Industry: Businesses and SMEs | https://www.pexels.com/photo/7109291/ |
 | industry-public.jpg | Industry: Public sector, embassies and NGOs | https://www.pexels.com/photo/30594303/ |
+| stories-meeting.jpg | Client stories list | https://www.pexels.com/photo/3869649/ |
+| insights-blog.jpg | Blog list | https://www.pexels.com/photo/261662/ |
+| job-team.jpg | Job offers | https://www.pexels.com/photo/30689114/ |
+| legal-notice.jpg | Legal notice | https://www.pexels.com/photo/7841499/ |
+| legal-privacy.jpg | Privacy policy | https://www.pexels.com/photo/36740854/ |
+| legal-cookies.jpg | Cookies | https://www.pexels.com/photo/31421513/ |
+| legal-accessibility.jpg | Accessibility | https://www.pexels.com/photo/7662061/ |
 
 A page's "Photo du haut de page" set in Sanity replaces its built-in image.

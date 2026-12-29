@@ -3528,6 +3528,13 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 .page-hero-photo .lead {
   color: rgba(255, 255, 255, 0.9);
 }
+/* Article, job and blog tops now always have a photo: their meta line and link turn white. */
+.page-hero-photo .meta {
+  color: rgba(255, 255, 255, 0.88);
+}
+.page-hero-photo .link-arrow {
+  color: #fff;
+}
 .page-hero-photo .btn-primary {
   background: var(--orange);
   border-color: var(--orange);

@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { PortableTextBlock } from "@portabletext/react";
 import { industryHeroes } from "@/assets/hero/industries";
+import jobImage from "@/assets/hero/job-team.jpg";
 import { serviceHeroes } from "@/assets/hero/services";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { legalPath, sectionPath, type Locale } from "@/i18n/config";
 import { contractLabel, getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
+import { articleCategoryPhoto } from "@/lib/card-images";
 import { mobileUseCases } from "@/lib/mobile-content";
 import { industries, serviceLines } from "@/lib/navigation";
 import { urlFor } from "@/sanity/image";
@@ -326,10 +328,13 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
   const t = getDictionary(locale);
   const date = doc.publishedAt ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(doc.publishedAt)) : null;
   const share = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  // Top photo: the Sanity top photo, else the article's main image (then not repeated below), else the category photo.
+  const mainInHero = !doc.heroImage?.asset && !!doc.mainImage?.asset;
+  const heroPhoto = doc.heroImage?.asset ? doc.heroImage : mainInHero ? doc.mainImage : articleCategoryPhoto(doc.category);
 
   return (
     <>
-      <PageHero eyebrow={t.nav.insights} title={doc.title} lead={doc.excerpt} image={doc.heroImage}>
+      <PageHero eyebrow={t.nav.insights} title={doc.title} lead={doc.excerpt} image={heroPhoto}>
         <div className="meta">
           {doc.author && (
             <span className="author">
@@ -344,7 +349,7 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
         </div>
       </PageHero>
       <article className="container section">
-        {doc.mainImage?.asset && (
+        {doc.mainImage?.asset && !mainInHero && (
           <Image
             src={urlFor(doc.mainImage).width(1600).url()}
             alt={doc.mainImage.alt ?? ""}
@@ -380,7 +385,7 @@ export function JobTemplate({ locale, doc }: { locale: Locale; doc: JobDoc }) {
   const open = doc.open !== false;
   return (
     <>
-      <PageHero eyebrow={t.nav.careers} title={doc.title} image={doc.heroImage}>
+      <PageHero eyebrow={t.nav.careers} title={doc.title} image={heroImageOr(doc.heroImage, jobImage)}>
         <div className="meta">
           {doc.location && (
             <span>
