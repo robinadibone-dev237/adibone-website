@@ -3,7 +3,9 @@ import Link from "next/link";
 import { sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { PostGrid, type PostCardData } from "@/components/PostCard";
+import ctaEarth from "@/assets/hero/africa-earth.jpg";
 import { serviceHeroes } from "@/assets/hero/services";
+import { homeExtra } from "@/lib/home-content";
 import { getPageStrings } from "@/i18n/pages";
 import { articlePhoto, storyPhoto, type SanityCardImage } from "@/lib/card-images";
 import { serviceLines, type ServiceIcon } from "@/lib/navigation";
@@ -76,7 +78,6 @@ export function PageHero({
   return (
     <section className={`page-hero section${hasPhoto ? " page-hero-photo" : ""}`}>
       {hasPhoto && <HeroPhoto image={image} />}
-      <div className="page-hero-band" aria-hidden="true" />
       <div className="container">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1>
@@ -162,14 +163,32 @@ export function LinkCards({
   );
 }
 
-// `service` preselects the service in the quote form (?service=<slug>).
-export function ContactBand({ locale, title, service }: { locale: Locale; title?: string; service?: string }) {
+// Closing call to action of the inner pages, full width over a photo (same look as the home one,
+// Robin's design G1). `service` preselects the service in the quote form (?service=<slug>).
+// `image` replaces the Earth photo, for pages whose top already shows it (Africa).
+export function ContactBand({
+  locale,
+  title,
+  service,
+  image = ctaEarth,
+}: {
+  locale: Locale;
+  title?: string;
+  service?: string;
+  image?: StaticImageData;
+}) {
   const t = getDictionary(locale);
   const href = `${sectionPath(locale, "contact")}${service ? `?service=${encodeURIComponent(service)}` : ""}`;
   return (
-    <section className="section-cta">
-      <div className="cta-band" data-reveal>
-        <h2>{title ?? t.cta.talk}</h2>
+    <section className="final-cta" aria-labelledby="contact-band-title">
+      <span className="final-media" aria-hidden="true">
+        <Image className="final-photo" src={image} alt="" fill placeholder="blur" sizes="100vw" />
+      </span>
+      <div className="container final-inner" data-reveal="zoom">
+        <div>
+          <h2 id="contact-band-title">{title ?? t.cta.talk}</h2>
+          <p>{homeExtra[locale].final.text}</p>
+        </div>
         <Link className="btn btn-accent" href={href}>
           {t.cta.quote} <ArrowIcon />
         </Link>
