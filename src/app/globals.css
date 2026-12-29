@@ -1770,19 +1770,86 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   padding: 4px 12px;
   font-size: 0.9rem;
 }
-.steps {
+/* Client story (design R1): vertical Context / Solution / Result timeline + project sheet. */
+.story-layout {
   display: grid;
+  gap: 48px 64px;
+}
+@media (min-width: 1000px) {
+  .story-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+  .story-sheet {
+    position: sticky;
+    top: 112px;
+  }
+}
+.story-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 760px;
+}
+.story-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
   gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  padding-bottom: 36px;
 }
-.steps .card h3 {
+/* Orange line joining the numbers, down to the next step. */
+.story-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 52px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, #fbb040, #f7941d);
+}
+.story-num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: #fff;
+  background: var(--blue);
+}
+.story-steps h2 {
+  margin: 6px 0 8px;
+  font-size: 1.5rem;
+}
+.story-sheet {
   display: flex;
-  gap: 10px;
-  align-items: baseline;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--tint);
 }
-.steps .num {
+.story-sheet .toc-label {
+  margin: 0;
+}
+.story-sheet dl {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+.story-sheet dt {
+  font-size: 0.85rem;
   color: var(--muted);
-  font-size: 0.9rem;
+}
+.story-sheet dd {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+.story-sheet dd a {
+  color: var(--blue-strong-text);
 }
 .author {
   display: flex;

@@ -207,13 +207,48 @@ export type StoryDoc = StoryCard & {
   industries?: { title: string; slug: string }[];
 } & WithHero;
 
+const storyStrings: Record<Locale, { sheet: string; client: string }> = {
+  fr: { sheet: "Fiche projet", client: "Client" },
+  en: { sheet: "Project sheet", client: "Client" },
+  es: { sheet: "Ficha del proyecto", client: "Cliente" },
+};
+
+// Client story (Robin's design R1): photo top, the Context / Solution / Result steps as a vertical
+// timeline, and a project sheet beside it (client, country, expertise lines, sectors).
 export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }) {
   const t = getDictionary(locale);
+  const st = storyStrings[locale];
   const client = storyClient(doc);
+  const steps = [
+    { n: 1, title: t.labels.context, value: doc.context },
+    { n: 2, title: t.labels.solution, value: doc.solution },
+    { n: 3, title: t.labels.result, value: doc.result },
+  ].filter((s) => s.value);
+  // No photo set in Sanity: the photo of the story's first expertise line.
+  const fallbackPhoto = doc.services?.[0] ? serviceHero(locale, doc.services[0].slug) : undefined;
   return (
     <>
-      <PageHero eyebrow={t.nav.stories} title={doc.title} image={doc.heroImage}>
-        <div className="meta">
+      <PageHero
+        eyebrow={[t.nav.stories, doc.country].filter(Boolean).join(" · ")}
+        title={doc.title}
+        image={heroImageOr(doc.heroImage, fallbackPhoto)}
+      />
+      <div className="container section story-layout">
+        <ol className="story-steps">
+          {steps.map((step, i) => (
+            <li key={step.n} data-reveal style={{ "--i": i } as React.CSSProperties}>
+              <span className="story-num" aria-hidden="true">
+                0{step.n}
+              </span>
+              <div>
+                <h2>{step.title}</h2>
+                <RichText value={step.value} />
+              </div>
+            </li>
+          ))}
+        </ol>
+        <aside className="story-sheet" data-reveal="right">
+          <p className="toc-label">{st.sheet}</p>
           {/* Logo only for named stories, i.e. with the client's written approval. */}
           {!doc.anonymised && doc.logo?.asset && (
             <Image
@@ -224,46 +259,45 @@ export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }
               style={{ objectFit: "contain", width: "auto" }}
             />
           )}
-          {client && <span>{client}</span>}
-          {doc.country && (
-            <span>
-              {t.labels.country} : {doc.country}
-            </span>
-          )}
-        </div>
-      </PageHero>
-      <div className="container">
-        <div className="steps section">
-          {[
-            { n: 1, title: t.labels.context, value: doc.context },
-            { n: 2, title: t.labels.solution, value: doc.solution },
-            { n: 3, title: t.labels.result, value: doc.result },
-          ].map((step) =>
-            step.value ? (
-              <div key={step.n} className="card">
-                <h3>
-                  <span className="num">0{step.n}</span>
-                  {step.title}
-                </h3>
-                <RichText value={step.value} />
+          <dl>
+            {client && (
+              <div>
+                <dt>{st.client}</dt>
+                <dd>{client}</dd>
               </div>
-            ) : null,
-          )}
-        </div>
-        {doc.services?.length || doc.industries?.length ? (
-          <ul className="tags">
-            {doc.services?.map((s) => (
-              <li key={s.slug}>
-                <Link href={sectionPath(locale, "expertise", s.slug)}>{s.title}</Link>
-              </li>
-            ))}
-            {doc.industries?.map((i) => (
-              <li key={i.slug}>
-                <Link href={sectionPath(locale, "industries", i.slug)}>{i.title}</Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+            )}
+            {doc.country && (
+              <div>
+                <dt>{t.labels.country}</dt>
+                <dd>{doc.country}</dd>
+              </div>
+            )}
+            {doc.services?.length ? (
+              <div>
+                <dt>{t.nav.expertise}</dt>
+                <dd>
+                  {doc.services.map((s) => (
+                    <Link key={s.slug} href={sectionPath(locale, "expertise", s.slug)}>
+                      {s.title}
+                    </Link>
+                  ))}
+                </dd>
+              </div>
+            ) : null}
+            {doc.industries?.length ? (
+              <div>
+                <dt>{t.nav.industries}</dt>
+                <dd>
+                  {doc.industries.map((i) => (
+                    <Link key={i.slug} href={sectionPath(locale, "industries", i.slug)}>
+                      {i.title}
+                    </Link>
+                  ))}
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+        </aside>
       </div>
       <ContactBand locale={locale} />
     </>
