@@ -3528,6 +3528,18 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
 .page-hero-photo .lead {
   color: rgba(255, 255, 255, 0.9);
 }
+/* Page not found: a full photo top with three ways out. */
+.not-found {
+  min-height: min(78vh, 720px);
+  display: flex;
+  align-items: center;
+}
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
 /* Article, job and blog tops now always have a photo: their meta line and link turn white. */
 .page-hero-photo .meta {
   color: rgba(255, 255, 255, 0.88);
@@ -4403,7 +4415,8 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
     align-items: start;
   }
 }
-.svc-list ol {
+.svc-list ol,
+.svc-rows {
   list-style: none;
   margin: 0;
   padding: 0;
