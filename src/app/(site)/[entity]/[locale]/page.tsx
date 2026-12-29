@@ -5,6 +5,7 @@ import homeCloud from "@/assets/hero/home-cloud.jpg";
 import homeCode from "@/assets/hero/home-code.jpg";
 import homeNetwork from "@/assets/hero/home-network.jpg";
 import { ArrowIcon, UiIcon } from "@/components/Icons";
+import { EntityLocator, type Office } from "@/components/interactive/EntityLocator";
 import { HeroSlider } from "@/components/interactive/HeroSlider";
 import { CeoSection, TeamSection } from "@/components/pages/People";
 import { JsonLd } from "@/components/StructuredData";
@@ -14,6 +15,7 @@ import { ServiceGrid, StoryCards, articleCardData, serviceIconFor, type ArticleC
 import { isLocale, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { entityOrigin, isEntity, type Entity } from "@/lib/entity";
+import { getEntityInfo, type EntityInfo } from "@/lib/entity-info";
 import { serviceLines } from "@/lib/navigation";
 import { sanityFetch } from "@/sanity/client";
 import { homeQuery } from "@/sanity/queries";
@@ -35,7 +37,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
   if (!isEntity(entity) || !isLocale(locale)) return null;
   const t = getDictionary(locale);
   const x = homeExtra[locale];
-  const home = await sanityFetch<Home>(homeQuery, { locale, entity }, null);
+  const [home, offices] = await Promise.all([sanityFetch<Home>(homeQuery, { locale, entity }, null), locatorOffices(locale, entity)]);
 
   const services = home?.services?.length
     ? home.services.map((s) => ({ ...s, icon: serviceIconFor(locale, s.slug) }))
@@ -124,14 +126,17 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
         </div>
       </section>
 
-      {/* France / Africa */}
-      <section className="section-tint" aria-labelledby="home-group">
-        <div className="container section">
+      {/* France / Africa: map and contact card of each company, full width */}
+      <section className="section-tint locator-section" aria-labelledby="home-group">
+        <div className="container">
           <SectionHead eyebrow={t.home.groupEyebrow} title={t.home.groupTitle} id="home-group" />
-          <div className="entity-split">
-            <EntityCard locale={locale} current={entity} target="france" />
-            <EntityCard locale={locale} current={entity} target="africa" />
-          </div>
+        </div>
+        <div data-reveal>
+          <EntityLocator
+            offices={offices}
+            initial={entity}
+            labels={{ map: x.locator.map, localTime: x.locator.localTime, open: x.locator.open, closed: x.locator.closed }}
+          />
         </div>
       </section>
 
@@ -223,31 +228,44 @@ function SectionHead({ eyebrow, title, id, link }: { eyebrow: string; title: str
   );
 }
 
-function EntityCard({ locale, current, target }: { locale: Locale; current: Entity; target: Entity }) {
+// Contact card of each company for the map block. The Africa card leads to the subsidiary page
+// on the Africa site (spec §5: promoted from this block). Africa details stay hidden until known.
+async function locatorOffices(locale: Locale, current: Entity): Promise<Office[]> {
   const t = getDictionary(locale);
-  const isFrance = target === "france";
-  // The Africa card leads to the subsidiary page on the Africa site (spec §5: promoted from this banner).
-  const href = isFrance
-    ? current === "france"
-      ? sectionPath(locale, "about")
-      : `${entityOrigin("france")}/${locale}`
-    : `${entityOrigin("africa")}${sectionPath(locale, "africa")}`;
-  return (
-    <a className={`entity-card entity-${target}`} href={href} data-reveal={isFrance ? "left" : "right"}>
-      <span className="entity-where">{isFrance ? t.home.franceWhere : t.home.africaWhere}</span>
-      <h3>
-        Adibone Technology Services
-        {!isFrance && (
-          <>
-            {" "}
-            <span className="badge">AFRICA</span>
-          </>
-        )}
-      </h3>
-      <p>{isFrance ? t.home.franceText : t.home.africaText}</p>
-      <span className="link-arrow">
-        {current === target || !isFrance ? t.cta.learnMore : t.home.visit} <ArrowIcon size={14} />
-      </span>
-    </a>
-  );
+  const l = homeExtra[locale].locator;
+  const [fr, af] = await Promise.all([getEntityInfo("france"), getEntityInfo("africa")]);
+  const rows = (info: EntityInfo, hours?: string) =>
+    [
+      info.addressLines.length ? { label: l.address, value: info.addressLines.join(", ") } : null,
+      info.phones.length ? { label: l.phone, value: info.phones.join(" · ") } : null,
+      hours ? { label: l.hours, value: hours } : null,
+    ].filter((r): r is { label: string; value: string } => r !== null);
+  return [
+    {
+      key: "france",
+      tab: l.tabs.france,
+      flag: "linear-gradient(90deg, #002395 33.3%, #fff 33.3% 66.6%, #ed2939 66.6%)",
+      where: t.home.franceWhere,
+      name: fr.legalName,
+      text: t.home.franceText,
+      rows: rows(fr, t.hours),
+      timeZone: "Europe/Paris",
+      hours: [8, 18],
+      href: current === "france" ? sectionPath(locale, "about") : `${entityOrigin("france")}/${locale}`,
+      cta: current === "france" ? t.cta.learnMore : t.home.visit,
+    },
+    {
+      key: "africa",
+      tab: l.tabs.africa,
+      flag: "linear-gradient(90deg, #007a5e 33.3%, #ce1126 33.3% 66.6%, #fcd116 66.6%)",
+      where: t.home.africaWhere,
+      name: "Adibone Technology Services",
+      badge: "AFRICA",
+      text: t.home.africaText,
+      rows: rows(af),
+      timeZone: "Africa/Douala",
+      href: `${entityOrigin("africa")}${sectionPath(locale, "africa")}`,
+      cta: t.cta.learnMore,
+    },
+  ];
 }

@@ -18,6 +18,17 @@ type HomeExtra = {
   };
   faq: { eyebrow: string; title: string; text: string; cta: string; items: { q: string; a: string }[] };
   final: { title: string; highlight: string; text: string };
+  // France / Africa block: map, tabs and contact card (EntityLocator).
+  locator: {
+    tabs: { france: string; africa: string };
+    map: string;
+    address: string;
+    phone: string;
+    hours: string;
+    localTime: string;
+    open: string;
+    closed: string;
+  };
   footerWatermark: string;
   // Scrolling keyword strip (services and standards Adibone works with).
   marquee: string[];
@@ -78,6 +89,16 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       title: "Prêt à lancer votre projet ?",
       highlight: "Parlons-en.",
       text: "Décrivez-nous votre besoin, un expert revient vers vous.",
+    },
+    locator: {
+      tabs: { france: "France", africa: "Afrique" },
+      map: "Carte de l'Europe et de l'Afrique : la France et le Cameroun, où se trouvent les deux entités d'Adibone",
+      address: "Adresse",
+      phone: "Téléphone",
+      hours: "Horaires",
+      localTime: "Heure locale",
+      open: "Ouvert maintenant",
+      closed: "Fermé pour le moment",
     },
     footerWatermark: "depuis 2019",
     method: {
@@ -170,6 +191,16 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       highlight: "Let's talk.",
       text: "Tell us what you need and an expert will get back to you.",
     },
+    locator: {
+      tabs: { france: "France", africa: "Africa" },
+      map: "Map of Europe and Africa: France and Cameroon, where Adibone's two companies are based",
+      address: "Address",
+      phone: "Phone",
+      hours: "Opening hours",
+      localTime: "Local time",
+      open: "Open now",
+      closed: "Closed right now",
+    },
     footerWatermark: "since 2019",
     method: {
       eyebrow: "How we work",
@@ -260,6 +291,16 @@ export const homeExtra: Record<Locale, HomeExtra> = {
       title: "¿Listo para lanzar su proyecto?",
       highlight: "Hablemos.",
       text: "Cuéntenos lo que necesita y un experto le responderá.",
+    },
+    locator: {
+      tabs: { france: "Francia", africa: "África" },
+      map: "Mapa de Europa y África: Francia y Camerún, donde están las dos empresas de Adibone",
+      address: "Dirección",
+      phone: "Teléfono",
+      hours: "Horario",
+      localTime: "Hora local",
+      open: "Abierto ahora",
+      closed: "Cerrado en este momento",
     },
     footerWatermark: "desde 2019",
     method: {
