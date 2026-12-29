@@ -30,11 +30,11 @@ export function ApplicationForm({
   privacyHref: string;
   title: string;
 }) {
-  const { formRef, status, errors, globalError, enhanced, demo, onSubmit, clearError } = useAjaxForm("/api/apply", validate);
+  const { formRef, status, errors, globalError, enhanced, onSubmit, clearError } = useAjaxForm("/api/apply", validate);
   const headingId = useId();
 
   if (status === "success") {
-    return <Success title={strings.applySuccess} text={strings.applySuccessText} note={demo ? strings.demoNote : undefined} />;
+    return <Success title={strings.applySuccess} text={strings.applySuccessText} />;
   }
 
   const common = { errors, strings, onInput: clearError };

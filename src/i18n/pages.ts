@@ -26,7 +26,6 @@ const strings = {
       send: "Send my request",
       sending: "Sending…",
       successTitle: "Thank you, your request has been sent.",
-      demoNote: "Demo mode: no email was actually sent.",
       successText: "An expert will get back to you shortly. Check your inbox, including the spam folder.",
       another: "Send another request",
       errors: {
@@ -156,7 +155,6 @@ const strings = {
       send: "Envoyer ma demande",
       sending: "Envoi en cours…",
       successTitle: "Merci, votre demande a bien été envoyée.",
-      demoNote: "Mode démo : aucun email n''a réellement été envoyé.",
       successText: "Un expert revient vers vous rapidement. Pensez à vérifier vos courriers indésirables.",
       another: "Envoyer une autre demande",
       errors: {
@@ -286,7 +284,6 @@ const strings = {
       send: "Enviar mi solicitud",
       sending: "Enviando…",
       successTitle: "Gracias, su solicitud ha sido enviada.",
-      demoNote: "Modo demo: no se ha enviado ningún correo.",
       successText: "Un experto se pondrá en contacto con usted en breve. Revise también la carpeta de spam.",
       another: "Enviar otra solicitud",
       errors: {

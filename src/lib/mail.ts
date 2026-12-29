@@ -40,8 +40,9 @@ export type Mail = {
 
 // Demo mode for the staging site only (FORMS_DEMO=1 and no SMTP): forms answer "sent" and the
 // message is only logged, so the CEO can try the full journey before Zoho is set up.
-// Never set FORMS_DEMO on the production server: real requests would be lost.
-export const isDemoMail = !isMailConfigured && process.env.FORMS_DEMO === "1";
+// Never set FORMS_DEMO on the production server: real requests would be lost. Nothing on the page
+// says it is a demo: the success message is the same as in production.
+const isDemoMail = !isMailConfigured && process.env.FORMS_DEMO === "1";
 
 export async function sendMail(mail: Mail): Promise<void> {
   if (!transport) {

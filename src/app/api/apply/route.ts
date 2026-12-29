@@ -15,7 +15,7 @@ import {
   wantsJson,
   type FieldErrors,
 } from "@/lib/forms";
-import { isDemoMail, recipientsFor, sendMail } from "@/lib/mail";
+import { recipientsFor, sendMail } from "@/lib/mail";
 
 // Job application with CV (spec §5 Careers). The CV is attached to the email and never
 // stored on the server (GDPR: data minimisation, see the privacy policy).
@@ -95,5 +95,5 @@ export async function POST(request: Request) {
     console.error("[apply] send failed", error);
     return reply(502, { ok: false, error: "send" });
   }
-  return reply(200, { ok: true, demo: isDemoMail });
+  return reply(200, { ok: true });
 }
