@@ -14,7 +14,7 @@ type AfricaContent = {
   lead: string;
   overviewTitle: string;
   overview: string[];
-  facts: { status: [string, string]; capital: string; country: [string, string]; payment: string };
+  facts: { status: [string, string]; capital: string; country: [string, string]; payment: string; office: string };
   offersTitle: string;
   offersText: string;
   offers: Offer[];
@@ -42,6 +42,7 @@ export const africaContent: Record<Locale, AfricaContent> = {
       capital: "Capital",
       country: ["Pays", "Cameroun"],
       payment: "Paiement",
+      office: "Bureau",
     },
     offersTitle: "Des offres pensées pour l'Afrique",
     offersText: "Les expertises du groupe, adaptées aux besoins des entreprises et des institutions africaines.",
@@ -91,6 +92,7 @@ export const africaContent: Record<Locale, AfricaContent> = {
       capital: "Share capital",
       country: ["Country", "Cameroon"],
       payment: "Payment",
+      office: "Office",
     },
     offersTitle: "Offers designed for Africa",
     offersText: "The group's expertise, tailored to the needs of African businesses and institutions.",
@@ -138,6 +140,7 @@ export const africaContent: Record<Locale, AfricaContent> = {
       capital: "Capital",
       country: ["País", "Camerún"],
       payment: "Pago",
+      office: "Oficina",
     },
     offersTitle: "Ofertas pensadas para África",
     offersText: "La experiencia del grupo, adaptada a las necesidades de las empresas e instituciones africanas.",

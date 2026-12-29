@@ -13,7 +13,12 @@ https://www.pexels.com/license/). Resized to 1920x809, colour, mozjpeg quality 7
 | about-circuitry.jpg | About | https://www.pexels.com/photo/30547568/ |
 | careers-code.jpg | Careers | https://www.pexels.com/photo/4383298/ |
 | contact-fiber.jpg | Contact | https://www.pexels.com/photo/12932191/ |
-| africa-earth.jpg | Africa page (globe moved to the right on a black canvas) | https://www.pexels.com/photo/30596266/ |
+| africa-earth.jpg | Home page and closing band (globe moved to the right on a black canvas) | https://www.pexels.com/photo/30596266/ |
+| africa-city.jpg | Africa page top (aerial view of a coastal city) | https://www.pexels.com/photo/17291269/ |
+| africa-subsidiary.jpg | Africa page, chapter 1 (1200x800) | https://www.pexels.com/photo/13377869/ |
+| africa-team.jpg | Africa page, chapter 2 (1200x800) | https://www.pexels.com/photo/9301305/ |
+| africa-payment.jpg | Africa page, chapter 3 (1200x800) | https://www.pexels.com/photo/5332468/ |
+| africa-contact.jpg | Africa page, chapter 4 (1200x800) | https://www.pexels.com/photo/14756531/ |
 | service-ai.jpg | Expertise: AI and compliance | https://www.pexels.com/photo/30547566/ |
 | service-payments.jpg | Expertise: Payments and data security | https://www.pexels.com/photo/11391947/ |
 | service-code.jpg | Expertise: Custom development (mirrored) | https://www.pexels.com/photo/5926389/ |

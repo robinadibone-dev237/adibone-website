@@ -66,17 +66,19 @@ export function PageHero({
   title,
   lead,
   image,
+  className,
   children,
 }: {
   eyebrow?: string;
   title: string;
   lead?: string;
   image?: StaticImageData | SanityHeroImage;
+  className?: string;
   children?: React.ReactNode;
 }) {
   const hasPhoto = !!image && ("src" in image || !!image.asset);
   return (
-    <section className={`page-hero section${hasPhoto ? " page-hero-photo" : ""}`}>
+    <section className={["page-hero section", hasPhoto && "page-hero-photo", className].filter(Boolean).join(" ")}>
       {hasPhoto && <HeroPhoto image={image} />}
       <div className="container">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
