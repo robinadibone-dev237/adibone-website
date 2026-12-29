@@ -11,7 +11,7 @@ import { CeoSection, TeamSection } from "@/components/pages/People";
 import { JsonLd } from "@/components/StructuredData";
 import { homeExtra } from "@/lib/home-content";
 import { FeaturedPosts } from "@/components/FeaturedPosts";
-import { ServiceGrid, StoryCards, articleCardData, serviceIconFor, type ArticleCard, type StoryCard } from "@/components/templates/shared";
+import { ServiceBento, StoryCards, articleCardData, serviceIconFor, type ArticleCard, type StoryCard } from "@/components/templates/shared";
 import { isLocale, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { entityOrigin, isEntity, type Entity } from "@/lib/entity";
@@ -72,7 +72,7 @@ export default async function HomePage({ params }: { params: Promise<{ entity: s
       {/* Service lines */}
       <section className="section container" aria-labelledby="home-expertise">
         <SectionHead eyebrow={t.home.expertiseEyebrow} title={t.home.expertiseTitle} id="home-expertise" />
-        <ServiceGrid locale={locale} services={services} />
+        <ServiceBento locale={locale} services={services} />
       </section>
 
       {/* Scrolling keyword strip, right after the services it summarises (decorative: same words as the cards) */}

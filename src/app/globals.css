@@ -1092,6 +1092,146 @@ html.reveal-ready [data-reveal="zoom"]:not(.is-visible) {
   }
 }
 
+/* Home page service lines (ServiceBento): photo tiles of mixed sizes, square corners.
+   Six services: the first is wide and the third tall (4 columns on desktop, 2 on tablets). */
+.service-bento {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-auto-rows: 260px;
+}
+.service-bento > li {
+  min-width: 0;
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .service-bento.is-six {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .service-bento.is-six > li:nth-child(1) {
+    grid-column: span 2;
+  }
+  .service-bento.is-six > li:nth-child(3) {
+    grid-row: span 2;
+  }
+}
+@media (min-width: 900px) {
+  .service-bento.is-six {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 290px;
+  }
+  .service-bento.is-six > li:nth-child(1) {
+    grid-column: span 2;
+  }
+  .service-bento.is-six > li:nth-child(3) {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 599px) {
+  .service-bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 230px;
+  }
+}
+.bento-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 100%;
+  padding: 24px;
+  overflow: hidden;
+  background: #0d1b2a;
+  color: #fff;
+  text-decoration: none;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.bento-tile img {
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+/* Dark shade from the bottom so the white text stays readable on any photo. */
+.bento-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(8, 20, 35, 0.08) 20%, rgba(8, 20, 35, 0.9));
+}
+/* Orange line drawn along the bottom edge on hover. */
+.bento-tile::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), #f7941d);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.bento-tile > :not(img) {
+  position: relative;
+  z-index: 2;
+}
+.bento-tile:hover,
+.bento-tile:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(15, 63, 102, 0.22);
+}
+.bento-tile:hover img,
+.bento-tile:focus-visible img {
+  transform: scale(1.06);
+}
+.bento-tile:hover::after,
+.bento-tile:focus-visible::after {
+  transform: scaleX(1);
+}
+.bento-tile:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.bento-num {
+  color: var(--orange);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.bento-tile h3 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+.service-bento.is-six > li:first-child h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+}
+.bento-tile p {
+  margin: 0;
+  color: #d6e2ee;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento-tile,
+  .bento-tile img,
+  .bento-tile::after {
+    transition: none;
+  }
+}
+
 .service-grid {
   list-style: none;
   margin: 0;
@@ -3386,69 +3526,7 @@ html:not([data-scrolled])
   }
 }
 
-/* ---------- Home: about teaser (photo + offset square + badge, checklist) ---------- */
-.about-teaser {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(48px, 7vw, 104px);
-  align-items: center;
-}
-.about-visual {
-  position: relative;
-  padding: 24px 0 0 24px;
-  max-width: 440px;
-  margin-bottom: 28px;
-}
-.about-square {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 120px;
-  height: 120px;
-  background: var(--orange);
-  border-radius: 4px;
-}
-.about-photo {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 22%;
-  border-radius: var(--radius);
-}
-.about-badge {
-  position: absolute;
-  right: -28px;
-  bottom: -28px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  /* Darker brand blue: the orange figure passes WCAG AA large-text contrast (3.9:1). */
-  background: var(--blue-dark);
-  color: #fff;
-  padding: 22px 26px;
-  border-radius: var(--radius);
-  box-shadow: 0 18px 40px rgba(28, 117, 188, 0.3);
-}
-.about-badge strong {
-  font-family: var(--font-heading);
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  line-height: 1;
-  color: var(--orange);
-}
-.about-badge span {
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.85);
-}
-.about-teaser h2 {
-  margin: 6px 0 16px;
-}
-.about-text {
-  color: var(--muted);
-  margin: 0 0 20px;
-}
+/* ---------- Checklist, underlined link, inline partner logo ---------- */
 .check-list {
   list-style: none;
   padding: 0;
@@ -3489,12 +3567,6 @@ html:not([data-scrolled])
 .link-underline:hover {
   gap: 12px;
 }
-.about-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 32px;
-}
 .partner-inline {
   display: inline-flex;
   align-items: center;
@@ -3515,17 +3587,6 @@ html:not([data-scrolled])
   .partner-inline {
     padding-left: 0;
     border-left: 0;
-  }
-}
-@media (max-width: 899px) {
-  .about-teaser {
-    grid-template-columns: 1fr;
-  }
-  .about-visual {
-    max-width: 360px;
-  }
-  .about-badge {
-    right: 0;
   }
 }
 
@@ -3687,61 +3748,122 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
 }
 
 /* ---------- Our team (home and about) ----------
-   Text on the left, a large photo on the right (orange square behind its top-right corner,
-   badge over its bottom-left corner). */
-.team-section {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+   The group photo across the full width (flags tag in its top-right corner), a white card with
+   the text overlapping its bottom-left corner, the two values and Zoho beside the card. */
+.team-band {
+  padding-block: var(--section-gap);
 }
-.team-section .team-visual {
-  order: 2;
-  max-width: 680px;
-  width: 100%;
-  justify-self: end;
-  padding: 24px 24px 0 0;
+.team-band-media {
+  position: relative;
+  height: clamp(300px, 40vw, 540px);
+  overflow: hidden;
+  background: var(--tint);
 }
-.team-section .about-square {
-  left: auto;
-  right: 0;
-}
-.team-section .about-badge {
-  right: auto;
-  left: -28px;
-}
-.team-photo {
-  aspect-ratio: 3 / 2;
+.team-band-photo {
+  object-fit: cover;
   object-position: 50% 30%;
 }
-@media (max-width: 899px) {
-  .team-section {
-    grid-template-columns: 1fr;
-  }
-  .team-section .team-visual {
-    justify-self: stretch;
-    max-width: none;
-  }
-  .team-section .about-badge {
-    left: 0;
-  }
-}
-.value-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 28px;
-  display: grid;
-  gap: 14px;
-}
-.value-list li {
+.team-band-flags {
+  position: absolute;
+  z-index: 1;
+  top: 28px;
+  right: max(16px, calc((100vw - 1200px) / 2));
   display: flex;
-  gap: 12px;
-  align-items: flex-start;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
 }
-.value-list strong {
+.team-band-flags > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.team-flag {
+  width: 22px;
+  height: 14px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.team-band-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.team-card {
+  position: relative;
+  z-index: 1;
+  margin-top: -200px;
+  padding: clamp(28px, 4vw, 44px);
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(15, 63, 102, 0.16);
+}
+.team-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--orange), #f7941d);
+}
+.team-card h2 {
+  margin: 6px 0 14px;
+}
+.team-text {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+.team-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 40px;
+}
+.team-values {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+.team-values strong {
   display: block;
+  margin-bottom: 4px;
   color: var(--blue-text);
   font-family: var(--font-heading);
+  font-size: 1.15rem;
+  line-height: 1.25;
 }
-.value-list li > span:last-child {
+.team-values span {
   color: var(--muted);
+}
+.team-aside .partner-inline {
+  padding-left: 0;
+  border-left: 0;
+}
+@media (max-width: 899px) {
+  .team-band-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .team-card {
+    margin-top: -72px;
+  }
+  .team-aside {
+    padding-top: 24px;
+  }
+}
+@media (max-width: 599px) {
+  .team-band-flags {
+    top: 16px;
+  }
+  .team-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Who is Eric Pauwawe? (home and about) ---------- */
@@ -4485,8 +4607,8 @@ html[data-intro-done] .split:not(.split-replay) .wi {
   transform: translate(3px, 3px);
 }
 
-/* Scroll-linked depth where the browser supports it (Chrome, Edge): watermarks glide sideways,
-   the orange square floats. Other browsers simply show them still. */
+/* Scroll-linked depth where the browser supports it (Chrome, Edge): watermarks glide sideways.
+   Other browsers simply show them still. */
 @supports (animation-timeline: view()) {
   @keyframes drift-x {
     from {
@@ -4496,20 +4618,8 @@ html[data-intro-done] .split:not(.split-replay) .wi {
       transform: translateX(-14%);
     }
   }
-  @keyframes float-y {
-    from {
-      transform: translateY(36px);
-    }
-    to {
-      transform: translateY(-36px);
-    }
-  }
   .footer-watermark {
     animation: drift-x linear both;
-    animation-timeline: view();
-  }
-  .about-square {
-    animation: float-y linear both;
     animation-timeline: view();
   }
   /* Call to action photo: moves slower than the page while the section crosses the screen. */
@@ -4678,8 +4788,7 @@ html[data-intro-done] .split:not(.split-replay) .wi {
   .locator-country,
   .locator-panel,
   .final-media,
-  .footer-watermark,
-  .about-square {
+  .footer-watermark {
     animation: none !important;
   }
   .preloader {
