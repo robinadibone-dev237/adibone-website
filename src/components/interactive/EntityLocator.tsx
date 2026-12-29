@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { mapShapes as M } from "@/lib/map-shapes";
+import { mapPoint, mapShapes as M } from "@/lib/map-shapes";
 
 // Home page "one group, two companies" block: a map of Europe and Africa with France and Cameroon
 // in colour and a route between the two offices, next to tabs that switch the contact card.
@@ -19,6 +19,8 @@ export type Office = {
   text: string;
   rows: { label: string; value: string }[];
   timeZone: string;
+  // Office position ("Position sur la carte" in the entity settings): where the pin goes.
+  geo: { lat: number; lng: number };
   // Office hours (local, Monday to Friday) when known: shows "open now" or "closed".
   hours?: [number, number];
   href: string;
@@ -55,8 +57,12 @@ export function EntityLocator({ offices, labels, initial }: { offices: Office[];
   useEffect(() => setStill(matchMedia("(prefers-reduced-motion: reduce)").matches), []);
 
   const open = now && office.hours ? !now.weekend && now.hour >= office.hours[0] && now.hour < office.hours[1] : null;
-  const [fx, fy] = M.colombes;
-  const [cx, cy] = M.cameroon_pin;
+  const at = (key: Office["key"]) => {
+    const g = offices.find((o) => o.key === key)?.geo ?? { lat: 0, lng: 0 };
+    return mapPoint(g.lat, g.lng);
+  };
+  const [fx, fy] = at("france");
+  const [cx, cy] = at("africa");
   const route = `M${fx} ${fy}Q${Math.min(fx, cx) - 170} ${(fy + cy) / 2} ${cx} ${cy}`;
 
   const country = (key: Office["key"], d: string) => {

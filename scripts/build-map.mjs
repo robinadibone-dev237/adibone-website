@@ -1,7 +1,7 @@
 // Builds the France / Africa map for the site from Natural Earth 50m countries (public domain).
 // Usage: node scripts/build-map.mjs <ne_50m_admin_0_countries.geojson> .  (file from github.com/nvkelso/natural-earth-vector)
 // Writes public/maps/world-land.svg (SVG luminance mask)
-// and src/lib/map-shapes.ts (France, Cameroon and the two pins, same coordinates).
+// and src/lib/map-shapes.ts (France, Cameroon and mapPoint() for the pins, same coordinates).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 const [, , src, repo] = process.argv;
@@ -87,10 +87,12 @@ export const mapShapes = {
   view: [${vx}, ${vy}, ${vx2 - vx}, ${vy2 - vy}] as const,
   france: "${shapes.FRA}",
   cameroon: "${shapes.CMR}",
-  // Colombes (head office) and the middle of Cameroon (no city stated for the Africa office yet).
-  colombes: [${pt(2.24, 48.92)}] as const,
-  cameroon_pin: [${pt(12.4, 5.6)}] as const,
 };
+
+// Map position of a place (the offices' "Position sur la carte" in Sanity).
+export function mapPoint(lat: number, lng: number): [number, number] {
+  return [(lng + ${-B.w}) * ${+(K * S).toFixed(2)}, (${B.n} - lat) * ${S}];
+}
 `,
 );
 console.log(W, H, "land", (all.length / 1024).toFixed(0) + " KB", "FRA", shapes.FRA.length, "CMR", shapes.CMR.length);
