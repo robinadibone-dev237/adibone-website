@@ -3753,8 +3753,9 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
 .team-band {
   padding-block: var(--section-gap);
 }
-/* Right after a tinted block (the method on the home page), the photo starts where the tint ends: no white strip in between. */
-.section-tint + .team-band {
+/* Right after a tinted block (the method on the home page, the CEO on the About page), the photo starts where the tint ends: no white strip in between. */
+.section-tint + .team-band,
+.ceo-section + .team-band {
   padding-top: 0;
 }
 .team-band-media {
