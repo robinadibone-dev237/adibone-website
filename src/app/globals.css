@@ -3654,33 +3654,37 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
   }
 }
 
-/* ---------- Home: final call to action with outlined watermark ---------- */
-/* Darker brand blue: orange and white text on it pass WCAG AA (orange on the logo blue is 2.6:1). */
+/* ---------- Home: call to action over a full-width photo ---------- */
+/* Photo of the Earth (Europe and Africa) right before the France / Africa block. It is taller than
+   the section and slides slower than the page (scroll-linked, see Motion). A dark shade on the text
+   side keeps the white and orange text readable. */
 .final-cta {
   position: relative;
   overflow: hidden;
-  background: var(--blue-dark);
+  isolation: isolate;
+  background: #05080d;
   color: #fff;
-  padding-block: clamp(56px, 8vw, 104px);
+  padding-block: clamp(96px, 12vw, 168px);
 }
-.final-watermark {
+.final-media {
   position: absolute;
-  right: -1%;
-  bottom: -0.2em;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(6rem, 19vw, 16rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  /* Filled, not outlined: an outline also draws the lines where the font's letter parts overlap. */
-  color: rgba(251, 176, 64, 0.1);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
+  inset: -18% 0;
+  z-index: -1;
 }
-/* Leave room for the watermark below the text and the button, so it never runs behind them. */
-.final-cta {
-  padding-bottom: calc(clamp(6rem, 19vw, 16rem) * 0.8 + 16px);
+.final-photo {
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+.final-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 8, 13, 0.88) 0%, rgba(5, 8, 13, 0.55) 45%, rgba(5, 8, 13, 0.1) 100%);
+}
+@media (max-width: 899px) {
+  .final-media::after {
+    background: rgba(5, 8, 13, 0.62);
+  }
 }
 .final-inner {
   position: relative;
@@ -3703,10 +3707,6 @@ html.reveal-ready .method-steps[data-reveal]:not(.is-visible) {
 .final-cta p {
   margin: 0;
   color: rgba(255, 255, 255, 0.85);
-}
-/* The footer's own quote button would repeat the one just above. */
-body:has(.final-cta) .footer-top .btn {
-  display: none;
 }
 
 /* ---------- Footer details ---------- */
@@ -4178,7 +4178,6 @@ html[data-intro-done] .split:not(.split-replay) .wi {
       transform: translateY(-36px);
     }
   }
-  .final-watermark,
   .footer-watermark {
     animation: drift-x linear both;
     animation-timeline: view();
@@ -4186,6 +4185,22 @@ html[data-intro-done] .split:not(.split-replay) .wi {
   .about-square {
     animation: float-y linear both;
     animation-timeline: view();
+  }
+  /* Call to action photo: moves slower than the page while the section crosses the screen. */
+  @keyframes cta-parallax {
+    from {
+      transform: translateY(-14%);
+    }
+    to {
+      transform: translateY(14%);
+    }
+  }
+  .final-cta {
+    view-timeline: --final-cta block;
+  }
+  .final-media {
+    animation: cta-parallax linear both;
+    animation-timeline: --final-cta;
   }
 }
 
@@ -4334,7 +4349,7 @@ html[data-intro-done] .split:not(.split-replay) .wi {
     transform: none !important;
   }
   .marquee-track,
-  .final-watermark,
+  .final-media,
   .footer-watermark,
   .about-square {
     animation: none !important;
