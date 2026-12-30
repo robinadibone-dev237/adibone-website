@@ -125,6 +125,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const s = getPageStrings(data.locale);
     return {
       title: s.legal.pages[data.legal],
+      description: cleanDescription(s.legal.descriptions[data.legal]),
       alternates: {
         canonical: legalPath(data.locale, data.legal),
         languages: withXDefault(Object.fromEntries(locales.map((l) => [l, legalPath(l, data.legal)]))),
