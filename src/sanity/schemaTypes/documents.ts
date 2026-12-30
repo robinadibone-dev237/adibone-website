@@ -389,7 +389,15 @@ export const article = defineType({
           name: "alt",
           title: "Description de l'image",
           type: "string",
-          description: "Ce que montre l'image, en une phrase.",
+          description: "Ce que montre l'image, en une phrase (lu par les malvoyants et par Google).",
+          // Warning, not an error: articles already published without it can still be updated.
+          validation: (r) =>
+            r
+              .custom((alt: string | undefined, context) => {
+                const image = context.parent as { asset?: unknown } | undefined;
+                return !image?.asset || alt?.trim() ? true : "Décrivez l'image en une phrase.";
+              })
+              .warning(),
         }),
       ],
     }),
