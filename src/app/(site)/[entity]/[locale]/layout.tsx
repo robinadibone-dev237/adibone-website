@@ -15,6 +15,7 @@ import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { entities, entityOrigin, isEntity } from "@/lib/entity";
 import { getEntityInfo, telHref, whatsappHref } from "@/lib/entity-info";
+import { ogLocale, withXDefault } from "@/lib/seo";
 import "../../../globals.css";
 import "../../../preloader.css";
 
@@ -54,8 +55,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     metadataBase: new URL(entityOrigin(entity)),
     title: { default: "Adibone Technology Services · Think digitally", template: "%s · Adibone" },
     description: t.home.text,
-    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
-    openGraph: { siteName: "Adibone Technology Services", locale, type: "website" },
+    // Home alternates; "/" picks the visitor's language (middleware), hence x-default. No canonical
+    // here: every page would inherit it (the home page sets its own).
+    alternates: { languages: withXDefault(Object.fromEntries(locales.map((l) => [l, `/${l}`])), "/") },
+    openGraph: { siteName: "Adibone Technology Services", locale: ogLocale(locale, entity), type: "website" },
   };
 }
 

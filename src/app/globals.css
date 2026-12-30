@@ -5352,9 +5352,10 @@ html[data-intro-done] .split:not(.split-replay) .wi {
   font-size: clamp(1.1rem, 2.2vw, 1.5rem);
   white-space: nowrap;
 }
+/* --blue-text: the logo blue in light mode, a lighter blue in dark mode (the logo blue is 3.3:1 there). */
 .marquee li:nth-child(even) {
   color: transparent;
-  -webkit-text-stroke: 1px var(--blue);
+  -webkit-text-stroke: 1px var(--blue-text);
 }
 .marquee li::after {
   content: "";
