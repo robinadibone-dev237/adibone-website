@@ -5,6 +5,7 @@ import { DraftBar } from "@/components/DraftBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Analytics, AudienceNotice } from "@/components/interactive/Analytics";
+import { BootFallback } from "@/components/interactive/BootFallback";
 import { PageCurtain } from "@/components/interactive/PageCurtain";
 import { RevealObserver } from "@/components/interactive/RevealObserver";
 import { ScrollUI } from "@/components/interactive/ScrollUI";
@@ -75,6 +76,7 @@ export default async function SiteLayout({ children, params }: { children: React
     <html lang={locale} className={`${heading.variable} ${body.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <BootFallback />
         {/* Loading screen like the old site (logo filling with colour), first page of the visit only.
             The inline script runs before the overlay is parsed, so later pages never flash it. */}
         <script dangerouslySetInnerHTML={{ __html: preloaderScript(entityOrigin(entity === "france" ? "africa" : "france")) }} />
