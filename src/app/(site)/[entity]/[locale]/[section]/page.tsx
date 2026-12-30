@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     careers: s.careers.lead,
     about: s.about.lead,
     contact: s.contact.lead,
+    legal: s.legal.descriptions.notice,
     africa: africaContent[r.locale].lead,
   };
   // The Africa page also answers on the France host: search engines are pointed to the Africa one.

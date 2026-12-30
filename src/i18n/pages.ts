@@ -96,6 +96,17 @@ const strings = {
         cookies: "Cookies and audience measurement",
         accessibility: "Accessibility",
       },
+      // Search results and link previews (meta description), one per page.
+      descriptions: {
+        notice:
+          "Legal information about the Adibone website: publisher, registered office, registration, publication director, hosting and intellectual property.",
+        privacy:
+          "Which personal data the Adibone website collects, why, how long it is kept and how to exercise your rights under the GDPR.",
+        cookies:
+          "No advertising cookies on the Adibone website: cookieless Matomo audience measurement, a language cookie, and a one-click opt-out.",
+        accessibility:
+          "Adibone's commitment to an accessible website: WCAG 2.1 AA target, measures taken and how to report an accessibility problem.",
+      },
     },
     filters: {
       label: "Filter",
@@ -225,6 +236,16 @@ const strings = {
         cookies: "Cookies et mesure d'audience",
         accessibility: "Accessibilité",
       },
+      descriptions: {
+        notice:
+          "Informations légales du site Adibone : éditeur, siège, immatriculation, directeur de la publication, hébergement et propriété intellectuelle.",
+        privacy:
+          "Quelles données personnelles le site Adibone collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits (RGPD).",
+        cookies:
+          "Aucun cookie publicitaire sur le site Adibone : mesure d'audience Matomo sans cookie, cookie de langue et opposition en un clic.",
+        accessibility:
+          "L'engagement d'Adibone pour un site accessible : objectif WCAG 2.1 AA, mesures prises et comment signaler un problème d'accessibilité.",
+      },
     },
     filters: {
       label: "Filtrer",
@@ -353,6 +374,16 @@ const strings = {
         privacy: "Política de privacidad",
         cookies: "Cookies y medición de audiencia",
         accessibility: "Accesibilidad",
+      },
+      descriptions: {
+        notice:
+          "Información legal del sitio de Adibone: editor, domicilio social, registro, director de la publicación, alojamiento y propiedad intelectual.",
+        privacy:
+          "Qué datos personales recoge el sitio de Adibone, para qué, cuánto tiempo se conservan y cómo ejercer sus derechos (RGPD).",
+        cookies:
+          "Ninguna cookie publicitaria en el sitio de Adibone: medición de audiencia Matomo sin cookies, cookie de idioma y oposición en un clic.",
+        accessibility:
+          "El compromiso de Adibone con un sitio accesible: objetivo WCAG 2.1 AA, medidas adoptadas y cómo señalar un problema de accesibilidad.",
       },
     },
     filters: {
