@@ -96,6 +96,9 @@ Dans Sanity, chaque service et chaque secteur doit utiliser exactement ces slugs
 
 ## Déploiement (VPS OVH)
 
+Procédure complète de mise en ligne, dans l'ordre : [docs/mise-en-ligne.md](docs/mise-en-ligne.md).
+Vérification automatique après la bascule : `npm run check:live`.
+
 ```bash
 docker build -t adibone-website --build-arg NEXT_PUBLIC_SANITY_PROJECT_ID=xxx --build-arg NEXT_PUBLIC_SITE_URL=https://adibone-ts.com .
 docker run -d -p 3000:3000 --env-file .env.production adibone-website
