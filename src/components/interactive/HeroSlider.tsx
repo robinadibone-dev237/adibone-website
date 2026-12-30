@@ -70,6 +70,7 @@ export function HeroSlider({
           alt=""
           fill
           priority={i === 0}
+          fetchPriority={i === 0 ? "high" : "low"}
           placeholder="blur"
           sizes="100vw"
         />

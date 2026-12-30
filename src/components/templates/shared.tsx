@@ -42,7 +42,8 @@ export function heroImageOr(sanity: SanityHeroImage, builtIn?: StaticImageData):
 
 function HeroPhoto({ image }: { image: StaticImageData | SanityHeroImage }) {
   if (!image) return null;
-  if ("src" in image) return <Image className="hero-photo" src={image} alt="" fill priority placeholder="blur" sizes="100vw" />;
+  if ("src" in image)
+    return <Image className="hero-photo" src={image} alt="" fill priority fetchPriority="high" placeholder="blur" sizes="100vw" />;
   if (!image.asset) return null;
   const src = urlFor(image).width(2400).quality(75).url();
   const position = image.hotspot ? `${Math.round(image.hotspot.x * 100)}% ${Math.round(image.hotspot.y * 100)}%` : undefined;
@@ -53,6 +54,7 @@ function HeroPhoto({ image }: { image: StaticImageData | SanityHeroImage }) {
       alt=""
       fill
       priority
+      fetchPriority="high"
       sizes="100vw"
       {...(image.lqip ? { placeholder: "blur" as const, blurDataURL: image.lqip } : {})}
       style={position ? { objectPosition: position } : undefined}

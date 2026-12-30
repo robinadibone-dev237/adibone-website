@@ -30,6 +30,7 @@ import {
 import { getPageStrings } from "@/i18n/pages";
 import { entityOrigin, isEntity, type Entity } from "@/lib/entity";
 import { getEntityInfo } from "@/lib/entity-info";
+import { cleanDescription, withXDefault } from "@/lib/seo";
 import { industries, serviceLines } from "@/lib/navigation";
 import { sectionTypes } from "@/lib/sections";
 import { sanityFetch } from "@/sanity/client";
@@ -124,7 +125,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const s = getPageStrings(data.locale);
     return {
       title: s.legal.pages[data.legal],
-      alternates: { languages: Object.fromEntries(locales.map((l) => [l, legalPath(l, data.legal)])) },
+      alternates: {
+        canonical: legalPath(data.locale, data.legal),
+        languages: withXDefault(Object.fromEntries(locales.map((l) => [l, legalPath(l, data.legal)]))),
+      },
     };
   }
   const { doc, alternates, locale, section, slug } = data;
@@ -132,11 +136,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const share = [doc.seo?.image, doc.heroImage, doc.mainImage].find((img) => img?.asset);
   const images = share ? [{ url: urlFor(share).width(1200).height(630).fit("crop").url(), width: 1200, height: 630 }] : undefined;
   const title = doc.seo?.title ?? doc.title;
-  const description = doc.seo?.description ?? doc.summary ?? doc.excerpt;
+  const description = cleanDescription(doc.seo?.description ?? doc.summary ?? doc.excerpt);
   const metadata: Metadata = {
     title,
     description,
-    alternates: { canonical: sectionPath(locale, section, slug), languages: alternates },
+    alternates: { canonical: sectionPath(locale, section, slug), languages: withXDefault(alternates) },
   };
   // Only set openGraph/twitter when this page has something of its own: a key set to undefined
   // would wipe the preview inherited from the layout (logo card) instead of keeping it.

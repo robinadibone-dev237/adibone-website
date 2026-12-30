@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ctaEarth from "@/assets/hero/africa-earth.jpg";
@@ -12,11 +13,12 @@ import { JsonLd } from "@/components/StructuredData";
 import { homeExtra } from "@/lib/home-content";
 import { FeaturedPosts } from "@/components/FeaturedPosts";
 import { ServiceBento, StoryCards, articleCardData, serviceIconFor, type ArticleCard, type StoryCard } from "@/components/templates/shared";
-import { isLocale, sectionPath, type Locale } from "@/i18n/config";
+import { isLocale, locales, sectionPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { entityOrigin, isEntity, type Entity } from "@/lib/entity";
 import { getEntityInfo, type EntityInfo } from "@/lib/entity-info";
 import { serviceLines } from "@/lib/navigation";
+import { withXDefault } from "@/lib/seo";
 import { sanityFetch } from "@/sanity/client";
 import { homeQuery } from "@/sanity/queries";
 
@@ -28,6 +30,18 @@ type Home = {
   stories?: StoryCard[];
   articles?: ArticleCard[];
 } | null;
+
+// The home page's own canonical (the layout's alternates and title are inherited).
+export async function generateMetadata({ params }: { params: Promise<{ entity: string; locale: string }> }): Promise<Metadata> {
+  const { entity, locale } = await params;
+  if (!isEntity(entity) || !isLocale(locale)) return {};
+  return {
+    alternates: {
+      canonical: `/${locale}`,
+      languages: withXDefault(Object.fromEntries(locales.map((l) => [l, `/${l}`])), "/"),
+    },
+  };
+}
 
 // Home page blocks (spec §5), in the editorial order of capgemini.com scaled to Adibone:
 // hero, service lines, client stories, method, team, CEO, call to action, France / Africa, articles, FAQ.

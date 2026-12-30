@@ -11,6 +11,7 @@ import { getDictionary } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { africaContent } from "@/lib/africa-content";
 import { entityOrigin, isEntity } from "@/lib/entity";
+import { cleanDescription, withXDefault } from "@/lib/seo";
 
 type Params = Promise<{ entity: string; locale: string; section: string }>;
 
@@ -55,10 +56,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const origin = r.section === "africa" ? entityOrigin("africa") : "";
   return {
     title: titles[r.section],
-    description: descriptions[r.section],
+    description: cleanDescription(descriptions[r.section]),
     alternates: {
       canonical: `${origin}${sectionPath(r.locale, r.section)}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `${origin}${sectionPath(l, r.section)}`])),
+      languages: withXDefault(Object.fromEntries(locales.map((l) => [l, `${origin}${sectionPath(l, r.section)}`]))),
     },
   };
 }
