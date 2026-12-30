@@ -1,16 +1,29 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { CharCounterInput } from "../components/CharCounterInput";
 
 export const seo = defineType({
   name: "seo",
   title: "Google et partage",
   type: "object",
   options: { collapsible: true, collapsed: false },
+  // A gentle reminder only (never blocks publishing): without any picture, a shared link shows the
+  // Adibone logo card. The site takes this image, else the header photo, else the article image.
+  validation: (r) =>
+    r
+      .custom((value: { image?: { asset?: unknown } } | undefined, context) => {
+        const doc = context.document as { heroImage?: { asset?: unknown }; mainImage?: { asset?: unknown } } | undefined;
+        if (value?.image?.asset || doc?.heroImage?.asset || doc?.mainImage?.asset) return true;
+        return "Aucune image pour le partage : un lien envoyé sur WhatsApp ou LinkedIn montrera le logo Adibone. Ajoutez une image de partage ou une photo du haut de page.";
+      })
+      .warning(),
   fields: [
     defineField({
       name: "title",
       title: "Titre dans Google",
       type: "string",
       description: "60 caractères maximum.",
+      options: { maxLength: 60 } as object,
+      components: { input: CharCounterInput },
       validation: (r) => r.max(60).warning("Google coupe les titres au-delà de 60 caractères."),
     }),
     defineField({
@@ -19,6 +32,8 @@ export const seo = defineType({
       type: "text",
       rows: 3,
       description: "Une ou deux phrases, 160 caractères maximum.",
+      options: { maxLength: 160 } as object,
+      components: { input: CharCounterInput },
       validation: (r) => r.max(160).warning("Google coupe les descriptions au-delà de 160 caractères."),
     }),
     defineField({
