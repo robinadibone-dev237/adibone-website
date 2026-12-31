@@ -13,6 +13,7 @@ import {
 } from "@sanity/icons";
 import type { DocumentActionComponent, DocumentActionsResolver, NewDocumentOptionsResolver } from "sanity";
 import type { StructureBuilder, StructureResolver } from "sanity/structure";
+import { TranslateAction } from "./components/TranslateAction";
 import { translatedTypes } from "./schemaTypes";
 import { siteUrl } from "./siteUrl";
 
@@ -158,5 +159,6 @@ const lockedActions = new Set(["delete", "duplicate", "unpublish"]);
 export const documentActions: DocumentActionsResolver = (prev, ctx) => {
   // The two entity settings documents are fixed: no deletion, duplication or unpublishing.
   const actions = ctx.schemaType === "entitySettings" ? prev.filter((a) => !lockedActions.has(a.action ?? "")) : prev;
-  return [...actions, viewOnSite];
+  // TranslateAction shows itself on French translated documents only.
+  return [...actions, viewOnSite, TranslateAction];
 };
