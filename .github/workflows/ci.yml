@@ -1,9 +1,9 @@
 # CI/CD in three stages, each one only if the previous one passed (Gitflow: see docs/workflow-git.md).
 #   1. build   lint, format, Next.js build, typecheck
 #   2. test    end-to-end and accessibility tests (Playwright + axe) on that build
-#   3. deploy  Vercel, for both sites (France and Africa):
+#   3. deploy  Vercel. One Vercel project serves both sites (France and Africa are two domains of it):
 #              - pull request from this repository  -> preview deployment (link in the PR)
-#              - push on develop                    -> staging (adibone-test / adibone-africa-test)
+#              - push on develop                    -> staging (adibone-test.vercel.app, adibone-africa-test.vercel.app)
 #              - push on main                       -> production, only once the repository variable
 #                                                      PRODUCTION_DEPLOY is "true" (host not chosen yet)
 # Vercel's own Git deployments are off (vercel.json): nothing is deployed when a test fails.
@@ -86,7 +86,7 @@ jobs:
           retention-days: 14
 
   deploy:
-    name: deploy (${{ matrix.site }})
+    name: deploy
     needs: test
     # No deployment for pull requests from forks (no secrets there), nor for main until production is switched on.
     if: >-
@@ -95,21 +95,17 @@ jobs:
       (github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PRODUCTION_DEPLOY == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        site: [france, africa]
     # GitHub environments: each deployment shows in the pull request / commit with its link.
     # The "production" environment can require the boss's approval (Settings > Environments).
     environment:
       name: ${{ github.event_name == 'pull_request' && 'preview' || (github.ref == 'refs/heads/main' && 'production' || 'staging') }}
       url: ${{ steps.deploy.outputs.url }}
     env:
-      # Secrets, never in the code. Repository secrets point to the staging projects; the "production"
-      # environment overrides VERCEL_PROJECT_ID_* with the production projects.
+      # Secrets, never in the code. The repository secret points to the staging project (adibone-test); the
+      # "production" environment overrides VERCEL_PROJECT_ID with the production project.
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ matrix.site == 'france' && secrets.VERCEL_PROJECT_ID_FRANCE || secrets.VERCEL_PROJECT_ID_AFRICA }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       # Staging and production are the "production" target of their Vercel project; pull requests are previews.
       VERCEL_TARGET: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
     steps:
@@ -143,4 +139,4 @@ jobs:
         run: |
           url=$(vercel deploy --prebuilt $([ "$VERCEL_TARGET" = production ] && echo --prod) --token="$VERCEL_TOKEN")
           echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "### ${{ matrix.site }}: $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Deployed: $url" >> "$GITHUB_STEP_SUMMARY"

@@ -51,7 +51,7 @@ que si la précédente a réussi. Si une étape échoue, **rien n'est déployé*
 | ---------- | ------------------------------------------------------------------------------------------------- |
 | **build**  | installation, lint, mise en forme du code, construction du site (Next.js), vérification des types |
 | **test**   | tests de bout en bout et d'accessibilité (Playwright + axe) dans 5 navigateurs, sur ce build      |
-| **deploy** | déploiement sur Vercel des deux sites (France et Africa)                                          |
+| **deploy** | déploiement sur Vercel (un seul projet sert les deux sites : France et Africa sont deux adresses) |
 
 | Événement                            | Déploiement                                              |
 | ------------------------------------ | -------------------------------------------------------- |
@@ -75,8 +75,7 @@ fonctionnement (sinon le staging n'est plus mis à jour).
    | -------------------------- | --------------------------------------------------------------------------- |
    | `VERCEL_TOKEN`             | le jeton de l'étape 1                                                       |
    | `VERCEL_ORG_ID`            | Vercel → Team Settings → General → « Team ID »                              |
-   | `VERCEL_PROJECT_ID_FRANCE` | Vercel → projet `adibone-test` → Settings → General → « Project ID »        |
-   | `VERCEL_PROJECT_ID_AFRICA` | Vercel → projet du site Africa de test → Settings → General → « Project ID » |
+   | `VERCEL_PROJECT_ID`        | Vercel → projet `adibone-test` → Settings → General → « Project ID »        |
 3. **GitHub → Settings → General → Default branch** : choisir `develop`. Les nouvelles pull requests
    visent alors `develop` d'elles-mêmes.
 4. **GitHub → Settings → Rules → Rulesets** (ou « Branches ») : protéger `main` et `develop` :
@@ -92,11 +91,11 @@ fonctionnement (sinon le staging n'est plus mis à jour).
 L'hébergeur de production n'est pas encore choisi (OVH ou Vercel Pro, voir `docs/mise-en-ligne.md`).
 Si c'est Vercel :
 
-1. Créer les deux projets Vercel de production (France et Africa), avec leurs variables d'environnement
-   (tableau de `docs/mise-en-ligne.md`).
+1. Créer le projet Vercel de production (avec les domaines adibone-ts.com et africa.adibone-ts.com) et
+   ses variables d'environnement (tableau de `docs/mise-en-ligne.md`).
 2. GitHub → Settings → Environments → `production` → **Environment secrets** :
-   `VERCEL_PROJECT_ID_FRANCE` et `VERCEL_PROJECT_ID_AFRICA` des projets **de production** (ils
-   remplacent ceux du staging pour cet environnement seulement).
+   `VERCEL_PROJECT_ID` du projet **de production** (il remplace celui du staging pour cet
+   environnement seulement).
 3. GitHub → Settings → Secrets and variables → Actions → **Variables** : `PRODUCTION_DEPLOY` = `true`.
 
 Si c'est un serveur OVH, l'étape `deploy` de `main` sera remplacée par un déploiement vers ce serveur.
