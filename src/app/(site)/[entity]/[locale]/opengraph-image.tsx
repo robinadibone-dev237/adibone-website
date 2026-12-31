@@ -39,7 +39,6 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ ent
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", width: "100%" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ display: "flex", background: "#ffffff", borderRadius: 18, padding: "18px 26px" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img */}
             <img src={logo.src} alt="" width={logoWidth} height={88} style={{ objectFit: "contain" }} />
           </div>
         </div>
