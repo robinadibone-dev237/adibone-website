@@ -16,6 +16,7 @@ import {
 import { Badge, Box, Card, Container, Flex, Grid, Heading, Spinner, Stack, Text, type CardProps } from "@sanity/ui";
 import { useCallback, useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { useClient, useCurrentUser, useSchema } from "sanity";
+import { translatedTypes } from "../schemaTypes";
 import { useIntentLink, useRouter, type IntentParameters } from "sanity/router";
 
 // "Accueil" tool, the first screen of the Studio: the frequent tasks in one click, what is waiting to be
@@ -26,8 +27,9 @@ const TYPES = ["article", "job", "story", "homePage", "page", "service", "indust
 // Editor guide (PDF or shared link). Set in the environment, not in the code: the repository is public.
 const GUIDE_URL = process.env.NEXT_PUBLIC_STUDIO_GUIDE_URL;
 
-type Row = { _id: string; _type: string; title?: string; language?: string; _updatedAt: string; published?: boolean };
-type Data = { drafts: Row[]; recent: Row[]; samples: number };
+type Row = { _id: string; _type: string; title?: string; language?: string; _updatedAt: string; published?: boolean; missing?: string[] };
+type Data = { drafts: Row[]; recent: Row[]; samples: number; untranslated: Row[]; untranslatedCount: number };
+type Raw = Omit<Data, "untranslated" | "untranslatedCount"> & { french: (Row & { has?: string[] | null })[] };
 
 const QUERY = `{
   "drafts": *[_id in path("drafts.**") && _type in $types] | order(_updatedAt desc)[0...8]{
@@ -38,7 +40,11 @@ const QUERY = `{
   "recent": *[_type in $types] | order(_updatedAt desc)[0...24]{
     _id, _type, _updatedAt, language, "title": coalesce(title, heroTitle, name, legalName)
   },
-  "samples": count(*[_id match "sample-*" && !(_id in path("drafts.**"))])
+  "samples": count(*[_id match "sample-*" && !(_id in path("drafts.**"))]),
+  "french": *[_type in $translated && language == "fr" && !(_id in path("drafts.**")) && !(_id match "sample-*")] | order(_updatedAt desc){
+    _id, _type, _updatedAt, language, "title": coalesce(title, heroTitle),
+    "has": *[_type == "translation.metadata" && references(^._id)][0].translations[]._key
+  }
 }`;
 
 const baseId = (id: string) => id.replace(/^drafts\./, "");
@@ -160,7 +166,10 @@ function DocList({ rows, empty, draftBadge }: { rows: Row[]; empty: string; draf
               {draftBadge ? (
                 <Badge tone={row.published ? "caution" : "primary"}>{row.published ? "Modifié, non publié" : "Jamais publié"}</Badge>
               ) : (
-                row._id.startsWith("drafts.") && <Badge tone="caution">Brouillon</Badge>
+                <>
+                  {row.missing && <Badge tone="primary">Manque {row.missing.map((l) => l.toUpperCase()).join(", ")}</Badge>}
+                  {row._id.startsWith("drafts.") && <Badge tone="caution">Brouillon</Badge>}
+                </>
               )}
             </Flex>
           </IntentCard>
@@ -179,12 +188,16 @@ export function Dashboard() {
 
   const load = useCallback(() => {
     client
-      .fetch<Data>(QUERY, { types: TYPES }, { perspective: "raw" })
+      .fetch<Raw>(QUERY, { types: TYPES, translated: translatedTypes }, { perspective: "raw" })
       .then((d) => {
         // A document with a draft shows once in "Modifiés récemment" (its latest version).
         const seen = new Set<string>();
         const recent = d.recent.filter((r) => !seen.has(baseId(r._id)) && seen.add(baseId(r._id))).slice(0, 8);
-        setData({ ...d, recent });
+        // French documents without an English or Spanish version (samples left out: they will be removed).
+        const untranslated = d.french
+          .map(({ has, ...row }) => ({ ...row, missing: ["en", "es"].filter((l) => !has?.includes(l)) }))
+          .filter((row) => row.missing.length);
+        setData({ ...d, recent, untranslated: untranslated.slice(0, 8), untranslatedCount: untranslated.length });
         setFailed(false);
       })
       .catch(() => setFailed(true));
@@ -270,6 +283,14 @@ export function Dashboard() {
                   <DocList rows={data.recent} empty="Aucun document pour l'instant." />
                 </Section>
               </Grid>
+              <Section
+                title={`Traductions manquantes${data.untranslatedCount > data.untranslated.length ? ` (${data.untranslatedCount})` : ""}`}
+              >
+                <Text size={1} muted>
+                  Ouvrez le document français, puis « Créer la version EN / ES » dans le menu du bouton Publier.
+                </Text>
+                <DocList rows={data.untranslated} empty="Tout est traduit en anglais et en espagnol." />
+              </Section>
             </>
           )}
 
