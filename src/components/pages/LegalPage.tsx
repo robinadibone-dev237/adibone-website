@@ -14,6 +14,7 @@ import type { Entity } from "@/lib/entity";
 import { getEntityInfo, telHref, type EntityInfo } from "@/lib/entity-info";
 import { fill, host, legalContent, noticeLabels } from "@/lib/legal-content";
 import { sanityFetch } from "@/sanity/client";
+import { editAttr } from "@/sanity/edit";
 import { pageQuery } from "@/sanity/queries";
 
 type Page = { title?: string; intro?: string; body?: PortableTextBlock[]; _updatedAt?: string; heroImage?: SanityHeroImage } | null;
@@ -43,7 +44,13 @@ export async function LegalPage({ locale, entity, page: key }: { locale: Locale;
 
   return (
     <>
-      <PageHero eyebrow={s.legal.eyebrow} title={title} lead={intro} image={heroImageOr(doc?.heroImage, legalHeroes[key])} />
+      <PageHero
+        eyebrow={s.legal.eyebrow}
+        title={title}
+        lead={intro}
+        image={heroImageOr(doc?.heroImage, legalHeroes[key])}
+        edit={editAttr(doc, "heroImage")}
+      />
       <div className="container section legal-layout">
         <nav className="legal-nav" aria-label={s.legal.nav}>
           <ul>

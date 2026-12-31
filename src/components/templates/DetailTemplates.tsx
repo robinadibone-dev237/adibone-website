@@ -11,6 +11,7 @@ import { getPageStrings } from "@/i18n/pages";
 import { articleCategoryPhoto } from "@/lib/card-images";
 import { mobileUseCases } from "@/lib/mobile-content";
 import { industries, serviceLines } from "@/lib/navigation";
+import { editAttr } from "@/sanity/edit";
 import { urlFor } from "@/sanity/image";
 import { ArrowIcon } from "../Icons";
 import { TocNav } from "../interactive/TocNav";
@@ -120,6 +121,7 @@ export function ServiceTemplate({ locale, doc, slug }: { locale: Locale; doc: Se
         title={doc.title}
         lead={doc.summary}
         image={heroImageOr(doc.heroImage, serviceHero(locale, slug))}
+        edit={editAttr(doc, "heroImage")}
       />
       <div className="container">
         <DetailColumns locale={locale} sections={sections} quoteHref={quoteHref}>
@@ -199,6 +201,7 @@ export function IndustryTemplate({ locale, doc, slug }: { locale: Locale; doc: I
         title={doc.title}
         lead={doc.summary}
         image={heroImageOr(doc.heroImage, industryHero(locale, slug))}
+        edit={editAttr(doc, "heroImage")}
       />
       <div className="container">
         <DetailColumns locale={locale} sections={sections} quoteHref={sectionPath(locale, "contact")}>
@@ -272,6 +275,7 @@ export function StoryTemplate({ locale, doc }: { locale: Locale; doc: StoryDoc }
         eyebrow={[t.nav.stories, doc.country].filter(Boolean).join(" · ")}
         title={doc.title}
         image={heroImageOr(doc.heroImage, fallbackPhoto)}
+        edit={editAttr(doc, "heroImage")}
       />
       <div className="container section story-layout">
         <ol className="story-steps">
@@ -373,7 +377,13 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
 
   return (
     <>
-      <PageHero eyebrow={t.nav.insights} title={doc.title} lead={doc.excerpt} image={heroPhoto}>
+      <PageHero
+        eyebrow={t.nav.insights}
+        title={doc.title}
+        lead={doc.excerpt}
+        image={heroPhoto}
+        edit={editAttr(doc, mainInHero ? "mainImage" : "heroImage")}
+      >
         <div className="meta">
           {doc.author && (
             <span className="author">
@@ -400,6 +410,7 @@ export function ArticleTemplate({ locale, doc, url }: { locale: Locale; doc: Art
               priority
               sizes="(max-width: 1000px) 100vw, 760px"
               style={{ marginBottom: 32 }}
+              data-sanity={editAttr(doc, "mainImage")}
             />
           )}
           <RichText value={doc.body} />
@@ -443,7 +454,7 @@ export function JobTemplate({ locale, doc }: { locale: Locale; doc: JobDoc }) {
   const open = doc.open !== false;
   return (
     <>
-      <PageHero eyebrow={t.nav.careers} title={doc.title} image={heroImageOr(doc.heroImage, jobImage)}>
+      <PageHero eyebrow={t.nav.careers} title={doc.title} image={heroImageOr(doc.heroImage, jobImage)} edit={editAttr(doc, "heroImage")}>
         <div className="meta">
           {doc.location && (
             <span>

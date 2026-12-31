@@ -17,6 +17,7 @@ import type { Entity } from "@/lib/entity";
 import { getEntityInfo, telHref, whatsappHref } from "@/lib/entity-info";
 import { serviceLines } from "@/lib/navigation";
 import { sanityFetch } from "@/sanity/client";
+import { editAttr } from "@/sanity/edit";
 import { pageQuery } from "@/sanity/queries";
 
 type Page = { title?: string; intro?: string; heroImage?: SanityHeroImage } | null;
@@ -75,6 +76,7 @@ export async function AfricaPage({ locale, entity }: { locale: Locale; entity: E
         title={page?.title ?? c.title}
         lead={page?.intro ?? c.lead}
         image={heroImageOr(page?.heroImage, heroImage)}
+        edit={editAttr(page, "heroImage")}
       />
 
       <div className="container africa-facts-wrap">

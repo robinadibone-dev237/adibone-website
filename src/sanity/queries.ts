@@ -7,9 +7,9 @@ const forSite = `language == $locale && (!defined(entities) || $entity in entiti
 const cardImage = (field: string) => `"image": ${field}{ asset, crop, hotspot, alt, "lqip": asset->metadata.lqip }`;
 
 // Blog and client story cards (lists, home page, related stories): same fields everywhere.
-const storyCard = `title, "slug": slug.current, clientName, anonymised, anonymousLabel, country, ${cardImage("heroImage")},
+const storyCard = `_id, _type, title, "slug": slug.current, clientName, anonymised, anonymousLabel, country, ${cardImage("heroImage")},
   "services": services[]->{ title, "slug": slug.current }`;
-const articleCard = `title, "slug": slug.current, excerpt, publishedAt, category, author->{ name },
+const articleCard = `_id, _type, title, "slug": slug.current, excerpt, publishedAt, category, author->{ name },
   ${cardImage("coalesce(mainImage, heroImage)")}`;
 const linkCard = `title, "slug": slug.current, summary`;
 // Header photo with its hotspot and a tiny blurred preview shown while it loads.
@@ -19,7 +19,7 @@ const heroImage = `heroImage{ asset, hotspot, "lqip": asset->metadata.lqip }`;
 const translations = `"translations": *[_type == "translation.metadata" && references(^._id)][0].translations[].value->{ language, "slug": slug.current }`;
 
 export const homeQuery = groq`*[_type == "homePage" && ${forSite}][0]{
-  heroTitle, heroText, keyFigures,
+  _id, _type, heroTitle, heroText, keyFigures,
   "services": *[_type == "service" && ${forSite}] | order(order asc){ ${linkCard} },
   "stories": *[_type == "story" && ${forSite}] | order(_createdAt desc)[0...3]{ ${storyCard} },
   "articles": *[_type == "article" && ${forSite}] | order(publishedAt desc)[0...4]{ ${articleCard} }
@@ -46,7 +46,7 @@ export const keyFiguresQuery = groq`*[_type == "homePage" && ${forSite}][0].keyF
 
 // About, Contact, Careers intro and legal pages, by key.
 export const pageQuery = groq`*[_type == "page" && pageKey == $key && ${forSite}][0]{
-  title, intro, body, history, leaders, partners, _updatedAt, seo, ${heroImage}
+  _id, _type, title, intro, body, history, leaders, partners, _updatedAt, seo, ${heroImage}
 }`;
 
 const bySlug = (type: string) => `*[_type == "${type}" && slug.current == $slug && ${forSite}][0]`;
@@ -54,11 +54,11 @@ const bySlug = (type: string) => `*[_type == "${type}" && slug.current == $slug 
 // One query per detail template (spec §5 "Content per page").
 export const detailQueries = {
   service: groq`${bySlug("service")}{
-    title, summary, challenges, offer, method, technologies, seo, ${heroImage}, ${translations},
+    _id, _type, title, summary, challenges, offer, method, technologies, seo, ${heroImage}, ${translations},
     "stories": *[_type == "story" && references(^._id) && ${forSite}][0...3]{ ${storyCard} }
   }`,
   industry: groq`${bySlug("industry")}{
-    title, summary, challenges, seo, ${heroImage}, ${translations},
+    _id, _type, title, summary, challenges, seo, ${heroImage}, ${translations},
     "services": services[]->{ ${linkCard} },
     "stories": *[_type == "story" && references(^._id) && ${forSite}][0...3]{ ${storyCard} }
   }`,
@@ -67,13 +67,13 @@ export const detailQueries = {
     "industries": industries[]->{ title, "slug": slug.current }
   }`,
   article: groq`${bySlug("article")}{
-    _id, _updatedAt, title, excerpt, publishedAt, category, mainImage, body, seo, ${heroImage}, ${translations},
+    _id, _type, _updatedAt, title, excerpt, publishedAt, category, mainImage, body, seo, ${heroImage}, ${translations},
     "plainText": pt::text(body),
     author->{ name, role, photo, linkedin },
     "related": *[_type == "article" && category == ^.category && _id != ^._id && ${forSite}]
       | order(publishedAt desc)[0...3]{ title, "slug": slug.current, excerpt }
   }`,
-  job: groq`${bySlug("job")}{ _createdAt, title, location, contract, open, description, "plainText": pt::text(description), entities, seo, ${heroImage}, ${translations} }`,
+  job: groq`${bySlug("job")}{ _id, _type, _createdAt, title, location, contract, open, description, "plainText": pt::text(description), entities, seo, ${heroImage}, ${translations} }`,
 } as const;
 
 export type DetailType = keyof typeof detailQueries;

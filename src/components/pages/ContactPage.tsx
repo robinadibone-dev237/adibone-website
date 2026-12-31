@@ -9,6 +9,7 @@ import type { Entity } from "@/lib/entity";
 import { getEntityInfo, telHref, whatsappHref, type EntityInfo } from "@/lib/entity-info";
 import { serviceLines } from "@/lib/navigation";
 import { sanityFetch } from "@/sanity/client";
+import { editAttr } from "@/sanity/edit";
 import { pageQuery } from "@/sanity/queries";
 
 type Page = { title?: string; intro?: string; heroImage?: SanityHeroImage } | null;
@@ -32,6 +33,7 @@ export async function ContactPage({ locale, entity }: { locale: Locale; entity: 
         title={page?.title ?? s.contact.title}
         lead={page?.intro ?? s.contact.lead}
         image={heroImageOr(page?.heroImage, heroImage)}
+        edit={editAttr(page, "heroImage")}
       />
       <div className="container section contact-layout">
         <section className="form-card" aria-labelledby="quote-title" id="form">

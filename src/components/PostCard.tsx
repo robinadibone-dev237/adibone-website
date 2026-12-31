@@ -13,6 +13,8 @@ export type PostCardData = {
   meta?: string;
   // Already sized and cropped on the server. Decorative: the title says what the card is.
   image?: { src: string; blur?: string };
+  // Studio Aperçu only (editAttr): a click on the photo opens the photo field of the document.
+  edit?: string;
 };
 
 // Two looks, so a client story never looks like a blog post:
@@ -51,7 +53,7 @@ export function PostGrid({
             >
               <Link className="post-card" href={item.href}>
                 {item.image && (
-                  <span className="post-media">
+                  <span className="post-media" data-sanity={item.edit}>
                     <Image
                       src={item.image.src}
                       alt=""
