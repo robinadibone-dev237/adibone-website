@@ -1,11 +1,13 @@
 "use client";
 
 import { documentInternationalization } from "@sanity/document-internationalization";
+import { HomeIcon } from "@sanity/icons";
 import { frFRLocale } from "@sanity/locale-fr-fr";
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
+import { Dashboard } from "./src/sanity/components/Dashboard";
 import { apiVersion, dataset, projectId } from "./src/sanity/env";
 import { presentationOptions } from "./src/sanity/presentation";
 import { schemaTypes, translatedTypes } from "./src/sanity/schemaTypes";
@@ -19,6 +21,8 @@ export default defineConfig({
   projectId,
   dataset,
   schema: { types: schemaTypes },
+  // "Accueil" first: the Studio opens on the dashboard (shortcuts, drafts to publish, last changes).
+  tools: (prev) => [{ name: "accueil", title: "Accueil", icon: HomeIcon, component: Dashboard }, ...prev],
   document: { newDocumentOptions, actions: documentActions },
   plugins: [
     // Whole Studio interface in French (buttons, menus, messages): the team works in French.
