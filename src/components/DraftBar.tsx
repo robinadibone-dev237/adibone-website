@@ -2,6 +2,7 @@ import { draftMode } from "next/headers";
 import type { Locale } from "@/i18n/config";
 import { previewToken } from "@/sanity/client";
 import { DraftVisualEditing } from "./interactive/DraftVisualEditing";
+import { FixedTextHint } from "./interactive/FixedTextHint";
 
 const labels: Record<Locale, { text: string; exit: string }> = {
   fr: { text: "Aperçu des brouillons : contenu non publié", exit: "Quitter l'aperçu" },
@@ -21,6 +22,7 @@ export async function DraftBar({ locale }: { locale: Locale }) {
         <a href={`/api/draft-mode/disable?to=/${locale}`}>{l.exit}</a>
       </div>
       <DraftVisualEditing />
+      <FixedTextHint />
     </>
   );
 }

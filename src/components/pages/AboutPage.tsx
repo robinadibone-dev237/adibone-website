@@ -13,6 +13,7 @@ import { getPageStrings } from "@/i18n/pages";
 import { aboutContent, leaders } from "@/lib/about-content";
 import type { Entity } from "@/lib/entity";
 import { sanityFetch } from "@/sanity/client";
+import { editAttr } from "@/sanity/edit";
 import { urlFor } from "@/sanity/image";
 import { keyFiguresQuery, pageQuery } from "@/sanity/queries";
 
@@ -49,6 +50,7 @@ export async function AboutPage({ locale, entity }: { locale: Locale; entity: En
         title={page?.title ?? s.about.title}
         lead={page?.intro ?? s.about.lead}
         image={heroImageOr(page?.heroImage, heroImage)}
+        edit={editAttr(page, "heroImage")}
       />
 
       <nav className="container anchor-nav" aria-label={s.about.eyebrow}>

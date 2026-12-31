@@ -8,6 +8,7 @@ import { contractLabel } from "@/i18n/dictionary";
 import { getPageStrings } from "@/i18n/pages";
 import { entityOrigin, type Entity } from "@/lib/entity";
 import { sanityFetch } from "@/sanity/client";
+import { editAttr } from "@/sanity/edit";
 import { jobsListQuery, pageQuery } from "@/sanity/queries";
 
 type Job = { title: string; slug: string; location?: string; contract?: string; entities?: Entity[] | null };
@@ -43,6 +44,7 @@ export async function CareersPage({ locale, entity }: { locale: Locale; entity: 
         title={page?.title ?? s.careers.title}
         lead={page?.intro ?? s.careers.lead}
         image={heroImageOr(page?.heroImage, heroImage)}
+        edit={editAttr(page, "heroImage")}
       >
         <p>
           <a className="btn btn-primary" href="#apply">

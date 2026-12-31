@@ -9,11 +9,15 @@ import { homeExtra } from "@/lib/home-content";
 import { getPageStrings } from "@/i18n/pages";
 import { articlePhoto, storyPhoto, type SanityCardImage } from "@/lib/card-images";
 import { serviceLines, type ServiceIcon } from "@/lib/navigation";
+import { editAttr } from "@/sanity/edit";
 import { urlFor } from "@/sanity/image";
 import { ArrowIcon, ServiceGlyph } from "../Icons";
 import { SplitWords } from "../SplitWords";
 
-export type StoryCard = {
+// _id and _type: only used to make the card photo clickable in the Studio Aperçu (editAttr).
+type DocRef = { _id?: string; _type?: string };
+
+export type StoryCard = DocRef & {
   title: string;
   slug: string;
   clientName?: string;
@@ -63,12 +67,14 @@ function HeroPhoto({ image }: { image: StaticImageData | SanityHeroImage }) {
 }
 
 // `image`: optional photo background (shown in colour with a dark shade on the text side, white text).
+// `edit`: editAttr(doc, "heroImage"), so a click on the photo opens it in the Studio Aperçu.
 export function PageHero({
   eyebrow,
   title,
   lead,
   image,
   className,
+  edit,
   children,
 }: {
   eyebrow?: string;
@@ -76,11 +82,12 @@ export function PageHero({
   lead?: string;
   image?: StaticImageData | SanityHeroImage;
   className?: string;
+  edit?: string;
   children?: React.ReactNode;
 }) {
   const hasPhoto = !!image && ("src" in image || !!image.asset);
   return (
-    <section className={["page-hero section", hasPhoto && "page-hero-photo", className].filter(Boolean).join(" ")}>
+    <section className={["page-hero section", hasPhoto && "page-hero-photo", className].filter(Boolean).join(" ")} data-sanity={edit}>
       {hasPhoto && <HeroPhoto image={image} />}
       <div className="container">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
@@ -117,10 +124,11 @@ export function storyCardData(locale: Locale, s: StoryCard): PostCardData {
     kicker: [storyClient(s), s.country].filter(Boolean).join(" · "),
     meta: s.services?.map((x) => x.title).join(" · "),
     image: storyPhoto(s.image, locale, s.services?.[0]?.slug),
+    edit: editAttr(s, "heroImage"),
   };
 }
 
-export type ArticleCard = {
+export type ArticleCard = DocRef & {
   title: string;
   slug: string;
   excerpt?: string;
@@ -142,6 +150,7 @@ export function articleCardData(locale: Locale, a: ArticleCard): PostCardData {
     text: a.excerpt,
     meta: [date, a.author?.name].filter(Boolean).join(" · "),
     image: articlePhoto(a.image, a.category),
+    edit: editAttr(a, "mainImage"),
   };
 }
 
