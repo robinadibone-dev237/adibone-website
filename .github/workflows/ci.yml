@@ -1,22 +1,36 @@
-# Quality gate (onboarding "Quality and CI"): install, lint, format, typecheck, build.
-# Runs on every pull request and on main, then the end-to-end and accessibility tests (Playwright).
-name: CI
+# CI/CD in three stages, each one only if the previous one passed (Gitflow: see docs/workflow-git.md).
+#   1. build   lint, format, Next.js build, typecheck
+#   2. test    end-to-end and accessibility tests (Playwright + axe) on that build
+#   3. deploy  Vercel, for both sites (France and Africa):
+#              - pull request from this repository  -> preview deployment (link in the PR)
+#              - push on develop                    -> staging (adibone-test / adibone-africa-test)
+#              - push on main                       -> production, only once the repository variable
+#                                                      PRODUCTION_DEPLOY is "true" (host not chosen yet)
+# Vercel's own Git deployments are off (vercel.json): nothing is deployed when a test fails.
+name: CI/CD
 
 on:
   pull_request:
+    branches: [develop, main]
   push:
-    branches: [main]
+    branches: [develop, main]
 
+# A new push on a pull request replaces the run in progress; deployments of develop and main are never cut short.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
-  check:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     env:
-      NEXT_TELEMETRY_DISABLED: 1
       # Public values (they are in the browser bundle anyway). No secret is needed to build.
       NEXT_PUBLIC_SANITY_PROJECT_ID: hb6xkla7
       NEXT_PUBLIC_SANITY_DATASET: production
@@ -35,8 +49,33 @@ jobs:
       - run: npm run build
       # After the build: it generates next-env.d.ts (types of imported images), which is not in Git.
       - run: npm run typecheck
-      # End-to-end + WCAG tests against the production build, in Chromium, Firefox, WebKit (Safari)
-      # and two phone profiles. See playwright.config.ts and e2e/.
+      # The test stage runs this exact build (next start), without building again.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          path: |
+            .next/
+            !.next/cache/
+          include-hidden-files: true
+          retention-days: 1
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
+      # End-to-end + WCAG tests in Chromium, Firefox, WebKit (Safari) and two phone profiles.
+      # See playwright.config.ts and e2e/.
       - run: npx playwright install --with-deps
       - run: npx playwright test
       - uses: actions/upload-artifact@v4
@@ -45,3 +84,63 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  deploy:
+    name: deploy (${{ matrix.site }})
+    needs: test
+    # No deployment for pull requests from forks (no secrets there), nor for main until production is switched on.
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/develop') ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PRODUCTION_DEPLOY == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [france, africa]
+    # GitHub environments: each deployment shows in the pull request / commit with its link.
+    # The "production" environment can require the boss's approval (Settings > Environments).
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'preview' || (github.ref == 'refs/heads/main' && 'production' || 'staging') }}
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      # Secrets, never in the code. Repository secrets point to the staging projects; the "production"
+      # environment overrides VERCEL_PROJECT_ID_* with the production projects.
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ matrix.site == 'france' && secrets.VERCEL_PROJECT_ID_FRANCE || secrets.VERCEL_PROJECT_ID_AFRICA }}
+      # Staging and production are the "production" target of their Vercel project; pull requests are previews.
+      VERCEL_TARGET: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+    steps:
+      # Until the Vercel secrets are set (docs/workflow-git.md, "Mise en place"), say so and stop here.
+      - id: ready
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::warning::Vercel secrets missing: no deployment (see docs/workflow-git.md, Mise en place)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ready.outputs.ok == 'true'
+        uses: actions/checkout@v4
+      - if: steps.ready.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.ready.outputs.ok == 'true'
+        run: npm ci
+      - if: steps.ready.outputs.ok == 'true'
+        run: npm install --global vercel@latest
+      # Settings and environment variables of the Vercel project (Sanity token, SMTP...), then the build.
+      - if: steps.ready.outputs.ok == 'true'
+        run: vercel pull --yes --environment="$VERCEL_TARGET" --token="$VERCEL_TOKEN"
+      - if: steps.ready.outputs.ok == 'true'
+        run: vercel build $([ "$VERCEL_TARGET" = production ] && echo --prod) --token="$VERCEL_TOKEN"
+      - id: deploy
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          url=$(vercel deploy --prebuilt $([ "$VERCEL_TARGET" = production ] && echo --prod) --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "### ${{ matrix.site }}: $url" >> "$GITHUB_STEP_SUMMARY"

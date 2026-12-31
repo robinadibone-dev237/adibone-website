@@ -94,6 +94,11 @@ Dans Sanity, chaque service et chaque secteur doit utiliser exactement ces slugs
 | Entreprises et PME | `businesses-and-smes` | `entreprises-et-pme` | `empresas-y-pymes` |
 | Secteur public, ambassades et ONG | `public-sector` | `secteur-public` | `sector-publico` |
 
+## Branches, revue et CI/CD
+
+Gitflow (`feature/<nom>` → `develop` → `main`), revue des pull requests et déploiement automatique
+sur Vercel après le build et les tests : [docs/workflow-git.md](docs/workflow-git.md).
+
 ## Déploiement (VPS OVH)
 
 Procédure complète de mise en ligne, dans l'ordre : [docs/mise-en-ligne.md](docs/mise-en-ligne.md).
