@@ -1,4 +1,5 @@
 import { defineField } from "sanity";
+import { HeroImageInput } from "../components/HeroImageInput";
 
 // Shared fields used by every translated document. Field names are stored in the data: never rename
 // them, only their French titles and help texts.
@@ -55,6 +56,8 @@ export const heroImageField = defineField({
   type: "image",
   group: "image",
   options: { hotspot: true },
+  // Preview of the header on a computer and on a phone, under the field.
+  components: { input: HeroImageInput },
   description:
     "Facultatif. Image en fond du titre, affichée en couleur avec une ombre côté texte : choisir une image plutôt sombre, de style numérique, au format paysage (1920 px de large minimum). Le bouton crayon sur l'image choisit la partie gardée à l'écran. Laisser vide : les expertises et les secteurs gardent leur photo par défaut, les autres pages gardent le fond bleu clair.",
 });
